@@ -1,1 +1,3428 @@
-see /tmp/scanable/styles.css full content
+/* GLOBAL STYLES */
+:root {
+  --vr-navy: #253544;
+  --vr-navy-deep: #1b2b39;
+  --vr-text: #3c4a60;
+  --vr-label: #6d7788;
+  --vr-yellow: #ffcd00;
+  --vr-green: #006a4e;
+  --vr-green-soft: #e2f0d9;
+  --vr-mint: #b8e0c8;
+  --vr-mint-deep: #9fd4b4;
+  --vr-success: #22a45d;
+  --vr-bg: #f4f7f9;
+  --vr-divider: #e5e7eb;
+  --vr-card-radius: 16px;
+  /* Fill the real device width (iPhone 16 Pro = 402 CSS px) */
+  --vr-app-width: min(100vw, 430px);
+}
+
+* {
+  box-sizing: border-box;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+
+html, body {
+  width: 100%;
+  max-width: var(--vr-app-width);
+  height: 100%;
+  height: 100dvh;
+  margin: 0 auto;
+  overflow: hidden;
+  overscroll-behavior: none;
+  -webkit-overflow-scrolling: touch;
+  /* Fill the real iPhone viewport instead of a fixed 874px mock frame */
+  min-height: 100%;
+  min-height: 100dvh;
+}
+
+#home.page,
+#qr.page,
+#pin.page,
+#pin-loading.page,
+#splash.page,
+#homepage.page {
+  touch-action: pan-y;
+  overflow: hidden;
+  overscroll-behavior: none;
+  height: 100%;
+}
+
+#home.page,
+#qr.page,
+#pin.page,
+#pin-loading.page,
+#splash.page,
+#homepage.page,
+#vehicles.page,
+#licence-landing.page,
+#payment.page,
+#profile.page {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  max-height: none;
+  overflow: hidden;
+}
+
+/* Phone-frame pages should fill the device height on iOS */
+.page .app {
+  height: 100% !important;
+  max-height: none !important;
+  min-height: 0;
+}
+
+
+body::-webkit-scrollbar {
+  display: none; /* Completely hides the scroll indicator on iOS */
+  width: 0;
+  height: 0;
+}
+
+/* Add this global scrolling container standard */
+.page-scroll-content {
+  flex: 1;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch; /* Keeps iOS scroll smooth */
+  padding-bottom: calc(100px + env(safe-area-inset-bottom)); /* Pads above bottom nav */
+  
+  /* Applies your fade-out mask smoothly to all pages */
+  -webkit-mask: linear-gradient(to bottom, black 0px, black calc(100% - 80px), transparent 100%);
+  mask: linear-gradient(to bottom, black 0px, black calc(100% - 80px), transparent 100%);
+}
+
+/* Hide scrollbars across the entire app for this utility */
+.page-scroll-content::-webkit-scrollbar {
+  display: none !important;
+}
+
+
+
+.secret-text-trigger {
+            color: inherit;       
+            font-weight: inherit;  
+            cursor: default;      
+            
+            /* Smoothly fades the color back to normal after the success flash */
+            transition: color 0.5s ease-in-out; 
+
+            /* Stops text selection highlight during rapid clicks */
+            user-select: none; 
+            -webkit-user-select: none; 
+        }
+
+        /* THE SUCCESS FLASH COLOR (Green) */
+        .secret-text-trigger.success-flash {
+            color: #2e7d32 !important; 
+            font-weight: bold; /* Optional: makes it bold briefly so it stands out */
+            transition: none;  /* Makes the flash instant on the 5th click */
+        }
+
+body {
+  margin: 0;
+  background: #ffffff;
+  color: #111;
+}
+
+.back {
+  background: none;
+  border: none;
+  outline: none;
+  box-shadow: none;
+  text-decoration: none;
+  color: #111;
+  font-size: 28px;
+  font-weight: bold;
+  display: inline-block;
+  padding: 4px 8px;
+  cursor: pointer;
+  left: 16px;
+  line-height: 1;
+  border-radius: 10px;
+}
+
+/* removes blue/black focus ring when clicked */
+.back:focus,
+.back:active {
+  outline: none;
+  box-shadow: none;
+}
+
+.back:active,
+.back:visited,
+.back:hover {
+  color: #111;             /* keeps color consistent on click, hover, visited */
+  text-decoration: none;
+}
+
+
+#home .nav,
+#identity .nav,
+#age .nav {
+  display: none !important;
+}
+
+.app {
+  max-width: var(--vr-app-width);
+  width: 100%;
+  height: 874px;
+  margin: 0 auto;
+  background: #fff;
+  max-height: 874px;
+  overflow-x: hidden;
+  overflow-y: auto; /* was implicit via the overflow-x quirk; made explicit for consistent iOS/PWA behavior */
+}
+
+/* FIXED TOP HEADER CONTAINING THE FADE */
+.top-header {
+  position: sticky;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  
+  /* Account for iPhone notch/status bar inset */
+  padding-top: env(safe-area-inset-top);
+  height: calc(60px + env(safe-area-inset-top));
+  
+  padding-left: 16px;
+  padding-right: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  pointer-events: none;
+}
+
+/* CIRCULAR FLOATING BACK BUTTON (IMAGE 2 STYLE) */
+.top-header .back {
+  pointer-events: auto;
+  position: absolute;
+  left: 16px;
+  z-index: 20;
+  
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background-color: #ffffff;
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  cursor: pointer;
+
+  /* Forces its own compositing layer so it reliably paints above the
+     backdrop-filter blur below, instead of iOS WebKit sometimes
+     mis-ordering the two and letting the blur cover it */
+  transform: translateZ(0);
+  -webkit-transform: translateZ(0);
+}
+
+.top-header .title {
+  position: relative;
+  z-index: 20;
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--vr-navy);
+  font-family: 'VIC-SemiBold', -apple-system, sans-serif;
+
+  /* Same fix as .back above */
+  transform: translateZ(0);
+  -webkit-transform: translateZ(0);
+}
+
+/* TOP GRADIENT MASK THAT BLURS AND DISSOLVES SCROLLING TEXT */
+.top-header::before {
+  content: "";
+  position: absolute;
+  top: 0; /* Align to the padded top boundary */
+  left: 0;
+  right: 0;
+  height: calc(110px + env(safe-area-inset-top));
+  z-index: 10;
+  
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.95) 0%,
+    rgba(255, 255, 255, 0.75) 50%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  
+  -webkit-mask-image: linear-gradient(to bottom, rgba(0,0,0,1) 50%, rgba(0,0,0,0) 100%);
+  mask-image: linear-gradient(to bottom, rgba(0,0,0,1) 50%, rgba(0,0,0,0) 100%);
+  
+  pointer-events: none;
+}
+
+animated-fade-bg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: calc(110px + env(safe-area-inset-top));
+  z-index: 5;
+  
+  background: linear-gradient(
+    135deg,
+    rgba(238, 242, 255, 0.65) 0%,
+    rgba(224, 231, 255, 0.35) 50%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  
+  pointer-events: none;
+}
+
+/* Remove or comment out .hologram-shimmer if you do not want shimmer effects */
+.hologram-shimmer {
+  display: none;
+}
+
+/* Keyframe Animations */
+@keyframes smoothFade {
+  0% {
+    transform: translate(0, 0) rotate(0deg);
+    filter: hue-rotate(0deg);
+  }
+  50% {
+    transform: translate(-10%, -10%) rotate(0deg);
+    filter: hue-rotate(30deg);
+  }
+  100% {
+    transform: translate(0, 0) rotate(0deg);
+    filter: hue-rotate(0deg);
+  }
+}
+
+@keyframes shimmerPass {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+
+
+
+/* REFRESH */
+.refresh {
+  text-align: center;
+  font-size: 12px;
+  color: var(--vr-label);
+  padding: 8px 0 12px;
+  letter-spacing: 0.01em;
+}
+
+.refresh strong {
+  font-weight: 600;
+  color: var(--vr-text);
+}
+
+/* LICENCE BAR */
+.licence-bar {
+  display: flex;
+  justify-content: space-between; /* text left, logo right */
+  align-items: center;            /* vertical center */
+  padding: 16px;
+  background: #d32f2f;
+  color: white;
+}
+
+.licence-text {
+  display: flex;
+  flex-direction: column;         /* stack title + subtitle */
+  justify-content: center;        /* vertical center in flex */
+}
+
+.licence-title {
+  font-weight: 700;
+  font-size: 14px;
+}
+
+.licence-sub {
+  font-size: 12px;
+  margin-top: 2px; /* slight spacing between lines */
+}
+
+.logo img {
+  height: 22px;                /* perfectly matches text height */
+  width: auto;
+  object-fit: contain;
+  filter: brightness(0) invert(1); /* makes it white */
+}
+
+/* IMAGE SECTION */
+.image-section {
+  width: 100%;
+}
+
+.image-section img {
+  width: 100%;
+  display: block;
+}
+
+.segmented {
+  display: flex;
+  align-items: center;
+  width: calc(100% - 40px);
+  max-width: 350px;
+  height: 40px;
+  margin: 20px auto 0;
+  background: #ffffff;
+  border-radius: 999px;
+  border: 1px solid #d9dee5;
+  position: relative;
+  box-sizing: border-box;
+  padding: 2px;
+}
+
+.segmented .slider-pill {
+  position: absolute;
+  width: 33.333%;
+  height: calc(100% - 4px);
+  top: 2px;
+  left: 2px;
+  transform: none;
+  background: var(--vr-navy-deep);
+  border-radius: 999px;
+  transition: left 0.45s cubic-bezier(0.2, 0, 0, 1), width 0.45s cubic-bezier(0.2, 0, 0, 1);
+  z-index: 0;
+}
+
+.segmented button {
+  border: none;
+  background: transparent;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+  width: auto;
+  height: 100%;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  color: var(--vr-text);
+  font-family: 'VIC-SemiBold', -apple-system, sans-serif;
+  transition: color 0.2s ease;
+  position: relative;
+  z-index: 1;
+  box-sizing: border-box;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.segmented button.active {
+  background: transparent;
+  color: #fff;
+}
+
+
+.licence-link {
+  text-decoration: none;
+  color: inherit;
+  display: block;
+}
+
+
+button.active {
+  background-color: black;
+  color: white;
+}
+
+
+
+
+
+
+
+.launch-spinner {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 3px solid #e5e7eb;
+  border-top: 3px solid #2e7d1f;
+  animation: spin 0.8s linear infinite;
+}
+
+/* PIN screen must fit inside the fixed 402x874 phone frame */
+.pin-app {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  height: 100%;
+  max-height: 100%;
+  min-height: 0;
+  padding: 24px 24px 20px;
+  box-sizing: border-box;
+}
+
+.pin-lock {
+  width: 72px;
+  height: 72px;
+  object-fit: contain;
+  margin-bottom: 16px;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.pin-title {
+  font-size: 20px;
+  font-weight: 700;
+  color: #111;
+  margin-bottom: 36px;
+  text-align: center;
+  flex-shrink: 0;
+}
+
+.pin-dots {
+  display: flex;
+  gap: 28px;
+  margin-bottom: 28px;
+  flex-shrink: 0;
+}
+
+.pin-faceid-btn {
+  padding: 10px 16px;
+  margin-bottom: 12px;
+  width: 100%;
+  max-width: 320px;
+  border: 1px solid #d1d5db;
+  border-radius: 10px;
+  background: #f8f9fa;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.pin-keypad {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0;
+  width: 100%;
+  max-width: 320px;
+  text-align: center;
+  flex-shrink: 0;
+}
+
+.pin-dot {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 2px solid #111;
+  background: transparent;
+  transition: background 0.15s ease;
+}
+
+.pin-dot.filled {
+  background: #111;
+}
+
+.pin-key {
+  font-size: 20px;
+  font-weight: 600;
+  color: #111;
+  padding: 14px 0;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+}
+
+.pin-key:active {
+  opacity: 0.4;
+}
+
+.pin-key-muted {
+  font-size: 15px;
+  color: #6b7280;
+}
+
+#pin.page {
+  overflow: hidden;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* DETAILS */
+.details {
+  padding: 0 20px 24px;
+}
+
+.details h2 {
+  margin-bottom: 16px;
+  margin-top: 28px;
+  font-size: 22px;
+  line-height: 1.2;
+  letter-spacing: 0.01em;
+  color: var(--vr-navy);
+  font-family: 'VIC-SemiBold', -apple-system, sans-serif;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+#tab-identity h2 {
+  margin-top: 28px;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px 24px;
+  margin-bottom: 20px;
+  color: var(--vr-text);
+}
+
+.row > div {
+  min-width: 0;
+}
+
+.row span {
+  font-size: 13px;
+  color: var(--vr-label);
+  display: block;
+}
+
+.row .dob-cell {
+  margin-left: 0;
+}
+
+.row strong {
+  display: block;
+  margin-top: 6px;
+  font-size: 16px;
+  color: var(--vr-navy);
+  font-family: 'VIC-SemiBold', -apple-system, sans-serif;
+  font-weight: 700;
+}
+
+.badge {
+  display: inline-flex;             /* inline-block + flex centering */
+  align-items: center;              /* vertically center image */
+  justify-content: center;          /* horizontally center image */
+  background-color: #DE3424;        /* same red as Tailwind example */
+  padding: 2px 6px;                 /* approximate px-1.5 py-0.5 in Tailwind */
+  font-size: 0.75rem;               /* text-xs equivalent, fallback if image missing */
+  font-weight: 700;                  /* bold, for fallback text */
+  line-height: 1;                    /* centers content vertically */
+}
+
+.badge-image {
+  height: 0.75rem;                  /* matches text-xs (12px) */
+  width: auto;                       /* preserve aspect ratio */
+  display: block;
+}
+
+
+
+h3 {
+  margin-top: 28px;
+  margin-bottom: 12px;
+  font-size: 15px;
+  font-weight: 600;
+  color: #222;
+}
+
+.single {
+  margin-bottom: 20px;
+  color: var(--vr-navy);
+}
+
+.single span {
+  font-size: 13px;
+  color: var(--vr-label);
+  display: block;
+}
+
+.single strong {
+  display: block;
+  margin-top: 6px;
+  font-size: 16px;
+  color: var(--vr-navy);
+  font-family: 'VIC-SemiBold', -apple-system, sans-serif;
+  font-weight: 700;
+  text-transform: uppercase;
+  line-height: 1.35;
+}
+
+.single strong.address-value {
+  letter-spacing: 0.01em;
+}
+
+.muted {
+  color: #6d7788;
+}
+
+.pill {
+  background: #e5e7eb;
+  color: #333;
+  font-size: 11px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  margin-left: 6px;
+}
+
+.barcode {
+  margin-top: 8px;
+  height: 48px;
+  background: repeating-linear-gradient(
+    90deg,
+    #000,
+    #000 2px,
+    #fff 2px,
+    #fff 4px
+  );
+  border-radius: 4px;
+}
+
+.divider {
+  height: 1px;
+  background: var(--vr-divider);
+  margin: 14px 0 18px;
+  border-radius: 1px;
+}
+
+/* GRID-2 STACKED */
+.grid-2 {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 18px;
+}
+
+.cell span {
+  font-size: 13px;
+  color: var(--vr-label);
+  display: block;
+}
+
+.cell strong {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 6px;
+  color: var(--vr-navy);
+  font-size: 16px;
+  font-family: 'VIC-SemiBold', -apple-system, sans-serif;
+  font-weight: 700;
+}
+
+.status-current {
+  color: var(--vr-navy) !important;
+}
+
+.section-banner {
+  position: relative;
+  margin: 24px -20px 16px;
+  background-color: #f0f1f3;
+  padding: 10px 20px;
+}
+
+.section-banner h3 {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--vr-navy);
+  font-family: 'VIC-SemiBold', -apple-system, sans-serif;
+}
+
+.signature-image {
+  width: auto;
+  max-width: 180px;
+  height: auto;
+  max-height: 72px;
+  display: block;
+  margin-top: 8px;
+  object-fit: contain;
+  filter: contrast(1.05);
+}
+
+.car-permit {
+  font-weight: 700;
+  color: var(--vr-navy);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 6px 0 0;
+  font-size: 16px;
+  font-family: 'VIC-SemiBold', -apple-system, sans-serif;
+}
+
+.permit-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  line-height: 0;
+}
+
+.permit-icon {
+  width: 22px;
+  height: 22px;
+  object-fit: contain;
+  display: block;
+  border-radius: 3px;
+}
+
+.status-tick {
+  width: 22px;
+  height: 22px;
+  object-fit: contain;
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+.proficiency-logo {
+  width: 22px;
+  height: 22px;
+  object-fit: contain;
+  display: inline-block;
+  flex-shrink: 0;
+  border-radius: 3px;
+}
+
+.a-logo {
+  width: 35px;             /* match text height */
+  height: 15px;            
+  object-fit: contain;     
+  display: inline-block;    
+  vertical-align: middle;  /* aligns image with text baseline */
+  margin-right: 4px;       /* spacing between logo and text */
+}
+
+.ass-icon {
+  width: 111px;                   /* roughly text-xs size */
+  height: 24px;
+  object-fit: contain;           /* maintain image proportions */
+  display: block;
+}
+
+.barcode-row .barcode-preview {
+  position: relative;
+  margin-top: 10px;
+  display: flex;
+  align-items: center;
+}
+
+.barcode-logo {
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  display: block;
+  object-fit: contain;
+}
+
+.barcode-expand {
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--vr-label);
+  font-size: 18px;
+  line-height: 1;
+  background: linear-gradient(90deg, transparent, #fff 40%);
+  padding: 8px 0 8px 20px;
+}
+
+.card-number-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 4px;
+}
+
+.eye-btn {
+  background: none;
+  border: none;
+  padding: 4px;
+  cursor: pointer;
+}
+
+.eye-icon {
+  width: 22px;
+  height: 22px;
+  object-fit: contain;
+  opacity: 0.8;
+}
+
+.eye-btn:active .eye-icon {
+  opacity: 0.5;
+}
+
+
+.details.fade-in {
+  animation: tabFade 1s ease forwards;
+}
+
+@keyframes tabFade {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.content,
+.details {
+  padding-bottom: calc(96px + env(safe-area-inset-bottom));
+}
+
+.qr-wrap{
+  position: relative;
+  margin-top: 10px;
+}
+
+.qr-hotspot {
+  /* Kept for backwards compatibility; reveal button is now .qr-reveal-btn */
+  display: none;
+}
+
+.inline-strong {
+  display: inline-flex;
+  align-items: center;   /* moves Car UP */
+  gap: 6px;
+  line-height: 1;
+}
+
+
+ /* add shit here */
+
+#tab-age .age-label {
+  font-size: 13px;
+  color: var(--vr-label);
+  margin-top: 8px;
+  margin-left: 0;
+}
+
+#tab-age,
+#tab-identity,
+#tab-permit {
+  margin-top: 0;
+}
+
+#tab-age .age-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 10px;
+  margin-left: 0;
+}
+
+#tab-age .age-check {
+  width: 26px;
+  height: 26px;
+  border-radius: 999px;
+  background: var(--vr-success);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 900;
+  font-size: 16px;
+}
+
+#tab-age .age-value {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--vr-navy);
+  font-family: 'VIC-SemiBold', -apple-system, sans-serif;
+}
+
+
+
+/* HOMEPAGE */
+
+* * #homepage {
+  box-sizing: border-box;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+#homepage body {
+  margin: 0;
+  background: #e9eff3;
+  display: flex;
+  justify-content: center;
+}
+
+/* PHONE CONTAINER */
+#homepage .app {
+  max-width: var(--vr-app-width);
+  width: 100%;
+  height: 874px;
+  margin: 0 auto;
+  background: var(--vr-bg);
+  max-height: 874px;
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* CONTENT */
+#homepage .content {
+  flex: 1;
+  overflow-y: auto !important;
+  -webkit-overflow-scrolling: touch;
+  box-sizing: border-box;
+  padding: 20px 16px 140px; /* Keeps your welcome message and cards perfectly spaced above the bottom nav bar */
+}
+
+
+/* HEADER */
+#homepage .header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-top: 60px;
+  padding-bottom: 0px;
+  font-family: 'VIC-SemiBold', -apple-system, sans-serif;
+}
+
+#homepage .check {
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  border: 2px solid #1abc9c;
+  color: #1abc9c;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+}
+
+#homepage .header .welcome {
+  font-size: 34px;
+  font-weight: 700;
+  margin-left: 20px;
+  margin-right: 20px;
+  margin-bottom: 18px;
+  margin-top: 0;
+  color: var(--vr-navy);
+  font-family: 'VIC-SemiBold', -apple-system, sans-serif;
+  letter-spacing: -0.02em;
+}
+
+/* BUTTON CARDS */
+#homepage .card {
+  background: white;
+  border-radius: 16px;
+  padding: 18px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 14px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.06);
+}
+
+#homepage .icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: #eaf7f1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+}
+
+/* LICENCE BUTTON */
+#homepage .licence-link {
+  position: absolute;
+  bottom: -5px;         /* distance above nav; change this for spacing */
+  left: 0;
+  right: 0;
+  display: flex;         /* centers the image */
+  justify-content: center;
+  text-decoration: none;
+  color: inherit;
+  position: absolute;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: center;
+  }
+
+#homepage .licence-btn {
+  width: calc(100% - 32px);
+  max-width: 402px;
+  height: auto; /* keep this ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã‚Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â never change it */
+  border-radius: 5px;
+  box-shadow: 0 25px 50px rgba(0,0,0,0.2);
+  transition: transform 0.1s ease-in-out;
+  transform: translateY(40px); /* move image down ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã‚Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â adjust px until nav disappears */
+}
+
+#homepage.licence-btn:active {
+  transform: scale(0.99);
+}
+
+/* BOTTOM NAV */
+ .nav {
+   position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 100px;
+  background: white;
+  border-top: 1px solid #ddd;
+  display: flex;
+  align-items: stretch;
+  justify-content: space-evenly;
+  width: 100%;
+}
+
+
+#homepage .nav a {
+  text-decoration: none;
+  color: #666;
+  font-size: 12px;
+}
+
+
+.nav-link.active .nav-icon-active {
+  opacity: 0.5;
+}
+
+
+.nav-icon {
+  width: 36px;
+  height: 36px;
+  object-fit: contain;
+  display: block;
+  margin-top: 20px;
+  transform-origin: center center;
+  flex-shrink: 0;
+  /* transition line removed ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â handled by .nav-icon-wrap .nav-icon now */
+}
+
+.nav-link span {
+  font-size: 12px !important;
+  line-height: 1;
+  display: block;
+  font-family: 'VIC', sans-serif;
+  font-weight: 600;
+}
+
+
+.nav-link[data-page="homepage"] .nav-icon {
+  height: 20px;
+  width: 23.5px;
+  margin-top: 14.5px;
+}
+
+.nav-link[data-page="homepage"] span {
+  margin-top: 8px;
+}
+
+.nav-link[data-page="homepage"].active .nav-icon {
+  height: 20px;
+  width: 23.5px;
+  margin-top: 14.5px;
+}
+
+.nav-link[data-page="homepage"].active span {
+  color: #1b5e35;
+  font-weight: 700;
+  margin-top: 8px;
+}
+
+
+
+
+
+.nav-link[data-page="vehicles"] .nav-icon {
+  width: 24px;
+  height: 17.5px;
+  margin-top: 15.5px;
+}
+
+
+.nav-link[data-page="vehicles"] span {
+  margin-top: 10px;
+}
+
+.nav-link[data-page="vehicles"].active .nav-icon {
+  width: 24px;
+  height: 17.5px;
+  margin-top: 15.5px;
+}
+
+.nav-link[data-page="vehicles"].active span {
+  color: #1b5e35;
+  font-weight: 700;
+  margin-top: 10px;
+}
+
+
+
+
+
+.nav-link[data-page="licence-landing"] .nav-icon {
+  width: 23.5px;
+  height: 15.5px;
+  margin-top: 15px;   /* add px ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã‚Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â adjust value to taste */
+}
+
+.nav-link[data-page="licence-landing"] span {
+  margin-top: 10px;
+}
+
+.nav-link[data-page="licence-landing"].active .nav-icon {
+  width: 23.5px;
+  height: 15.5px;
+  margin-top: 15.5px; 
+}
+
+.nav-link[data-page="licence-landing"].active span {
+  color: #1b5e35;
+  font-weight: 700;
+  margin-top: 11.5px;
+}
+
+
+
+
+.nav-link[data-page="payment"] .nav-icon {
+  width: 21.5px;
+  height: 21.5px;
+  margin-top: 11.5px; 
+}
+
+.nav-link[data-page="payment"] span {
+  margin-top: 11.5px;
+}
+
+.nav-link[data-page="payment"].active .nav-icon {
+  width: 34px;
+  height: 25px;
+  margin-top: 12.5px; 
+}
+
+.nav-link[data-page="payment"].active span {
+  color: #1b5e35;
+  font-weight: 700;
+  margin-top: 8px;
+}
+
+
+
+
+.nav-link[data-page="profile"] .nav-icon {
+  width: 14.5px;
+  height: 18px;
+  margin-top: 14px;
+}
+
+.nav-link[data-page="profile"] span {
+  margin-top: 10px;
+}
+
+
+.nav-link[data-page="profile"].active .nav-icon {
+  width: 14.5px;
+  height: 18px;
+  margin-top: 14px;
+}
+
+.nav-link[data-page="profile"].active span {
+  color: #1b5e35;
+  font-weight: 700;
+  margin-top: 10px;
+}
+
+
+
+
+
+
+
+
+
+
+
+.nav-link {
+  -webkit-tap-highlight-color: transparent;
+  text-decoration: none;
+  color: #666;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+
+.nav-link[data-page="vehicles"] .nav-icon {
+  transform-origin: center 16px;
+}
+
+.nav-icon-container {
+  width: 36px;
+  height: 36px;
+  display: flex;
+  justify-content: center;
+  transition: transform 0.3s ease;
+  transform-origin: center center;
+  flex-shrink: 0;
+}
+
+.nav-link:visited,
+.nav-link:active,
+.nav-link:focus {
+  text-decoration: none;
+  color: #666;
+}
+
+.nav a.active:visited,
+.nav a.active:active,
+.nav a.active:focus {
+  color: #1b5e35 !important;
+  text-decoration: none;
+}
+
+
+
+#homepage .shortcut-card,
+#homepage .demerit-card,
+#homepage .vehicle-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-start;
+  background: #ffffff;
+  border: none;
+  border-radius: var(--vr-card-radius);
+  padding: 16px 16px 14px;
+  box-shadow: 0 1px 3px rgba(25, 40, 55, 0.06);
+  gap: 10px;
+  width: calc(100% - 40px);
+  max-width: 350px;
+  margin: 0 20px 12px;
+  min-height: 112px;
+  height: auto;
+  box-sizing: border-box;
+  text-align: left;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  font: inherit;
+  color: inherit;
+}
+
+#homepage .shortcut-card:active,
+#homepage .demerit-card:active,
+#homepage .vehicle-card:active {
+  transform: scale(0.995);
+  background: #fafbfc;
+}
+
+
+.nav a.active {
+  color: #1b5e35 !important;
+  font-weight: 700;
+  -webkit-font-smoothing: antialiased;
+}
+
+
+#transition-overlay {
+  position: fixed;
+  inset: 0;
+  background: #fff;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform: translateX(100%);
+  transition: transform 0.5s ease;
+}
+
+#transition-overlay.slide-in {
+  transform: translateX(0);
+}
+
+#transition-overlay.fade-out {
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.transition-spinner {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  border: 4px solid transparent;
+  animation: spin 1.2s linear infinite;
+  background: 
+    conic-gradient(from 0deg, transparent 0deg, #1b5e35 270deg, transparent 271deg) border-box;
+  -webkit-mask: 
+    linear-gradient(#fff 0 0) padding-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: destination-out;
+  mask-composite: exclude;
+}
+
+
+#homepage .cards-scroll {
+  position: relative;
+  padding-bottom: 8px;
+}
+
+#homepage .demerit-img,
+#homepage .vehicle-img {
+  width: 48px;
+  height: 48px;
+  object-fit: contain;
+  display: block;
+}
+
+#homepage .demerit-text,
+#homepage .vehicle-text {
+  font-family: 'VIC-SemiBold', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 17px;
+  color: var(--vr-navy);
+  margin: 0;
+  font-weight: 600;
+  text-align: left;
+  line-height: 1.25;
+}
+
+#homepage .header img.header-img {
+  width: 48px;      /* adjust width */
+  height: 48px;     /* adjust height */
+  object-fit: contain;  /* keeps aspect ratio */
+  margin-left: 10px;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+/* licence page nav */
+
+/* LICENCE LANDING PAGE */
+
+/* LICENCE LANDING */
+
+/* LICENCE LANDING SCREENS - FIXED SCROLL COMPRESSION */
+/* LICENCE LANDING INTERFACE LAYOUTS - CORRECTED FIXED HEADER TRACKING */
+#licence-landing .app {
+  max-width: 402px;
+  width: 100%;
+  height: 874px;
+  margin: 0 auto;
+  background: #eef3f6;
+  max-height: 874px;
+  position: relative; 
+  overflow: hidden;
+  
+  /* Forces the master frame to align elements vertically */
+  display: flex;
+  flex-direction: column;
+}
+
+/* THE FIXED HEADING LAYER: Anchors statically at the top just like your Profile view */
+#licence-landing .ll-heading {
+  font-family: 'VIC-SemiBold', -apple-system, sans-serif;
+  font-size: 32px;
+  font-weight: 600;
+  color: #253544;
+  margin: 0;
+  padding: 60px 0 20px 24px;
+  background: #eef3f6; 
+  width: 100%;
+  z-index: 10; /* Keeps it strictly layered above scrolling cards */
+  flex-shrink: 0;
+}
+
+/* THE SCROLL BOX LAYER FIX: Fills the remaining space accurately without breaking heights */
+#licence-landing .ll-content {
+  flex: 1;
+  display: block;
+  
+  /* FIXED VIEWPORT LAYER: Locks scroll box boundaries exactly between header and footer bar */
+  height: calc(874px - 140px - 100px); 
+  
+  overflow-y: scroll !important;
+  -webkit-overflow-scrolling: touch !important;
+  touch-action: pan-y !important;
+  
+  /* Clean tracking gaps and bottom navigation clearance padding */
+  padding: 0 24px 140px 24px; 
+  box-sizing: border-box;
+  
+  /* Smooth fade-out mask layout logic */
+  -webkit-mask: linear-gradient(to bottom, black 0px, black calc(100% - 60px), transparent 100%);
+  mask: linear-gradient(to bottom, black 0px, black calc(100% - 60px), transparent 100%);
+}
+
+#licence-landing .ll-content::-webkit-scrollbar {
+  display: none !important;
+}
+
+/* Blue hero card layout details */
+#licence-landing .ll-card-hero {
+  width: 342px;
+  height: 204px;
+  min-height: 204px;
+  margin-left: 0px;
+  display: flex;
+  text-decoration: none;
+  border-radius: 10px;
+  margin-bottom: 16px;
+  background: linear-gradient(180deg, #1e2e3d 0%, #5a7a96 100%);
+  padding: 18px 16px;
+  position: relative;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+  flex-direction: column;
+  justify-content: flex-start;
+  box-sizing: border-box;
+}
+
+/* Services list card layout rules */
+#licence-landing .ll-card:nth-of-type(1) {
+  width: 100%;
+  max-width: 366px;
+  height: 431.5px;
+  box-sizing: border-box;
+  justify-content: center;
+}
+
+/* All standard menu rows layout default dimensions */
+#licence-landing .ll-card:nth-of-type(1) .ll-item {
+  height: 68px;
+  max-height: 68px;
+  box-sizing: border-box;
+  justify-content: center;
+}
+
+/* Manage renewal line wrapper dimensions override layout */
+#licence-landing .ll-card:nth-of-type(1) a:nth-of-type(2) {
+  height: 91.5px;
+  max-height: 91.5px;
+  justify-content: center;
+}
+
+/* Verification list card wrapper definitions */
+#licence-landing .ll-card:nth-of-type(2) {
+  width: 100%;
+  max-width: 366px;
+  height: auto;
+}
+
+#licence-landing .ll-item-verify {
+  height: 60px;
+  min-height: 60px;
+  padding: 16px;
+  box-sizing: border-box;
+}
+
+#licence-landing .ll-card-hero:active {
+  opacity: 0.92;
+}
+
+#licence-landing .ll-hero-text {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+#licence-landing .ll-hero-text strong {
+  color: #fff;
+  font-size: 17px;
+  font-weight: 700;
+}
+
+#licence-landing .ll-hero-text span {
+  color: rgba(255,255,255,0.85);
+  font-size: 14px;
+}
+
+#licence-landing .ll-hero-expand {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  color: rgba(255,255,255,0.85);
+  font-size: 20px;
+  transform: rotate(0deg);
+}
+
+/* Master content block rows styling */
+#licence-landing .ll-card {
+  background: #fff;
+  border-radius: 20px;
+  margin-bottom: 16px;
+}
+
+#licence-landing .ll-item {
+  display: flex;
+  flex-direction: column;
+  padding: 16px;
+  text-decoration: none;
+  color: #111;
+  font-size: 16px;
+  font-weight: 400;
+  min-height: 54px;
+}
+
+#licence-landing .ll-item:active {
+  background: #f9fafb;
+}
+
+#licence-landing .ll-sub {
+  font-size: 13px;
+  color: #6b7280;
+  margin-top: 3px;
+}
+
+#licence-landing .ll-divider {
+  height: 1px;
+  background: #e5e7eb;
+  margin: 0 16px;
+}
+
+/* Verification list row flex layout values */
+#licence-landing .ll-item-verify {
+  flex-direction: row;
+  gap: 12px;
+}
+
+#licence-landing .ll-verify-icon {
+  font-size: 22px;
+  color: #374151;
+  line-height: 1;
+}
+
+/* Fixed App bottom bar structural configuration styles */
+#licence-landing .nav {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  width: 100%;
+  height: 100px;
+  background: #fff;
+  border-top: 1px solid #ddd;
+  display: flex;
+  justify-content: space-around;
+  z-index: 100;
+}
+
+
+
+
+
+#homepage .ll-hero-text {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+#homepage .ll-hero-text strong {
+  color: #fff;
+  font-size: 17px;
+  font-weight: 700;
+}
+
+#homepage .ll-hero-text span {
+  color: rgba(255,255,255,0.85);
+  font-size: 14px;
+}
+
+#homepage .ll-hero-expand {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  color: rgba(255,255,255,0.85);
+  font-size: 20px;
+  transform: rotate(0deg);
+}
+
+#homepage .ll-card-hero {
+  position: absolute;
+  left: 20px;
+  right: 20px;
+  bottom: 92px;
+  display: block;
+  text-decoration: none;
+  border-radius: 12px 12px 0 0;
+  margin-bottom: 0;
+  background: linear-gradient(180deg, #182735 0%, #45627c 100%);
+  padding: 22px 18px 20px;
+  width: auto;
+  height: 104px;
+  min-height: 104px;
+  box-shadow: 0 4px 14px rgba(16, 28, 40, 0.18);
+  box-sizing: border-box;
+  z-index: 50;
+}
+
+#homepage .ll-card-hero:active {
+  opacity: 0.94;
+}
+
+#homepage .ll-hero-text strong {
+  font-size: 18px;
+}
+
+#homepage .ll-hero-text span {
+  font-size: 14px;
+  margin-top: 2px;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* demerit page */
+
+ * #demerit { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+    body { background: #ffffff; color: #111; }
+
+    /* phone frame */
+    #demerit .app {
+      max-width: 402px;
+  width: 100%;
+  height: 874px;
+  margin: 0 auto;
+  background: #fff;
+  max-height: 874px;
+  position: relative; /* important for absolute positioning */
+  overflow-x: hidden;
+    }
+
+    /* top header */
+    #demerit .top-header{
+      height: 56px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      border-bottom: 1px solid #eee;
+      padding: 0 16px;
+    }
+    #demerit .top-header .title{
+      font-weight: 600;
+      font-size: 18px;
+    }
+    #demerit .top-header .back {
+  background: none;
+  border: none;
+  outline: none;
+  box-shadow: none;
+  text-decoration: none;
+  color: #111;
+  font-size: 28px;
+  font-weight: bold;
+  display: inline-block;
+  padding: 4px 8px;
+  cursor: pointer;
+  left: 16px;
+  line-height: 1;
+  border-radius: 10px;
+}
+
+/* removes blue/black focus ring when clicked */
+.back:focus,
+.back:active {
+  outline: none;
+  box-shadow: none;
+}
+
+    #demerit .top-header .back:active{ background: rgba(0,0,0,0.06); }
+
+    /* page content */
+    #demerit .content{
+      padding: 18px 16px 24px;
+    }
+
+    /* green balance card */
+    #demerit .balance-card{
+      background: #49ad3a; /* close to screenshot */
+      border-radius: 14px;
+      padding: 18px;
+      color: #fff;
+      box-shadow: 0 8px 18px rgba(0,0,0,0.10);
+      margin-bottom: 16px;
+    }
+    #demerit .balance-title{
+      font-size: 14px;
+      font-weight: 600;
+      opacity: 0.95;
+      margin-bottom: 10px;
+    }
+    #demerit .balance-row{
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+    #demerit .balance-big{
+      font-size: 56px;
+      font-weight: 700;
+      line-height: 1;
+    }
+    #demerit .balance-outof{
+      font-size: 22px;
+      font-weight: 500;
+      opacity: 0.95;
+    }
+    #demerit .balance-sub{
+      font-size: 14px;
+      font-weight: 600;
+      opacity: 0.95;
+    }
+
+    /* info cards */
+    #demerit .card{
+      background: #f2f4f7;
+      border-radius: 14px;
+      padding: 18px;
+      margin-bottom: 14px;
+    }
+    #demerit .card.white{
+      background: #fff;
+      border: 1px solid #e6e9ee;
+    }
+    #demerit .card-title{
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+    #demerit .card-text{
+      font-size: 14px;
+      line-height: 1.5;
+      color: #374151;
+    }
+
+
+
+
+/*vehicle page */
+
+     /* VEHICLES SCREENS - PERFECT FIXED SCROLL FIX */
+#vehicles .app {
+  max-width: 402px;
+  width: 100%;
+  height: 874px;
+  margin: 0 auto;
+  background: #eef3f6;
+  max-height: 874px;
+  position: relative; 
+  overflow: hidden;
+  
+  /* Forces the master page framework to stack elements cleanly */
+  display: flex;
+  flex-direction: column;
+}
+
+#vehicles .top-header {
+  display: none !important;
+}
+
+/* THE FIXED HEADING LAYER: Anchors statically at the top */
+#vehicles .vehicles-heading {
+  font-family: 'VIC-SemiBold', -apple-system, sans-serif;
+  font-size: 32px;
+  font-weight: 600;
+  color: #253544;
+  margin: 0;
+  padding: 60px 0 20px 24px; /* Perfectly aligned top and bottom padding gaps */
+  background: #eef3f6;
+  width: 100%;
+  z-index: 10;
+  flex-shrink: 0;
+}
+
+/* THE SCROLL BOX LAYER FIX: Fills the remaining screen area perfectly */
+#vehicles .vehicles-content {
+  flex: 1;
+  display: block;
+  
+  /* FIXED VIEWPORT WINDOW: Prevents container from stretching past the 100px bottom navbar */
+  height: calc(874px - 140px - 100px);
+  
+  overflow-y: scroll !important;
+  -webkit-overflow-scrolling: touch !important;
+  touch-action: pan-y !important;
+  
+  /* Combined layout spacing padding handles the list container setup seamlessly */
+  padding: 0 0 140px 0; 
+  box-sizing: border-box;
+  
+  /* Smooth fade-out layout mask */
+  -webkit-mask: linear-gradient(to bottom, black 0px, black calc(100% - 60px), transparent 100%);
+  mask: linear-gradient(to bottom, black 0px, black calc(100% - 60px), transparent 100%);
+}
+
+#vehicles .vehicles-content::-webkit-scrollbar {
+  display: none !important;
+}
+
+/* White card blocks layouts */
+#vehicles .vehicles-card {
+  background: #fff;
+  border-radius: 8px;
+  box-sizing: border-box;
+  width: 342px;
+  margin-left: 24px;
+}
+
+#vehicles .vehicles-card:nth-of-type(1) {
+  height: 91px;
+  margin-bottom: 16px; /* Clean gap spacing layout between card blocks */
+}
+
+#vehicles .vehicles-card:nth-of-type(2) {
+  height: 330px;
+  margin-bottom: 20px; /* Reduced old hardcoded break gap spacing layout metric */
+}
+
+#vehicles .vehicles-item {
+  display: block;
+  padding: 18px;
+  text-decoration: none;
+  color: inherit;
+}
+
+#vehicles .vehicles-item:active {
+  background: #f9fafb;
+}
+
+#vehicles .vehicles-item-text h3 {
+  font-size: 16px; 
+  font-weight: 400; 
+  color: #111;
+  margin: 0 0 4px;
+}
+
+#vehicles .vehicles-item-text p {
+  font-size: 14px; 
+  color: #6b7280;
+  margin: 0;
+}
+
+#vehicles .vehicles-divider {
+  height: 1px;
+  background: #e5e7eb;
+  margin: 0 16px;
+}
+
+/* Fixed App bottom bar structural configuration styles */
+#vehicles .nav {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  width: 100%;
+  height: 100px;
+  background: #fff;
+  border-top: 1px solid #ddd;
+  display: flex;
+  justify-content: space-around;
+  z-index: 100;
+}
+
+
+/* Add this to your global utilities or targeted page classes */
+#payment .payment-content, 
+#vehicles .vehicles-content, 
+#profile .profile-content, 
+#licence-landing .ll-content, 
+#homepage .content {
+  overscroll-behavior-y: bounce !important; /* Restores mobile rubber-banding on iOS Safari */
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* vehicles menu page  */
+
+
+* #vehicles {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    #vehicles body {
+      background: #f2f4f7;
+      color: #111;
+    }
+
+    #vehicles .app {
+      max-width: 402px;
+  width: 100%;
+  height: 874px;
+  margin: 0 auto;
+  background: #eef3f6;
+  max-height: 874px;
+      padding-top: 10px;
+  position: relative; /* important for absolute positioning */
+  overflow-x: hidden;
+    }
+
+    /* HEADER */
+    #vehicles .top-header {
+      height: 56px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      background: #fff;
+      border-bottom: 1px solid #e5e7eb;
+      font-family: 'VIC-SemiBold', -apple-system, sans-serif;
+    }
+
+    #vehicles .top-header .title {
+      font-size: 18px;
+      font-weight: 600;
+    }
+
+    /* LIST */
+    #vehicles .list {
+      padding: 16px;
+    }
+
+    #vehicles .list-item {
+      background: #fff;
+      border-radius: 16px;
+      padding: 13px;
+      margin-bottom: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      text-decoration: none;
+      color: inherit;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.04);
+    }
+
+    #vehicles .list-text h3 {
+      font-size: 15px;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    #vehicles .list-text p {
+      font-size: 13px;
+      color: #6b7280;
+    }
+
+    #vehicles .external {
+      width: 18px;
+      height: 18px;
+      opacity: 0.6;
+    }
+
+    #vehicles .list-item:active {
+      background: #f9fafb;
+    }
+
+    #vehicles .nav a {
+      text-decoration: none;
+      color: #666;
+      font-size: 12px;
+      text-align: center;
+    }
+
+
+
+
+
+
+
+
+
+
+
+
+/* payment page */
+
+    /* PAYMENT PAGE - STYLED TO MATCH PROFILE SCROLLING */
+/* PAYMENT PAGE - COMPLETE SAFARI ENGINE FIX */
+#payment .app {
+  max-width: 402px;
+  width: 100%;
+  height: 874px;
+  margin: 0 auto;
+  background: #eef3f6;
+  max-height: 874px;
+  position: relative; 
+  overflow: hidden;
+  
+  /* Forces Safari to treat the page as a structured grid frame */
+  display: block; 
+}
+
+#payment .top-header {
+  display: none !important;
+}
+
+#payment .payment-content {
+  display: block;
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  
+  /* FIXED SAFARI ENVELOPE: Explicitly locks scroll box size to view frame boundaries */
+  height: 744px; 
+  
+  overflow-y: scroll !important; 
+  -webkit-overflow-scrolling: touch !important; /* Forces hardware acceleration */
+  touch-action: pan-y !important;
+  
+  box-sizing: border-box;
+  padding: 0 0 40px 24px; /* Clean tracking gaps */
+  
+  /* Smooth fade-out mask layout logic */
+  -webkit-mask: linear-gradient(to bottom, black 0px, black calc(100% - 60px), transparent 100%);
+  mask: linear-gradient(to bottom, black 0px, black calc(100% - 60px), transparent 100%);
+}
+
+#payment .payment-content::-webkit-scrollbar {
+  display: none !important;
+}
+
+#payment .payment-heading {
+  font-family: 'VIC-SemiBold', -apple-system, sans-serif;
+  font-size: 32px;
+  font-weight: 600;
+  color: #253544;
+  margin: 0;
+  padding: 60px 0 0 0px; 
+  background: #eef3f6;   
+}
+
+#payment .payment-card {
+  background: #fff;
+  border-radius: 20px;
+  margin-bottom: 16px;
+  width: 342px;
+  height: 310px;
+  box-sizing: border-box;
+  margin-top: 28.5px; 
+}
+
+/* Center text layout properties within items */
+#payment .payment-item {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 16px;
+  text-decoration: none;
+  color: inherit;
+  box-sizing: border-box;
+}
+
+#payment .payment-item:active {
+  background: #f9fafb;
+}
+
+#payment .payment-item-text h3 {
+  font-size: 16px;
+  font-weight: 400;
+  color: #111;
+  margin: 0 0 4px;
+}
+
+#payment .payment-item-text p {
+  font-size: 14px;
+  color: #6b7280;
+  margin: 0;
+}
+
+#payment .payment-divider {
+  height: 1px;
+  background: #e5e7eb;
+  margin: 0 16px;
+}
+
+
+
+
+
+
+
+
+
+
+/* profile page */
+
+
+     * #profile .app {
+  max-width: 402px;
+  width: 100%;
+  height: 874px;
+  margin: 0 auto;
+  background: #eef3f6;
+  max-height: 874px;
+  position: relative; 
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+#profile .profile-heading {
+  font-family: 'VIC-SemiBold', -apple-system, sans-serif;
+  font-size: 32px;
+  font-weight: 600;
+  color: #253544;
+  margin: 0;
+  padding: 60px 0 0 24px;
+  background: #eef3f6;
+}
+
+#profile .profile-content {
+  flex: 1;
+  overflow-y: auto !important;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-y;
+  padding: 0 0 120px 24px; /* Added proper clearance for absolute bottom nav */
+  box-sizing: border-box;
+  
+  /* Your smooth layout transparency mask */
+  -webkit-mask: linear-gradient(to bottom, black 0px, black calc(100% - 80px), transparent 100%);
+  mask: linear-gradient(to bottom, black 0px, black calc(100% - 80px), transparent 100%);
+}
+
+#profile .profile-content::-webkit-scrollbar {
+  display: none !important;
+}
+
+#profile .profile-card {
+  background: #fff;
+  border-radius: 20px;
+  margin-bottom: 16px;
+  width: 342px;
+  box-sizing: border-box;
+}
+
+#profile .profile-card:nth-of-type(1) {
+  height: 321px;
+  margin-top: 28.5px;
+}
+
+#profile .profile-card:nth-of-type(2) {
+  height: 255px;
+}
+
+#profile .profile-section-title {
+  padding: 16px;
+  font-size: 16px;
+  font-weight: 700;
+  color: #1a2332;
+}
+
+#profile .profile-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px;
+  text-decoration: none;
+  color: #111;
+  font-size: 16px;
+  font-weight: 400;
+}
+
+#profile .profile-edit-hint {
+  font-size: 14px;
+  font-weight: 600;
+  color: #006a4e;
+}
+
+#profile .profile-item:active {
+  background: #f9fafb;
+}
+
+#profile .profile-item-stack {
+  align-items: flex-start;
+}
+
+#profile .profile-sub {
+  font-size: 13px;
+  color: #6b7280;
+  margin-top: 4px;
+}
+
+#profile .profile-chevron {
+  font-size: 20px;
+  color: #9ca3af;
+}
+
+#profile .profile-external {
+  font-size: 16px;
+  color: #9ca3af;
+}
+
+#profile .profile-logout {
+  color: #111;
+  font-size: 16px;
+}
+
+#profile .profile-divider {
+  height: 1px;
+  background: #e5e7eb;
+  margin: 0 16px;
+}
+
+#profile .profile-version {
+  text-align: center;
+  font-size: 13px;
+  color: #9ca3af;
+  margin-top: 8px;
+  padding-bottom: 20px;
+}
+
+.nav-link {
+  position: relative;
+  z-index: 1;
+  flex: 1 1 0;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  -webkit-tap-highlight-color: transparent;
+  text-decoration: none;
+  color: #666;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.nav-link[data-page="licence-landing"] .nav-icon {
+  width: 23.5px;
+  height: 15.5px;
+  margin-top: 16.5px;
+}
+
+
+
+
+
+
+
+
+/* qr page — Verify Age */
+
+* #qr {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+#qr .app {
+  overflow-x: hidden;
+  overflow-y: auto;
+  max-width: var(--vr-app-width);
+  width: 100%;
+  height: 874px;
+  margin: 0 auto;
+  max-height: 874px;
+  background: #ffffff;
+  padding-top: env(safe-area-inset-top);
+  -webkit-overflow-scrolling: touch;
+}
+
+#qr .top {
+  height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  padding: 8px 16px 0;
+  background: #ffffff;
+  flex-shrink: 0;
+}
+
+#qr .top .title {
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--vr-navy);
+  font-family: 'VIC-SemiBold', -apple-system, sans-serif;
+}
+
+#qr .close {
+  position: absolute;
+  right: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: #ffffff;
+  border: 1px solid #e0e3e8;
+  outline: none;
+  box-shadow: none;
+  text-decoration: none;
+  color: var(--vr-navy);
+  font-size: 15px;
+  font-weight: 600;
+  padding: 8px 16px;
+  border-radius: 999px;
+  cursor: pointer;
+  -webkit-appearance: none;
+  appearance: none;
+  font-family: 'VIC-SemiBold', -apple-system, sans-serif;
+}
+
+#qr .close:active {
+  background: #f3f4f6;
+}
+
+#qr .content,
+#qr .qr-page-content {
+  padding: 8px 24px 48px;
+}
+
+#qr .qr-wrap {
+  display: flex;
+  justify-content: center;
+  margin-top: 12px;
+}
+
+#qr .qr {
+  width: 300px;
+  height: 300px;
+  margin: 0 auto;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  overflow: hidden;
+  position: relative;
+  background: #fff;
+}
+
+#qr .qr img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+#qr .qr #qrPlaceholder {
+  filter: brightness(0.9);
+  transition: opacity 0.4s ease, filter 0.4s ease;
+}
+
+#qr .qr.unblur #qrPlaceholder {
+  filter: brightness(1);
+}
+
+#qr .qr #dynamic-qr-container img,
+#qr .qr #dynamic-qr-container canvas {
+  filter: none;
+}
+
+#qr .overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2;
+  opacity: 1;
+  transition: opacity 0.6s ease;
+  background: rgba(255, 255, 255, 0.35);
+}
+
+#qr .overlay.hide {
+  opacity: 0;
+  pointer-events: none;
+}
+
+#qr .loader {
+  width: 140px;
+  height: 140px;
+  background: #2e7d1f;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+#qr .loader::after {
+  content: "";
+  position: absolute;
+  width: 52px;
+  height: 52px;
+  border: 5px solid transparent;
+  border-bottom: 5px solid rgba(255, 255, 255, 0.9);
+  border-left: 5px solid rgba(255, 255, 255, 0.9);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+#qr .expires {
+  text-align: center;
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--vr-navy);
+  margin: 28px 0 32px;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  font-family: 'VIC-SemiBold', -apple-system, sans-serif;
+}
+
+#qr .expires #timer {
+  font-weight: 800;
+}
+
+#qr .desc {
+  color: var(--vr-text);
+  font-size: 14px;
+  line-height: 1.55;
+  margin: 0 0 28px;
+}
+
+#qr .desc strong {
+  font-weight: 700;
+  color: var(--vr-navy);
+}
+
+#qr .sharing-title {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--vr-navy);
+  margin: 0 0 10px;
+  font-family: 'VIC-SemiBold', -apple-system, sans-serif;
+}
+
+#qr ul,
+#qr .sharing-list {
+  padding-left: 22px;
+  color: var(--vr-text);
+  font-size: 14px;
+  line-height: 1.7;
+  margin: 0;
+  list-style: disc;
+}
+
+#qr li {
+  margin: 4px 0;
+  padding-left: 2px;
+}
+
+.details {
+  transition: opacity 0.25s ease;
+}
+
+.details.fading {
+  opacity: 0;
+}
+
+img {
+  -webkit-user-drag: none;
+  user-drag: none;
+  -webkit-touch-callout: none;
+  user-select: none;
+  pointer-events: none;
+}
+
+.bar-shadow {
+  width: 100%;
+  max-width: var(--vr-app-width);
+  height: 6px;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.08), transparent);
+  margin: 0 auto;
+  overflow: visible;
+}
+
+.colour-bar {
+  width: 100%;
+  max-width: var(--vr-app-width);
+  min-height: 64px;
+  height: auto;
+  background-color: var(--vr-yellow);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 14px 110px 14px 20px;
+  box-sizing: border-box;
+  margin: 0 auto;
+  position: relative;
+}
+
+.bar-logo {
+  position: absolute;
+  right: 18px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 88px;
+  height: 20px;
+  filter: brightness(0);
+  -webkit-filter: brightness(0);
+  object-fit: contain;
+}
+
+
+
+
+
+
+
+
+
+
+/* Licence hero: mint patterned panel with photo + QR consent card */
+.licence-hero,
+#holoContainer {
+  position: relative;
+  width: 100%;
+  background: transparent;
+}
+
+.licence-hero-panel {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 25px;
+  width: 100%;
+  min-height: 0;
+  /* Measured from CorrectProportions on iPhone 16 Pro (402 CSS px) */
+  padding: 21px 21px;
+  box-sizing: border-box;
+  background-color: var(--vr-mint);
+  background-image:
+    repeating-linear-gradient(
+      -28deg,
+      transparent 0,
+      transparent 10px,
+      rgba(255, 255, 255, 0.18) 10px,
+      rgba(255, 255, 255, 0.18) 11px
+    ),
+    linear-gradient(160deg, #c9ead6 0%, var(--vr-mint) 45%, var(--vr-mint-deep) 100%);
+}
+
+#holoContainer .licence-photo-frame {
+  position: relative;
+  top: auto;
+  left: auto;
+  /* CorrectProportions @402: photo ≈ 170×228 (aspect ≈ 1.34) */
+  width: 170px;
+  height: 228px;
+  flex: 0 0 170px;
+  z-index: 2;
+  overflow: hidden;
+  pointer-events: none;
+  border-radius: 4px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
+  background: #dfe8e3;
+}
+
+#holoContainer .licence-photo-frame .licence-photo,
+#holoContainer .licence-photo-frame .image-overlay {
+  position: absolute;
+  inset: 0;
+  top: 0;
+  right: auto;
+  left: 0;
+  width: 100% !important;
+  height: 100% !important;
+  max-width: none;
+  object-fit: cover;
+  object-position: center top;
+  z-index: 1;
+  pointer-events: none;
+  border-radius: 4px;
+}
+
+#holoContainer .photo-holo-logos {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  opacity: 0.55;
+  /* Avoid will-change: opacity — Safari can freeze compositing updates on tilt */
+  transform: translateZ(0);
+  -webkit-transform: translateZ(0);
+}
+
+#holoContainer .holo-crest-wrap {
+  position: absolute;
+  height: 74px;
+  width: 60px;
+  pointer-events: none;
+}
+
+#holoContainer .holo-crest-1 {
+  top: 16px;
+  left: 5px;
+}
+
+#holoContainer .holo-crest-2 {
+  top: 67px;
+  left: 99px;
+}
+
+#holoContainer .holo-crest-3 {
+  top: 118px;
+  left: 5px;
+}
+
+/* 4th crest lives outside the photo, on the right behind the QR consent / Reveal button */
+#holoContainer .holo-crest-right {
+  position: absolute;
+  top: 95px;
+  right: 48px;
+  height: 72px;
+  width: 58px;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0.55;
+  transform: translateZ(0);
+  -webkit-transform: translateZ(0);
+}
+
+#holoContainer .holo-crest-right .holo-crest-img {
+  filter: brightness(1.15) contrast(1.05) drop-shadow(0 0 0.6px rgba(255, 255, 255, 0.9));
+  -webkit-filter: brightness(1.15) contrast(1.05) drop-shadow(0 0 0.6px rgba(255, 255, 255, 0.9));
+}
+
+#holoContainer .holo-crest-img {
+  position: relative;
+  top: 0;
+  left: 0;
+  height: 100% !important;
+  width: 100% !important;
+  max-width: none;
+  display: block;
+  pointer-events: none;
+  object-fit: contain;
+  opacity: 1;
+  /* Soft highlight so crests stay readable on light/dark photo areas in Safari */
+  filter: brightness(1.15) contrast(1.05) drop-shadow(0 0 0.6px rgba(255, 255, 255, 0.9));
+  -webkit-filter: brightness(1.15) contrast(1.05) drop-shadow(0 0 0.6px rgba(255, 255, 255, 0.9));
+}
+
+.qr-consent-card {
+  flex: 1;
+  min-width: 0;
+  max-width: none;
+  height: 228px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  background: #ffffff;
+  border-radius: 14px;
+  /* Match photo height; ~163px card width at 402 CSS px */
+  padding: 12px 12px;
+  box-sizing: border-box;
+  box-shadow: 0 2px 10px rgba(25, 40, 55, 0.08);
+  position: relative;
+  z-index: 3; /* keep above the right-side hologram crest */
+}
+
+.qr-consent-copy {
+  margin: 0 0 10px;
+  font-size: 12.5px;
+  line-height: 1.35;
+  color: #4b5563;
+}
+
+.qr-consent-question {
+  margin: 0 0 14px;
+  font-size: 13px;
+  line-height: 1.35;
+  font-weight: 700;
+  color: var(--vr-navy);
+  font-family: 'VIC-SemiBold', -apple-system, sans-serif;
+}
+
+.qr-reveal-btn {
+  width: 100%;
+  border: none;
+  border-radius: 999px;
+  background: var(--vr-navy-deep);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 700;
+  font-family: 'VIC-SemiBold', -apple-system, sans-serif;
+  padding: 10px 14px;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12);
+}
+
+.qr-reveal-btn:active {
+  background: #15222e;
+}
+
+
+
+
+
+
+
+
+.bar-title {
+  margin: 0;
+  padding: 0;
+  font-weight: 700;
+  font-size: 15px;
+  line-height: 1.2;
+  letter-spacing: 0.02em;
+  color: #111;
+  font-family: 'VIC-SemiBold', -apple-system, sans-serif;
+  white-space: nowrap;
+  overflow: visible;
+  text-transform: uppercase;
+}
+
+.bar-subtitle {
+  margin: 3px 0 0 0;
+  padding: 0;
+  font-size: 14px;
+  line-height: 1.2;
+  color: #111;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  white-space: nowrap;
+  overflow: visible;
+  font-weight: 500;
+}
+
+.image-section {
+  position: relative;
+  width: 100%;
+}
+
+/* Fallback if .image-overlay is used outside the photo frame */
+.image-overlay {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.enable-holo-motion {
+  display: block;
+  width: calc(100% - 40px);
+  max-width: 342px;
+  margin: 10px auto 0;
+  padding: 10px 14px;
+  border: 1px solid #cfd6de;
+  border-radius: 10px;
+  background: #f4f7f9;
+  color: #253544;
+  font-size: 14px;
+  font-weight: 600;
+  font-family: 'VIC-SemiBold', -apple-system, sans-serif;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.enable-holo-motion[hidden] {
+  display: none !important;
+}
+
+.enable-holo-motion:active {
+  background: #e8eef2;
+}
+
+.image-overlay.flicker {
+  animation: flicker 0.4s ease-in-out;
+}
+
+/* NAV ICON CONTAINER */
+.nav-icon-wrap {
+  position: relative;
+  display: block;
+  width: 36px;
+  height: 36px;
+}
+
+/* BASE STYLES */
+.nav-icon-wrap .nav-icon {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  opacity: 1 !important; /* Kept fully solid at all times */
+  will-change: clip-path, transform;
+  transition: clip-path 0.4s cubic-bezier(0.4, 0, 0.2, 1),
+              transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* --- STATE 1: INACTIVE (DEFAULT) LINK --- */
+/* Inactive icon fully unclipped */
+.nav-link:not(.active) .nav-icon-default {
+  clip-path: inset(0% 0% 0% 0%);
+  transform: scale(1);
+}
+
+/* Active icon clipped away to the center (hidden point) */
+.nav-link:not(.active) .nav-icon-active {
+  clip-path: inset(50% 50% 50% 50%);
+  transform: scale(0.8);
+}
+
+/* --- STATE 2: ACTIVE LINK --- */
+/* Inactive icon clips inward from top/bottom and left/right into a center slit */
+.nav-link.active .nav-icon-default {
+  clip-path: inset(10% 50% 10% 50%);
+  transform: scaleY(0.8);
+}
+
+/* Active icon expands outward from center to reveal the solid image */
+.nav-link.active .nav-icon-active {
+  clip-path: inset(0% 0% 0% 0%);
+  transform: scale(1);
+}
+
+.nav-link span:last-child {
+  transition: color 0.35s ease, font-weight 0.35s ease;
+}
+
+/* Force dynamic QR container styling */
+#dynamic-qr-container {
+  width: 300px !important;
+  height: 300px !important;
+  padding: 0 !important;
+  border: none !important;
+  box-shadow: none !important;
+  margin-left: 0;
+}
+
+#dynamic-qr-container canvas,
+#dynamic-qr-container img {
+  width: 300px !important;
+  height: 300px !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+.nav-vid{
+  pointer-events: none;
+  outline: none;
+  -webkit-tap-highlight-color: transparent;
+  background: transparent;
+  -webkit-user-drag: none;
+  -webkit-touch-callout: none;
+  user-select: none;
+}
+
+@keyframes flicker {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; background: red; }
+}
+
+@font-face {
+  font-family: 'VIC-SemiBold';
+  src: url('VIC-SemiBold.ttf') format('truetype');
+  font-weight: 600;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'Nexa';
+  src: url('Nexa-Trial-ExtraBold.ttf') format('truetype');
+  font-weight: 800; /* ExtraBold */
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Inter';
+  src: url('Inter-VariableFont_opsz,wght.ttf') format('truetype-variations');
+  font-weight: 100 900; /* full weight range Inter supports */
+  font-style: normal;
+  font-display: swap;
+} 
+
+/* Nav icon video sizing — active clip and exit clip sized independently
+   per icon, since they're the same <video> element reused for both.
+   JS tags the video with .video-state-active or .video-state-exit
+   depending on which clip is currently playing. */
+
+/* HOME */
+.nav-link[data-page="homepage"] .nav-icon-video.video-state-active {
+  width: 63px;
+  height: 33px;
+  margin-top: 9px;
+  margin-right: -14px;
+}
+.nav-link[data-page="homepage"] .nav-icon-video.video-state-exit {
+  width: 63px;
+  height: 33px;
+  margin-top: 9px;
+  margin-right: -14px;
+}
+
+/* VEHICLES */
+.nav-link[data-page="vehicles"] .nav-icon-video.video-state-active {
+  width: 63px;
+  height: 33px;
+  margin-top: 9px;
+  margin-right: -14px;
+}
+.nav-link[data-page="vehicles"] .nav-icon-video.video-state-exit {
+  width: 63px;
+  height: 33px;
+  margin-top: 9px;
+  margin-right: -14px;
+}
+
+/* LICENCE */
+.nav-link[data-page="licence-landing"] .nav-icon-video.video-state-active {
+  width: 63px;
+  height: 33px;
+  margin-top: 9px;
+  margin-right: -14px;
+}
+.nav-link[data-page="licence-landing"] .nav-icon-video.video-state-exit {
+  width: 63px;
+  height: 33px;
+  margin-top: 9px;
+  margin-right: -14px;
+}
+
+/* PAYMENT */
+.nav-link[data-page="payment"] .nav-icon-video.video-state-active {
+  width: 63px;
+  height: 33px;
+  margin-top: 9px;
+  margin-right: -14px;
+}
+.nav-link[data-page="payment"] .nav-icon-video.video-state-exit {
+  width: 63px;
+  height: 33px;
+  margin-top: 9px;
+  margin-right: -14px;
+}
+
+/* PROFILE */
+.nav-link[data-page="profile"] .nav-icon-video.video-state-active {
+  width: 63px;
+  height: 33px;
+  margin-top: 9px;
+  margin-right: -14px;
+}
+.nav-link[data-page="profile"] .nav-icon-video.video-state-exit {
+  width: 63px;
+  height: 33px;
+  margin-top: 9px;
+  margin-right: -14px;
+}
+
+/* Add/update in styles.css */
+
+/* Slide-Up Barcode Overlay */
+.barcode-modal {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  max-width: var(--vr-app-width);
+  height: 100%;
+  max-height: 874px;
+  margin: 0 auto;
+  background-color: #ffffff;
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  transform: translateY(100%);
+  transition: transform 0.35s cubic-bezier(0.2, 0, 0, 1);
+}
+
+.barcode-modal.active {
+  transform: translateY(0);
+}
+
+.barcode-modal-header {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr; /* CSS Grid ensures true centering regardless of button width */
+  align-items: center;
+  padding: 16px 20px;
+  border-bottom: 1px solid #e1e3e1;
+}
+
+.barcode-modal-header .title {
+  grid-column: 2; /* Keeps title dead center */
+  font-family: 'VIC-SemiBold', sans-serif;
+  font-size: 17px;
+  font-weight: 600;
+  color: #111;
+  text-align: center;
+}
+
+.barcode-modal-header .close-btn {
+  grid-column: 3;
+  font-family: 'VIC-SemiBold', sans-serif;
+  justify-self: end;
+  background: #ffffff;
+  border: 1px solid #e0e3e8;
+  padding: 8px 16px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--vr-navy);
+  cursor: pointer;
+}
+
+.barcode-modal-body {
+  padding: 30px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.barcode-modal-body h3 {
+  font-family: 'VIC-SemiBold', sans-serif;
+  font-size: 18px;
+  font-weight: 600;
+  margin-bottom: 25px;
+  color: #111;
+}
+
+.modal-barcode-img {
+  width: calc(402px - 48px);
+  height: auto;
+  margin-bottom: 25px;
+}
+
+.barcode-desc {
+  font-size: 13px;
+  color: #555;
+  line-height: 1.5;
+  max-width: 320px;
+}
+
+.barcode-desc a {
+  color: #006a4e;
+  text-decoration: underline;
+}
+
+
+/* TRIPLE WATERMARK OVERLAY */
+.coat-of-arms-hologram {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 2;
+  pointer-events: none;
+  opacity: 0.4;
+  mix-blend-mode: color-dodge;
+
+  /* Layer 1: Metallic rainbow gradient */
+  /* Layer 2: overlay-image.png repeated exactly 3 times horizontally */
+  background-image: 
+    linear-gradient(
+      135deg,
+      rgba(255, 0, 128, 0.35) 0%,
+      rgba(0, 255, 200, 0.35) 33%,
+      rgba(255, 230, 0, 0.35) 66%,
+      rgba(0, 150, 255, 0.35) 100%
+    ),
+    url('overlay-image.png');
+
+  /* Size set to 33.33% width so exactly 3 images fit evenly across */
+  background-size: 200% 200%, 33.33% auto;
+  background-repeat: repeat, repeat-x;
+  background-position: 50% 50%, center center;
+  transition: background-position 0.1s ease-out;
+}
+
+
+
+
+
+.auth-logo {
+    --shine: 0;
+
+    color: color-mix(
+        in srgb,
+        #858585 calc(100% - var(--shine) * 100%),
+        #ffffff calc(var(--shine) * 100%)
+    );
+
+    filter:
+        drop-shadow(
+            0 0 calc(var(--shine) * 12px)
+            rgba(255, 255, 255, 0.75)
+        );
+
+    text-shadow:
+        0 1px 1px rgba(255, 255, 255, 0.35),
+        0 -1px 1px rgba(0, 0, 0, 0.15);
+
+    transition: color 100ms linear, filter 100ms linear;
+}
+
+.shortcut {
+  font-family: 'VIC-SemiBold', -apple-system, sans-serif;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--vr-label);
+  margin-left: 20px;
+  margin-bottom: 14px;
+}
+
+.shortcut span {
+  color: inherit;
+}
+
+/* ===== Profile editor modal ===== */
+body.profile-editor-open {
+  overflow: hidden;
+}
+
+.profile-editor-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  background: rgba(15, 23, 32, 0.45);
+  padding: 0;
+  box-sizing: border-box;
+}
+
+.profile-editor-modal[hidden] {
+  display: none !important;
+}
+
+.profile-editor-sheet {
+  width: 100%;
+  max-width: 402px;
+  max-height: min(92vh, 820px);
+  background: #eef3f6;
+  border-radius: 20px 20px 0 0;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 -8px 32px rgba(0, 0, 0, 0.18);
+  overflow: hidden;
+  animation: profileEditorSlideUp 0.28s ease-out;
+}
+
+@keyframes profileEditorSlideUp {
+  from {
+    transform: translateY(24px);
+    opacity: 0.6;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.profile-editor-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 20px 12px;
+  background: #eef3f6;
+  flex-shrink: 0;
+}
+
+.profile-editor-header h2 {
+  margin: 0;
+  font-family: 'VIC-SemiBold', -apple-system, sans-serif;
+  font-size: 22px;
+  font-weight: 600;
+  color: #253544;
+}
+
+.profile-editor-close {
+  width: 36px;
+  height: 36px;
+  border: none;
+  border-radius: 50%;
+  background: #e2e8ee;
+  color: #253544;
+  font-size: 24px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.profile-editor-body {
+  flex: 1;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  padding: 8px 20px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.profile-editor-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  background: #fff;
+  border-radius: 16px;
+  padding: 14px 16px;
+  box-sizing: border-box;
+}
+
+.profile-editor-field > span {
+  font-size: 13px;
+  font-weight: 600;
+  color: #6b7280;
+  letter-spacing: 0.01em;
+}
+
+.profile-editor-field input[type="text"] {
+  width: 100%;
+  border: 1px solid #d7dee6;
+  border-radius: 10px;
+  padding: 12px 14px;
+  font-size: 16px;
+  color: #111;
+  background: #f8fafb;
+  box-sizing: border-box;
+  outline: none;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+.profile-editor-field input[type="text"]:focus {
+  border-color: #006a4e;
+  background: #fff;
+}
+
+.profile-photo-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.profile-photo-preview {
+  width: 72px;
+  height: 96px;
+  object-fit: cover;
+  border-radius: 8px;
+  background: #eef3f6;
+  border: 1px solid #e5e7eb;
+  flex-shrink: 0;
+}
+
+.profile-photo-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.profile-editor-hint {
+  margin: 0;
+  font-size: 12px;
+  color: #9ca3af;
+  line-height: 1.35;
+}
+
+.signature-pad-wrap {
+  width: 100%;
+  border: 1px dashed #c5ced8;
+  border-radius: 12px;
+  background: #fafbfc;
+  overflow: hidden;
+}
+
+#signature-pad {
+  display: block;
+  width: 100%;
+  height: 140px;
+  touch-action: none;
+  cursor: crosshair;
+}
+
+.signature-pad-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.profile-editor-footer {
+  display: flex;
+  gap: 10px;
+  padding: 12px 20px calc(16px + env(safe-area-inset-bottom, 0px));
+  background: #fff;
+  border-top: 1px solid #e5e7eb;
+  flex-shrink: 0;
+}
+
+.profile-editor-btn {
+  flex: 1;
+  border: none;
+  border-radius: 12px;
+  padding: 14px 16px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: 'VIC-SemiBold', -apple-system, sans-serif;
+  text-align: center;
+}
+
+.profile-editor-btn.primary {
+  background: #006a4e;
+  color: #fff;
+}
+
+.profile-editor-btn.primary:active {
+  background: #00563f;
+}
+
+.profile-editor-btn.secondary {
+  background: #e8eef2;
+  color: #253544;
+}
+
+.profile-editor-btn.secondary:active {
+  background: #d7e0e7;
+}
+
+.profile-file-label {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  flex: 0 0 auto;
+  padding: 10px 14px;
+  width: fit-content;
+}
