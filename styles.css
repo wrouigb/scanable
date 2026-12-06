@@ -2669,7 +2669,9 @@ img {
   z-index: 2;
   pointer-events: none;
   opacity: 0.55;
-  will-change: opacity;
+  /* Avoid will-change: opacity — Safari can freeze compositing updates on tilt */
+  transform: translateZ(0);
+  -webkit-transform: translateZ(0);
 }
 
 #holoContainer .holo-crest-wrap {
@@ -2711,8 +2713,10 @@ img {
   display: block;
   pointer-events: none;
   object-fit: contain;
-  opacity: 0.95;
-  filter: drop-shadow(0 0 0.4px rgba(255, 255, 255, 0.8));
+  opacity: 1;
+  /* Soft highlight so crests stay readable on light/dark photo areas in Safari */
+  filter: brightness(1.15) contrast(1.05) drop-shadow(0 0 0.6px rgba(255, 255, 255, 0.9));
+  -webkit-filter: brightness(1.15) contrast(1.05) drop-shadow(0 0 0.6px rgba(255, 255, 255, 0.9));
 }
 
 .qr-consent-card {

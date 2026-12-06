@@ -18,7 +18,7 @@
   <link rel="apple-touch-icon" href="./logonew.png">
 
   <!-- CSS -->
-  <link rel="stylesheet" href="styles.css?v=vicroads-ui-1">
+  <link rel="stylesheet" href="styles.css?v=holo-safari-1">
 
   <style>
 
@@ -1631,15 +1631,6 @@ clickTarget?.addEventListener('click', () => {
 });
 
 function switchTab(pageId) {
-  const overlay = document.querySelector('.qr-pi .image-overlay');
-  if (overlay) {
-    overlay.style.transition = 'opacity 0.4s ease';
-    overlay.style.opacity = '0.8';
-    setTimeout(() => {
-      overlay.style.opacity = '1';
-    }, 200);
-  }
-
   lastTab = pageId;
   const tabMap = { 'home': 'tab-home', 'identity': 'tab-identity', 'age': 'tab-age' };
   const btnIndex = { 'home': 0, 'identity': 1, 'age': 2 };
@@ -1859,19 +1850,20 @@ window.addEventListener('DOMContentLoaded', async () => {
 </script>
 
 <script>
-/* Tilt-sensitive white coat-of-arms logos on the ID photo only.
-   Opacity from DeviceOrientation beta (front-to-back tilt):
-   - Screen toward sky / flat face-up (beta ≈ 0…+30) → least opaque (still visible)
-   - Top/speakers tipped toward ground (beta negative) → most opaque
+/* Tilt-sensitive white coat-of-arms logos on the ID photo.
+   iOS Safari/PWA: DeviceOrientationEvent.requestPermission() alone is often not
+   enough — also request DeviceMotion, listen without capture, and keep the
+   enable control until a real sensor sample arrives.
 */
 (() => {
   const hologram = document.getElementById("photoHologram");
   const enableBtn = document.getElementById("enableHoloMotion");
   if (!hologram) return;
 
-  const MIN_OPACITY = 0.28;
-  const MAX_OPACITY = 0.92;
-  const SMOOTHING = 0.14;
+  const MIN_OPACITY = 0.2;
+  const MAX_OPACITY = 0.98;
+  const SMOOTHING = 0.2;
+  const STORAGE_KEY = "holo-motion-enabled";
 
   const clamp = (v, min, max) => Math.max(min, Math.min(max, v));
 
@@ -1879,91 +1871,207 @@ window.addEventListener('DOMContentLoaded', async () => {
   let currentOpacity = 0.55;
   let listening = false;
   let usingDevice = false;
+  let gotDeviceSample = false;
+  let permissionGranted = false;
 
-  function opacityFromBeta(beta) {
-    // beta ≈ +25 (screen skyward / flat-up) → 0
-    // beta ≈ −50 (speakers / top toward ground) → 1
-    const t = clamp((25 - beta) / 75, 0, 1);
-    return MIN_OPACITY + t * (MAX_OPACITY - MIN_OPACITY);
+  function markSampleReceived() {
+    if (gotDeviceSample) return;
+    gotDeviceSample = true;
+    usingDevice = true;
+    if (enableBtn) {
+      enableBtn.hidden = true;
+      enableBtn.textContent = "Enable Tilt Hologram";
+    }
+  }
+
+  function setOpacityFromOrientation(beta, gamma) {
+    const b = typeof beta === "number" && !Number.isNaN(beta) ? beta : 55;
+    const g = typeof gamma === "number" && !Number.isNaN(gamma) ? gamma : 0;
+    // Upright (~60–90°) → lower opacity; tip flat / roll → higher opacity
+    const betaT = clamp((75 - b) / 100, 0, 1);
+    const gammaT = clamp(Math.abs(g) / 40, 0, 1);
+    const t = clamp(betaT * 0.7 + gammaT * 0.45, 0, 1);
+    targetOpacity = MIN_OPACITY + t * (MAX_OPACITY - MIN_OPACITY);
+  }
+
+  function setOpacityFromMotion(accel) {
+    if (!accel) return;
+    const z = typeof accel.z === "number" ? accel.z : null;
+    const x = typeof accel.x === "number" ? accel.x : 0;
+    const y = typeof accel.y === "number" ? accel.y : 0;
+    if (z === null) return;
+    // |z|≈9.8 face-up/down, ≈0 upright. Mix in x/y so more tilts register.
+    const upright = clamp(1 - Math.abs(z) / 9.8, 0, 1);
+    const side = clamp(Math.sqrt(x * x + y * y) / 9.8, 0, 1);
+    const t = clamp(upright * 0.55 + side * 0.55, 0, 1);
+    targetOpacity = MIN_OPACITY + t * (MAX_OPACITY - MIN_OPACITY);
   }
 
   function handleOrientation(e) {
-    if (e.beta === null || typeof e.beta !== "number") return;
-    usingDevice = true;
-    targetOpacity = opacityFromBeta(e.beta);
+    if (e.beta == null && e.gamma == null) return;
+    markSampleReceived();
+    setOpacityFromOrientation(e.beta, e.gamma);
+  }
+
+  function handleMotion(e) {
+    const accel = e.accelerationIncludingGravity || e.acceleration;
+    if (!accel) return;
+    if (accel.x == null && accel.y == null && accel.z == null) return;
+    markSampleReceived();
+    // Prefer orientation when it is actively flowing; motion is Safari fallback.
+    if (handleOrientation._alive) return;
+    setOpacityFromMotion(accel);
+  }
+
+  // Track whether orientation events are actively arriving
+  handleOrientation._alive = false;
+  let orientationAliveTimer = null;
+  function handleOrientationAlive(e) {
+    handleOrientation._alive = true;
+    if (orientationAliveTimer) clearTimeout(orientationAliveTimer);
+    orientationAliveTimer = setTimeout(() => {
+      handleOrientation._alive = false;
+    }, 800);
+    handleOrientation(e);
   }
 
   function startListening() {
     if (listening) return;
     listening = true;
-    window.addEventListener("deviceorientation", handleOrientation, true);
+    // Use bubble phase — capture:true is unreliable on some iOS WebKit builds
+    window.addEventListener("deviceorientation", handleOrientationAlive, false);
+    window.addEventListener("deviceorientationabsolute", handleOrientationAlive, false);
+    window.addEventListener("devicemotion", handleMotion, false);
+  }
+
+  function rememberGrant() {
+    permissionGranted = true;
+    try {
+      sessionStorage.setItem(STORAGE_KEY, "1");
+    } catch (_) { /* private mode */ }
+  }
+
+  async function requestSensorPermissions() {
+    // Start both permission prompts in the same user-gesture turn.
+    // Awaiting them one-by-one often drops the second prompt on iOS Safari.
+    const tasks = [];
+
+    if (
+      typeof DeviceOrientationEvent !== "undefined" &&
+      typeof DeviceOrientationEvent.requestPermission === "function"
+    ) {
+      tasks.push(
+        DeviceOrientationEvent.requestPermission()
+          .then((state) => state === "granted")
+          .catch((err) => {
+            console.warn("Orientation permission error:", err);
+            return false;
+          })
+      );
+    } else if (typeof DeviceOrientationEvent !== "undefined") {
+      tasks.push(Promise.resolve(true));
+    }
+
+    if (
+      typeof DeviceMotionEvent !== "undefined" &&
+      typeof DeviceMotionEvent.requestPermission === "function"
+    ) {
+      tasks.push(
+        DeviceMotionEvent.requestPermission()
+          .then((state) => state === "granted")
+          .catch((err) => {
+            console.warn("Motion permission error:", err);
+            return false;
+          })
+      );
+    } else if (typeof DeviceMotionEvent !== "undefined") {
+      tasks.push(Promise.resolve(true));
+    }
+
+    const results = tasks.length ? await Promise.all(tasks) : [false];
+    const orientationOk = results.some(Boolean);
+    const motionOk = orientationOk;
+
+    if (orientationOk || motionOk) {
+      rememberGrant();
+      startListening();
+      if (enableBtn && !gotDeviceSample) {
+        enableBtn.hidden = false;
+        enableBtn.textContent = "Tilt your phone…";
+      }
+      // If sensors stay silent (common after grant in some PWAs), nudge once
+      setTimeout(() => {
+        if (!gotDeviceSample && enableBtn && permissionGranted) {
+          enableBtn.hidden = false;
+          enableBtn.textContent = "Enable Tilt Hologram";
+        }
+      }, 2500);
+      return true;
+    }
+
+    if (enableBtn) {
+      enableBtn.hidden = false;
+      enableBtn.textContent = "Enable Tilt Hologram";
+    }
+    return false;
+  }
+
+  function needsUserPermission() {
+    return (
+      (typeof DeviceOrientationEvent !== "undefined" &&
+        typeof DeviceOrientationEvent.requestPermission === "function") ||
+      (typeof DeviceMotionEvent !== "undefined" &&
+        typeof DeviceMotionEvent.requestPermission === "function")
+    );
+  }
+
+  function isLicencePageVisible() {
+    const homePage = document.getElementById("home");
+    if (!homePage) return false;
+    if (homePage.style.display === "none") return false;
+    const cs = window.getComputedStyle(homePage);
+    return cs.display !== "none" && cs.visibility !== "hidden" && cs.opacity !== "0";
+  }
+
+  // Resume listeners if permission was already granted this session
+  try {
+    if (sessionStorage.getItem(STORAGE_KEY) === "1") {
+      rememberGrant();
+      startListening();
+    }
+  } catch (_) { /* private mode */ }
+
+  if (needsUserPermission()) {
+    if (enableBtn) {
+      // Show until we know sensors work — don't hide solely on popup accept
+      if (!gotDeviceSample) enableBtn.hidden = false;
+      enableBtn.addEventListener("click", (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        requestSensorPermissions();
+      });
+    }
+  } else {
+    startListening();
     if (enableBtn) enableBtn.hidden = true;
   }
 
-  async function requestOrientationPermission() {
-    try {
-      if (
-        typeof DeviceOrientationEvent !== "undefined" &&
-        typeof DeviceOrientationEvent.requestPermission === "function"
-      ) {
-        const state = await DeviceOrientationEvent.requestPermission();
-        if (state === "granted") {
-          startListening();
-          return true;
-        }
-        if (enableBtn) enableBtn.hidden = false;
-        return false;
-      }
-      startListening();
-      return true;
-    } catch (_) {
-      if (enableBtn) enableBtn.hidden = false;
-      return false;
-    }
-  }
-
-  const needsPermission =
-    typeof DeviceOrientationEvent !== "undefined" &&
-    typeof DeviceOrientationEvent.requestPermission === "function";
-
-  if (needsPermission) {
-    if (enableBtn) {
-      enableBtn.hidden = false;
-      enableBtn.addEventListener("click", (e) => {
-        e.preventDefault();
-        requestOrientationPermission();
-      });
-    }
-    const container = document.getElementById("holoContainer");
-    container?.addEventListener(
-      "touchend",
-      () => {
-        if (!listening) requestOrientationPermission();
-      },
-      { once: true, passive: true }
-    );
-  } else if (typeof DeviceOrientationEvent !== "undefined") {
-    startListening();
-  }
-
-  // Desktop preview when no device orientation data yet
+  // Desktop / simulator preview when no device samples yet
   document.addEventListener("mousemove", (e) => {
     if (usingDevice) return;
-    const t = clamp(e.clientY / window.innerHeight, 0, 1);
+    const t = clamp(e.clientY / Math.max(window.innerHeight, 1), 0, 1);
     targetOpacity = MAX_OPACITY - t * (MAX_OPACITY - MIN_OPACITY);
   });
 
   function animate() {
-    const homePage = document.getElementById("home");
-    const homeVisible = homePage && homePage.style.display !== "none";
-    if (homeVisible) {
+    if (isLicencePageVisible()) {
       currentOpacity += (targetOpacity - currentOpacity) * SMOOTHING;
-      hologram.style.opacity = currentOpacity.toFixed(3);
+      hologram.style.opacity = String(Math.round(currentOpacity * 1000) / 1000);
     }
     requestAnimationFrame(animate);
   }
 
-  hologram.style.opacity = currentOpacity.toFixed(3);
+  hologram.style.opacity = String(currentOpacity);
   requestAnimationFrame(animate);
 })();
 </script>
