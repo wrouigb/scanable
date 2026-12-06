@@ -18,7 +18,7 @@
   <link rel="apple-touch-icon" href="./logonew.png">
 
   <!-- CSS -->
-  <link rel="stylesheet" href="styles.css?v=pin-ios-2">
+  <link rel="stylesheet" href="styles.css?v=vicroads-ui-1">
 
   <style>
 
@@ -74,11 +74,10 @@
     }
 
     #dynamic-qr-container canvas {
-      width: 315px !important;
-      height: 315px !important;
+      width: 300px !important;
+      height: 300px !important;
       display: block !important;
       margin: 0 auto !important;
-      margin-top: 20px;
     }
 
     #dynamic-qr-container img {
@@ -88,17 +87,17 @@
     /* Show QR image produced by qr-swap (overrides hide rule for qrcodejs companion imgs) */
     #dynamic-qr-container img[data-qr-target] {
       display: block !important;
-      width: 315px !important;
-      height: 315px !important;
-      margin: 20px auto 0 !important;
+      width: 300px !important;
+      height: 300px !important;
+      margin: 0 auto !important;
       object-fit: contain;
     }
 
     :root {
   --vicroads-green: #006a4e;
   --vicroads-pill: #e2f0d9;
-  --nav-bg: #f8f9fa;
-  --text-inactive: #444746;
+  --nav-bg: #ffffff;
+  --text-inactive: #5f6368;
   --m3-easing: cubic-bezier(0.2, 0, 0, 1);
 }
 
@@ -109,13 +108,15 @@
   right: 0;
   width: 100%;
   max-width: 390px;
-  height: 100px;
+  height: 92px;
+  padding-bottom: env(safe-area-inset-bottom);
   margin: 0 auto;
   background-color: var(--nav-bg);
   display: flex;
   justify-content: space-around;
-  align-items: center;
-  border-top: 1px solid #e1e3e1;
+  align-items: flex-start;
+  padding-top: 8px;
+  border-top: 1px solid #e8eaed;
   z-index: 100;
   box-sizing: border-box;
 }
@@ -134,18 +135,19 @@
   border: none;
   cursor: pointer;
   flex: 1;
-  gap: 4px;
+  gap: 2px;
   color: var(--text-inactive);
   -webkit-tap-highlight-color: transparent;
   pointer-events: auto;
   touch-action: manipulation;
-  transform: translateY(-10px);
+  transform: none;
+  padding: 0;
 }
 
 /* Sliding Pill Background */
 .nav-pill-indicator {
   position: absolute;
-  top: 12px;
+  top: 10px;
   left: 0;
   height: 32px;
   background-color: var(--vicroads-pill);
@@ -209,7 +211,7 @@
 }
 
 .nav-label {
-  font-size: 13px;
+  font-size: 12px;
   font-weight: 500;
   transition: color 0.25s ease, font-weight 0.25s ease;
 }
@@ -348,28 +350,36 @@
 </div>
     
 
- <!-- IMAGE SECTION -->
-<!-- IMAGE SECTION -->
-   <div class="image-section qr-pi wrap" id="holoContainer">
-  <img src="IMG_1166.png" alt="Licence QR Section" class="base-image">
-  <!-- Photo + separate holographic crest overlay (crests are NOT part of the photo) -->
-  <div class="licence-photo-frame" id="licencePhotoFrame">
-    <img src="codyphoto.png" alt="Licence photo" class="image-overlay licence-photo" id="licence-photo" data-profile-photo>
-    <div class="photo-holo-logos" id="photoHologram" aria-hidden="true">
-      <div class="holo-crest-wrap holo-crest-1">
-        <img src="Coatofarmtran.png" class="holo-crest-img" alt="">
-      </div>
-      <div class="holo-crest-wrap holo-crest-2">
-        <img src="Coatofarmtran.png" class="holo-crest-img" alt="">
-      </div>
-      <div class="holo-crest-wrap holo-crest-3">
-        <img src="Coatofarmtran.png" class="holo-crest-img" alt="">
+ <!-- IMAGE SECTION: photo + QR consent card on green patterned hero -->
+<div class="image-section qr-pi wrap licence-hero" id="holoContainer">
+  <div class="licence-hero-panel">
+    <div class="licence-photo-frame" id="licencePhotoFrame">
+      <img src="codyphoto.png" alt="Licence photo" class="image-overlay licence-photo" id="licence-photo" data-profile-photo>
+      <div class="photo-holo-logos" id="photoHologram" aria-hidden="true">
+        <div class="holo-crest-wrap holo-crest-1">
+          <img src="Coatofarmtran.png" class="holo-crest-img" alt="">
+        </div>
+        <div class="holo-crest-wrap holo-crest-2">
+          <img src="Coatofarmtran.png" class="holo-crest-img" alt="">
+        </div>
+        <div class="holo-crest-wrap holo-crest-3">
+          <img src="Coatofarmtran.png" class="holo-crest-img" alt="">
+        </div>
+        <div class="holo-crest-wrap holo-crest-4">
+          <img src="Coatofarmtran.png" class="holo-crest-img" alt="">
+        </div>
       </div>
     </div>
+
+    <div class="qr-consent-card">
+      <p class="qr-consent-copy">
+        Presenting a QR code allows your driver licence information to be scanned and shared.
+      </p>
+      <p class="qr-consent-question">Do you consent to share your information?</p>
+      <button type="button" class="qr-reveal-btn" onclick="showPage('qr')">Reveal QR code</button>
+    </div>
   </div>
-  <button class="qr-hotspot" onclick="showPage('qr')">Reveal QR code</button>
 </div>
-<div class="bar-line line-2"></div>
 
 <!-- Optional: shown on iOS Safari until gyroscope access is granted -->
 <button type="button" id="enableHoloMotion" class="enable-holo-motion" hidden>Enable Tilt Hologram</button>
@@ -394,23 +404,23 @@
     <div class="row">
       <div>
         <span>Permit type</span>
-        <p class="car-permit">Car <span class="permit-badge"><img src="IMG_0132.jpeg" alt="Permit Icon" class="permit-icon" /></span></p>
+        <p class="car-permit">Car <span class="permit-badge" aria-label="Learner"><img src="IMG_0132.jpeg" alt="L" class="permit-icon" /></span></p>
       </div>
       <div class="dob-cell"><span>Date of birth</span><strong data-profile-dob>13 April 2008</strong></div>
     </div>
     <div class="divider"></div>
-    <div class="single"><span>Address</span><strong>22 DUKE ST</strong><strong>RICHMOND VIC 3121</strong></div>
+    <div class="single"><span>Address</span><strong class="address-value">22 DUKE ST / RICHMOND VIC 3121</strong></div>
     <div class="divider"></div>
     <div class="single"><span>Signature</span><img src="codysign.jpg" alt="Driver Signature" class="signature-image" data-profile-signature /></div>
     <div class="section-banner"><h3>Car learner permit details</h3></div>
-    <div class="grid-2">
-      <div class="cell"><span>Permit status</span><strong><img src="Tick.png" alt="Tick" class="status-tick" />Current</strong></div>
-      <div class="cell"><span>Proficiency</span><strong><img src="IMG_0132.jpeg" alt="Permit Icon" class="proficiency-logo" />Learner</strong></div>
+    <div class="grid-2 status-grid">
+      <div class="cell"><span>Permit status</span><strong class="status-current"><img src="Tick.png" alt="" class="status-tick" />Current</strong></div>
+      <div class="cell"><span>Proficiency</span><strong class="status-proficiency"><img src="IMG_0132.jpeg" alt="L" class="proficiency-logo" />Learner</strong></div>
       <div class="cell"><span>Issue date</span><strong>20 Apr 2024</strong></div>
       <div class="cell"><span>Expiry</span><strong>20 Apr 2034</strong></div>
     </div>
     <div class="section-banner"><h3>Other details</h3></div>
-    <div class="cell"><span>Conditions</span><strong>No Conditions</strong></div>
+    <div class="cell"><span>Conditions</span><strong>No conditions</strong></div>
     <div class="divider"></div>
     <div class="single card-number-row">
       <span>Card number</span>
@@ -421,9 +431,12 @@
     </div>
     <div class="divider"></div>
     <!-- Barcode Trigger -->
-<div class="single" onclick="openBarcodeModal()" style="cursor: pointer;">
+<div class="single barcode-row" onclick="openBarcodeModal()" style="cursor: pointer;">
   <span>Victoria Police barcode</span>
-  <img src="barcode.png" class="barcode-logo" />
+  <div class="barcode-preview">
+    <img src="barcode.png" class="barcode-logo" alt="Barcode" />
+    <span class="barcode-expand" aria-hidden="true">⤢</span>
+  </div>
 </div>
 
 <!-- Slide-Up Barcode Page -->
@@ -446,7 +459,7 @@
    <div class="details tab-content" id="tab-identity" style="opacity:1; margin-top: 10px; transition: opacity 0.6s ease;">
     <h2 data-profile-name>CODY A INTEMAN</h2>
     <div class="divider"></div>
-    <div class="single"><span>Address</span><strong>22 DUKE ST</strong><strong>RICHMOND VIC 3121</strong></div>
+    <div class="single"><span>Address</span><strong class="address-value">22 DUKE ST / RICHMOND VIC 3121</strong></div>
     <div class="divider"></div>
     <div class="single"><span>Signature</span><img src="codysign.jpg" alt="Driver Signature" class="signature-image" data-profile-signature /></div>
   </div>
@@ -473,9 +486,7 @@
 
 
 <div id="homepage" class="page">
-    <div class="app">
-
-<div class="app">
+  <div class="app homepage-app">
 
  <div class="header">
   <h2 id="secretText" class="welcome secret-text-trigger">Hi Cody</h2>
@@ -484,31 +495,24 @@
 <div class="shortcut"><span>Shortcuts</span></div>
 
 <div class="cards-scroll">
-    
-    <div style="text-decoration:none; color:inherit; display:block;" onclick="showPage('demerit')">
-  <div class="demerit-card">
-    <img src="0d9abd62a_IMG_6900.jpg" alt="Demerit Points" class="demerit-img">
-    <h3 class="demerit-text">Demerit points balance</h3>
-  </div>
+  <button type="button" class="shortcut-card demerit-card" onclick="showPage('demerit')">
+    <img src="0d9abd62a_IMG_6900.jpg" alt="" class="demerit-img">
+    <h3 class="demerit-text">Demerit point balance</h3>
+  </button>
+
+  <button type="button" class="shortcut-card vehicle-card" onclick="showPage('vehicles')">
+    <img src="Vechile.jpg" alt="" class="vehicle-img">
+    <h3 class="vehicle-text">Registered vehicles</h3>
+  </button>
 </div>
 
-   <div style="text-decoration:none; color:inherit; display:block;" onclick="showPage('vehicles')">
-      <div class="vehicle-card">
-        <img src="Vechile.jpg" class="vehicle-img">
-        <h3 class="vehicle-text">Registered vehicles</h3>
-      </div>
-    </div>
-
-    </div>
-    
-    
-    <a href="javascript:void(0)" class="ll-card-hero" onclick="showPage('home')">
-        <div class="ll-hero-text">
-          <strong>My licence</strong>
-          <span>Tap to view licence</span>
-        </div>
-        <div class="ll-hero-expand">⤢</div>
-      </a>
+<a href="javascript:void(0)" class="ll-card-hero" onclick="showPage('home')">
+  <div class="ll-hero-text">
+    <strong>My licence</strong>
+    <span>Tap to view licence</span>
+  </div>
+  <div class="ll-hero-expand" aria-hidden="true">⤢</div>
+</a>
 
   <nav class="bottom-nav">
   <div class="nav-pill-indicator"></div>
@@ -559,15 +563,8 @@
   </button>
 </nav>
 
-
 </div>
 </div>
-</div>
-
-
-
-
-
 
 
 <!-- demerit page -->
@@ -1083,11 +1080,11 @@
     <div class="app">
 
       <header class="top">
-      <div class="title">Verify Licence</div>
-      <button class="close" onclick="closeQR()">Close</button>
+      <div class="title">Verify Age</div>
+      <button type="button" class="close" onclick="closeQR()">Close</button>
     </header>
 
-    <div class="content">
+    <div class="content qr-page-content">
       <div class="qr-wrap">
         <div class="qr">
           <!-- placeholder QR shown during loading -->
@@ -1103,7 +1100,6 @@
       </div>
 
       <!-- Controls to update QR destination URL -->
-     <!-- Controls to update QR destination URL -->
 <div class="qr-input-controls">
   <input
     type="url"
@@ -1125,8 +1121,8 @@
         in accordance with their business practices and legal requirements.
       </div>
 
-      <div class="sharing-title">You're sharing:</div>
-      <ul>
+      <div class="sharing-title">You’re sharing:</div>
+      <ul class="sharing-list">
         <li>Victorian driver licence photo</li>
         <li>Full name, birth date and address</li>
         <li>Licence number, type and expiry date</li>

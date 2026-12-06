@@ -1,4 +1,21 @@
 /* GLOBAL STYLES */
+:root {
+  --vr-navy: #253544;
+  --vr-navy-deep: #1b2b39;
+  --vr-text: #3c4a60;
+  --vr-label: #6d7788;
+  --vr-yellow: #ffcd00;
+  --vr-green: #006a4e;
+  --vr-green-soft: #e2f0d9;
+  --vr-mint: #b8e0c8;
+  --vr-mint-deep: #9fd4b4;
+  --vr-success: #22a45d;
+  --vr-bg: #f4f7f9;
+  --vr-divider: #e5e7eb;
+  --vr-card-radius: 16px;
+  --vr-app-width: 390px;
+}
+
 * {
   box-sizing: border-box;
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
@@ -7,7 +24,7 @@
 
 html, body {
   width: 100%;
-  max-width: 402px;
+  max-width: var(--vr-app-width);
   height: 100%;
   height: 100dvh;
   margin: 0 auto;
@@ -146,7 +163,7 @@ body {
 }
 
 .app {
-  max-width: 402px;
+  max-width: var(--vr-app-width);
   width: 100%;
   height: 874px;
   margin: 0 auto;
@@ -205,9 +222,10 @@ body {
 .top-header .title {
   position: relative;
   z-index: 20;
-  font-size: 16px;
+  font-size: 17px;
   font-weight: 600;
-  color: #1f2937;
+  color: var(--vr-navy);
+  font-family: 'VIC-SemiBold', -apple-system, sans-serif;
 
   /* Same fix as .back above */
   transform: translateZ(0);
@@ -295,12 +313,14 @@ animated-fade-bg {
 .refresh {
   text-align: center;
   font-size: 12px;
-  color: #3C4A60;
-  padding: 10px 0;
+  color: var(--vr-label);
+  padding: 8px 0 12px;
+  letter-spacing: 0.01em;
 }
 
 .refresh strong {
   font-weight: 600;
+  color: var(--vr-text);
 }
 
 /* LICENCE BAR */
@@ -348,37 +368,29 @@ animated-fade-bg {
 
 .segmented {
   display: flex;
-  align-items: center; /* Vertically centers the buttons and pill inside the 36px outline */
-  
-  /* ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â°ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â¦ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¸ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚ÂºÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¯ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¸ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â OUTLINE CONTAINER DIMENSIONS */
-  width: 341px; 
-  height: 36px; 
-  
-  /* ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â°ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â¦ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¸ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚ÂºÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¯ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¸ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â 36px GAP FROM CONTENT ABOVE */
-  margin: 36px auto 0 20px; /* 36px top gap, auto right, 0 bottom, 20px left margin */
-  
+  align-items: center;
+  width: calc(100% - 40px);
+  max-width: 350px;
+  height: 40px;
+  margin: 20px auto 0;
   background: #ffffff;
   border-radius: 999px;
-  border: 1px solid #e5e7eb;
+  border: 1px solid #d9dee5;
   position: relative;
   box-sizing: border-box;
+  padding: 2px;
 }
 
 .segmented .slider-pill {
   position: absolute;
-  
-  /* ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â°ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â¦ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¸ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚ÂºÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¯ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¸ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â SLIDER PILL DIMENSIONS */
-  width: 113px !important; 
-  height: 33px !important;
-  
-  /* Vertically centers the 33px pill inside the 36px container */
-  top: 50%;
-  transform: translateY(-50%);
-  left: 4px; /* Adjust this value if you need to align the pill starting point */
-  
-  background: #253544;
+  width: 33.333%;
+  height: calc(100% - 4px);
+  top: 2px;
+  left: 2px;
+  transform: none;
+  background: var(--vr-navy-deep);
   border-radius: 999px;
-  transition: left 0.6s ease, width 0.6s ease;
+  transition: left 0.45s cubic-bezier(0.2, 0, 0, 1), width 0.45s cubic-bezier(0.2, 0, 0, 1);
   z-index: 0;
 }
 
@@ -388,28 +400,26 @@ animated-fade-bg {
   display: flex;
   align-items: center;
   justify-content: center;
-  
-  /* ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â°ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â¦ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¸ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚ÂºÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¯ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¸ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â INDIVIDUAL TOGGLE BUTTON DIMENSIONS */
-  width: 113px; 
-  height: 36px; 
-  
-  border-radius: 999px; /* Rounded pill style to match the container outline */
+  flex: 1;
+  width: auto;
+  height: 100%;
+  border-radius: 999px;
   font-size: 14px;
   font-weight: 600;
   cursor: pointer;
-  color: #1f2937;
+  color: var(--vr-text);
   font-family: 'VIC-SemiBold', -apple-system, sans-serif;
-  
   transition: color 0.2s ease;
   position: relative;
   z-index: 1;
   box-sizing: border-box;
   padding: 0;
+  -webkit-tap-highlight-color: transparent;
 }
 
 .segmented button.active {
   background: transparent;
-  color: white;
+  color: #fff;
 }
 
 
@@ -555,44 +565,54 @@ button.active {
 
 /* DETAILS */
 .details {
-  padding: 0 16px 24px;
+  padding: 0 20px 24px;
 }
 
 .details h2 {
-  margin-bottom: 20px;
-  margin-top: 58px;
-  font-size: 20px;
-  color: #3c4a60;
+  margin-bottom: 16px;
+  margin-top: 28px;
+  font-size: 22px;
+  line-height: 1.2;
+  letter-spacing: 0.01em;
+  color: var(--vr-navy);
   font-family: 'VIC-SemiBold', -apple-system, sans-serif;
+  font-weight: 700;
+  text-transform: uppercase;
 }
 
 #tab-identity h2 {
-  margin-top: 42px;
+  margin-top: 28px;
 }
 
-.row{
-  display:flex;
-  justify-content:flex-start; /* don't push to far right */
-  gap: 74px;                  /* controls how "middle" the right column is */
-  margin-bottom: 24px;
-  color: #3c4a60;
+.row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px 24px;
+  margin-bottom: 20px;
+  color: var(--vr-text);
 }
 
+.row > div {
+  min-width: 0;
+}
 
 .row span {
-  font-size: 14px;
-  color: #6D7788;
+  font-size: 13px;
+  color: var(--vr-label);
+  display: block;
 }
 
 .row .dob-cell {
-  margin-left: 21px;   /* adjust to taste */
+  margin-left: 0;
 }
 
 .row strong {
   display: block;
   margin-top: 6px;
   font-size: 16px;
+  color: var(--vr-navy);
   font-family: 'VIC-SemiBold', -apple-system, sans-serif;
+  font-weight: 700;
 }
 
 .badge {
@@ -623,19 +643,29 @@ h3 {
 }
 
 .single {
-  margin-bottom: 24px;
-  color: #384B62;
+  margin-bottom: 20px;
+  color: var(--vr-navy);
 }
 
 .single span {
-  font-size: 12px;
-  color: #6d7788;
+  font-size: 13px;
+  color: var(--vr-label);
+  display: block;
 }
 
 .single strong {
   display: block;
-  margin-top: 4px;
+  margin-top: 6px;
+  font-size: 16px;
+  color: var(--vr-navy);
   font-family: 'VIC-SemiBold', -apple-system, sans-serif;
+  font-weight: 700;
+  text-transform: uppercase;
+  line-height: 1.35;
+}
+
+.single strong.address-value {
+  letter-spacing: 0.01em;
 }
 
 .muted {
@@ -666,94 +696,107 @@ h3 {
 
 .divider {
   height: 1px;
-  background: #d1d5db;
-  margin: 12px 0 16px;
+  background: var(--vr-divider);
+  margin: 14px 0 18px;
   border-radius: 1px;
 }
 
 /* GRID-2 STACKED */
 .grid-2 {
   display: grid;
-  grid-template-columns: 1fr; /* single column */
-  gap: 16px;                  /* vertical spacing */
+  grid-template-columns: 1fr;
+  gap: 18px;
 }
 
 .cell span {
-  font-size: 12px;
-  color: #6d7788;
+  font-size: 13px;
+  color: var(--vr-label);
+  display: block;
 }
 
 .cell strong {
-  display: block;
-  margin-top: 4px;
-  color: #3c4a60;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 6px;
+  color: var(--vr-navy);
+  font-size: 16px;
   font-family: 'VIC-SemiBold', -apple-system, sans-serif;
+  font-weight: 700;
+}
+
+.status-current {
+  color: var(--vr-navy) !important;
 }
 
 .section-banner {
   position: relative;
-  margin: 24px -16px 12px;       /* negative horizontal margin to stretch full width of container */
-  background-color: #ECEDEF;   /* light gray-blue background */
-  padding: 8px 16px;           /* vertical and horizontal padding */
+  margin: 24px -20px 16px;
+  background-color: #f0f1f3;
+  padding: 10px 20px;
 }
 
 .section-banner h3 {
-  margin: 0;                   /* remove default margin */
-  font-size: 0.875rem;         /* text-sm in Tailwind (14px) */
-  font-weight: 600;             /* semibold */
-  color: #3C4A60;              /* muted dark gray-blue text */
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--vr-navy);
+  font-family: 'VIC-SemiBold', -apple-system, sans-serif;
 }
+
 .signature-image {
-  width: auto;           /* do not stretch full width */
-  max-width: 200px;      /* adjust to desired width */
-  height: auto;          /* maintain aspect ratio */
+  width: auto;
+  max-width: 180px;
+  height: auto;
+  max-height: 72px;
   display: block;
-  margin-top: 4px;       /* spacing below the label */
-  object-fit: contain;   /* keeps proportions */
+  margin-top: 8px;
+  object-fit: contain;
+  filter: contrast(1.05);
 }
 
 .car-permit {
-  font-weight: 700;              /* semibold */
-  color: #3c4a60;                   /* dark text (similar to text-gray-900) */
-  display: flex;                 /* flex container to align text + badge */
-  align-items: center;           /* vertically center badge with text */
-  gap: 4px;                      /* space between text and badge */
-  margin: 0;                     /* remove default margin if needed */
+  font-weight: 700;
+  color: var(--vr-navy);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 6px 0 0;
+  font-size: 16px;
   font-family: 'VIC-SemiBold', -apple-system, sans-serif;
 }
 
 .permit-badge {
-  display: inline-flex;          /* center contents inside badge */
+  display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 2px 1px;              /* px-1.5 py-0.5 equivalent */          /* slightly rounded corners */
+  padding: 0;
+  line-height: 0;
 }
 
 .permit-icon {
-  width: 20px;                   /* roughly text-xs size */
-  height: 20px;
-  object-fit: contain;           /* maintain image proportions */
+  width: 22px;
+  height: 22px;
+  object-fit: contain;
   display: block;
-  margin-top: 3px;
-  border-radius: 2px;
+  border-radius: 3px;
 }
 
 .status-tick {
-  width: 24px;            /* adjust to match text height */
-  height: 24px;
+  width: 22px;
+  height: 22px;
   object-fit: contain;
   display: inline-block;
-  vertical-align: middle; /* aligns tick with text baseline */
-  margin-right: 4px;      /* space between tick and "Current" */
+  flex-shrink: 0;
 }
 
 .proficiency-logo {
-  width: 24px;             /* match text height */
-  height: 24px;            
-  object-fit: contain;     
-  display: inline-block;    
-  vertical-align: middle;  /* aligns image with text baseline */
-  margin-right: 4px;       /* spacing between logo and text */
+  width: 22px;
+  height: 22px;
+  object-fit: contain;
+  display: inline-block;
+  flex-shrink: 0;
+  border-radius: 3px;
 }
 
 .a-logo {
@@ -772,10 +815,31 @@ h3 {
   display: block;
 }
 
+.barcode-row .barcode-preview {
+  position: relative;
+  margin-top: 10px;
+  display: flex;
+  align-items: center;
+}
+
 .barcode-logo {
-    width: calc(402px - 30px);
-    margin-top: 10px;
-    align-items: center;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  display: block;
+  object-fit: contain;
+}
+
+.barcode-expand {
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--vr-label);
+  font-size: 18px;
+  line-height: 1;
+  background: linear-gradient(90deg, transparent, #fff 40%);
+  padding: 8px 0 8px 20px;
 }
 
 .card-number-wrapper {
@@ -823,24 +887,9 @@ h3 {
   margin-top: 10px;
 }
 
-.qr-hotspot{
-  position: absolute;
-
-  /* ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â°ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â¦ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¸ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã¢â‚¬Â¹Ãƒâ€¦Ã¢â‚¬Å“ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¡ move these until it sits on top of the screenshot button */
-  left: 58.5%;
-  top: 72%;
-  width: 32%;
-  height: 14%;
-
-  background: transparent; /* invisible */
-  border: none;
-  cursor: pointer;
-
-  /* stops blue highlight on mobile */
-  -webkit-tap-highlight-color: transparent;
-
-  /* hide text (but keeps accessibility) */
-  color: transparent;
+.qr-hotspot {
+  /* Kept for backwards compatibility; reveal button is now .qr-reveal-btn */
+  display: none;
 }
 
 .inline-strong {
@@ -853,23 +902,17 @@ h3 {
 
  /* add shit here */
 
- #tab-age .age-label {
-  font-size: 12px;
-  color: #8b8b8b;
-   margin-top: 35px;
-   margin-left: 10px;
+#tab-age .age-label {
+  font-size: 13px;
+  color: var(--vr-label);
+  margin-top: 8px;
+  margin-left: 0;
 }
 
-#tab-age {
-  margin-top: 50px;
-}
-
-#tab-identity {
-  margin-top: 50px;
-}
-
+#tab-age,
+#tab-identity,
 #tab-permit {
-  margin-top: 50px;
+  margin-top: 0;
 }
 
 #tab-age .age-row {
@@ -877,14 +920,14 @@ h3 {
   align-items: center;
   gap: 10px;
   margin-top: 10px;
-  margin-left: 5px;
+  margin-left: 0;
 }
 
 #tab-age .age-check {
   width: 26px;
   height: 26px;
   border-radius: 999px;
-  background: #2fb344;
+  background: var(--vr-success);
   color: #fff;
   display: flex;
   align-items: center;
@@ -896,7 +939,8 @@ h3 {
 #tab-age .age-value {
   font-size: 18px;
   font-weight: 700;
-  color: #111;
+  color: var(--vr-navy);
+  font-family: 'VIC-SemiBold', -apple-system, sans-serif;
 }
 
 
@@ -917,13 +961,13 @@ h3 {
 
 /* PHONE CONTAINER */
 #homepage .app {
-  max-width: 402px;
+  max-width: var(--vr-app-width);
   width: 100%;
   height: 874px;
   margin: 0 auto;
-  background: #eef3f6;
+  background: var(--vr-bg);
   max-height: 874px;
-  position: relative; /* important for absolute positioning */
+  position: relative;
   overflow-x: hidden;
 }
 
@@ -960,14 +1004,15 @@ h3 {
 }
 
 #homepage .header .welcome {
-    font-family: 'Inter', sans-serif;
-    font-size: 32px;
-    font-weight: 600;
-    margin-left: 24px;
-    margin-bottom: 20px;
-    margin-top: 0;
-    color: #253544;
+  font-size: 34px;
+  font-weight: 700;
+  margin-left: 20px;
+  margin-right: 20px;
+  margin-bottom: 18px;
+  margin-top: 0;
+  color: var(--vr-navy);
   font-family: 'VIC-SemiBold', -apple-system, sans-serif;
+  letter-spacing: -0.02em;
 }
 
 /* BUTTON CARDS */
@@ -1247,21 +1292,37 @@ h3 {
 
 
 
-#homepage .demerit-card {
+#homepage .shortcut-card,
+#homepage .demerit-card,
+#homepage .vehicle-card {
   display: flex;
-  flex-direction: column;       
-  align-items: flex-start;      
-  background: white;            
-  border-radius: 16px;          
-  padding: 14px;                
-  box-shadow: 0 2px 4px rgba(0,0,0,0.06); 
-  gap: 8px;                     
-  width: calc(402px - 48px);
-  max-width: calc(402px - 48px);            
-  margin-bottom: 14px; 
-  height: 112px;         
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-start;
+  background: #ffffff;
+  border: none;
+  border-radius: var(--vr-card-radius);
+  padding: 16px 16px 14px;
+  box-shadow: 0 1px 3px rgba(25, 40, 55, 0.06);
+  gap: 10px;
+  width: calc(100% - 40px);
+  max-width: 350px;
+  margin: 0 20px 12px;
+  min-height: 112px;
+  height: auto;
   box-sizing: border-box;
-  margin-left: 24px;
+  text-align: left;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  font: inherit;
+  color: inherit;
+}
+
+#homepage .shortcut-card:active,
+#homepage .demerit-card:active,
+#homepage .vehicle-card:active {
+  transform: scale(0.995);
+  background: #fafbfc;
 }
 
 
@@ -1311,85 +1372,26 @@ h3 {
 
 #homepage .cards-scroll {
   position: relative;
+  padding-bottom: 8px;
 }
 
-/* top fade (1px idea effect) */
-#homepage .cards-scroll::before {
-  content: "";
-  position: sticky;
-  top: 0;
-  height: 20px;
-  background: linear-gradient(to bottom, #eef3f6, transparent);
-  pointer-events: none;
-  z-index: 2;
-}
-
-/* bottom fade (near my license card area) */
-#homepage .cards-scroll::after {
-  content: "";
-  position: sticky;
-  bottom: 0;
-  height: 40px;
-  background: linear-gradient(to top, #eef3f6, transparent);
-  pointer-events: none;
-  z-index: 2;
-}
-
-
-
-
-
-#homepage .demerit-img {
-  width: 52px;                 /* same as Tailwind w-12 */
-  height: 52px;                /* same as Tailwind h-12 */
-  object-fit: contain;         /* keeps proportions */
-}
-
-#homepage .demerit-text {
-  font-family: "SF Pro Text", -apple-system, BlinkMacSystemFont, sans-serif;
-  font-size: 17px;         /* ~18px, similar to text-lg */  
-  color: #333333;
-  margin: 0px;
-  font-weight: 520;
-  margin-left: 4px;
-  margin-bottom: 4px;
-  text-align: left;
-}
-
-#homepage .vehicle-card {
-  display: flex;
-  flex-direction: column;       
-  align-items: flex-start;      
-  background: white;            
-  border-radius: 16px;          
-  padding: 14px;                
-  box-shadow: 0 2px 4px rgba(0,0,0,0.06); 
-  gap: 8px;                     
-  width: calc(402px - 48px);
-  max-width: calc(402px - 48px);
-  height: 112px;             
-  margin-bottom: 14px;          
-  box-sizing: border-box;
-
-  /* NEW: move the card to the right */
-  margin-left: 24px;  
-  margin-top: 2px;
-}
-
+#homepage .demerit-img,
 #homepage .vehicle-img {
-  width: 52px;                 /* same as Demerit Points card */
-  height: 52px;
-  padding-top: 1px;
+  width: 48px;
+  height: 48px;
   object-fit: contain;
+  display: block;
 }
 
+#homepage .demerit-text,
 #homepage .vehicle-text {
-  font-family: "SF Pro Text", -apple-system, BlinkMacSystemFont, sans-serif;
-  font-size: 17px;         /* ~18px */
-  font-weight: 500;
-  color: #333333;
+  font-family: 'VIC-SemiBold', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 17px;
+  color: var(--vr-navy);
   margin: 0;
+  font-weight: 600;
   text-align: left;
+  line-height: 1.25;
 }
 
 #homepage .header img.header-img {
@@ -1652,25 +1654,34 @@ h3 {
 
 #homepage .ll-card-hero {
   position: absolute;
-  left: 24px;
-  right: 16px;        /* or set a fixed width instead, see below */
-  bottom: 83px;       /* sits flush on top of the 100px nav */
+  left: 20px;
+  right: 20px;
+  bottom: 92px;
   display: block;
   text-decoration: none;
-  border-radius: 10px 10px 0 0;
-  margin-bottom: 0;     /* remove margin-bottom since position is now absolute */
-  background: linear-gradient(180deg, #1e2e3d 0%, #5a7a96 100%);
-  padding: 28px 16px 18px 24.5px;
-  width: 341px;
+  border-radius: 12px 12px 0 0;
+  margin-bottom: 0;
+  background: linear-gradient(180deg, #182735 0%, #45627c 100%);
+  padding: 22px 18px 20px;
+  width: auto;
   height: 104px;
   min-height: 104px;
-  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
-  flex-direction: column;
-  justify-content: flex-start;
+  box-shadow: 0 4px 14px rgba(16, 28, 40, 0.18);
+  box-sizing: border-box;
+  z-index: 50;
 }
 
 #homepage .ll-card-hero:active {
-  opacity: 0.92;
+  opacity: 0.94;
+}
+
+#homepage .ll-hero-text strong {
+  font-size: 18px;
+}
+
+#homepage .ll-hero-text span {
+  font-size: 14px;
+  margin-top: 2px;
 }
 
 
@@ -2326,93 +2337,103 @@ h3 {
 
 
 
-/* qr page */
+/* qr page — Verify Age */
 
+* #qr {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
 
-    * #qr {box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
-    #qr body{background:#FFFFFF;color:#111}
-
-   #qr .app {
+#qr .app {
   overflow-x: hidden;
-  max-width: 402px;
+  overflow-y: auto;
+  max-width: var(--vr-app-width);
   width: 100%;
   height: 874px;
   margin: 0 auto;
   max-height: 874px;
-  background: #FFFFFF;
-  margin-top: 0; /* Changed from 40px/negative values */
-  padding-top: env(safe-area-inset-top); /* Clear status bar area */
+  background: #ffffff;
+  padding-top: env(safe-area-inset-top);
+  -webkit-overflow-scrolling: touch;
 }
 
-    /* top bar */
-    #qr .top{
-      padding-top: 60px;
-      height: 56px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      position: relative;
-      padding: 0 16px;
-      background: #FFFFFF;
-    }
-    #qr .top .title {
-      font-size:16px;
-      font-weight:600;
-      color: #324158;
-    }
+#qr .top {
+  height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  padding: 8px 16px 0;
+  background: #ffffff;
+  flex-shrink: 0;
+}
 
-    #qr .close{
+#qr .top .title {
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--vr-navy);
+  font-family: 'VIC-SemiBold', -apple-system, sans-serif;
+}
+
+#qr .close {
   position: absolute;
   right: 16px;
   top: 50%;
   transform: translateY(-50%);
-
-  background: none;
-  border: none;
+  background: #ffffff;
+  border: 1px solid #e0e3e8;
   outline: none;
   box-shadow: none;
-
   text-decoration: none;
-  color: #111;
+  color: var(--vr-navy);
   font-size: 15px;
-  font-weight: 500;
-
-  padding: 6px 10px;
-  border-radius: 10px;
-
+  font-weight: 600;
+  padding: 8px 16px;
+  border-radius: 999px;
   cursor: pointer;
   -webkit-appearance: none;
   appearance: none;
+  font-family: 'VIC-SemiBold', -apple-system, sans-serif;
 }
 
-    #qr .close:active{background:rgba(0,0,0,0.06)}
+#qr .close:active {
+  background: #f3f4f6;
+}
 
-    /* content */
-    #qr .content{padding: 0px 0px 40px}
+#qr .content,
+#qr .qr-page-content {
+  padding: 8px 24px 48px;
+}
 
+#qr .qr-wrap {
+  display: flex;
+  justify-content: center;
+  margin-top: 12px;
+}
 
 #qr .qr {
-  /* Replace: width: min(340px, 92%); */
-  width: 315px;
-  height: 315px;
-  margin-left: 37px;
-  border: none;             /* Removed outline border */
-  border-radius: 0;         /* Optional: removes rounded corners */
-  box-shadow: none;         /* Removes box shadow */
+  width: 300px;
+  height: 300px;
+  margin: 0 auto;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
   overflow: hidden;
   position: relative;
+  background: #fff;
 }
 
-    #qr .qr img {
+#qr .qr img {
   width: 100%;
   height: 100%;
   object-fit: cover;
   display: block;
 }
 
-/* Dim only the placeholder while loading — keep the live QR at full contrast */
 #qr .qr #qrPlaceholder {
-  filter: brightness(0.85);
+  filter: brightness(0.9);
   transition: opacity 0.4s ease, filter 0.4s ease;
 }
 
@@ -2425,8 +2446,7 @@ h3 {
   filter: none;
 }
 
-    /* overlay blur + fade */
-    #qr .overlay {
+#qr .overlay {
   position: absolute;
   inset: 0;
   display: flex;
@@ -2435,18 +2455,17 @@ h3 {
   z-index: 2;
   opacity: 1;
   transition: opacity 0.6s ease;
-  background: rgba(255,255,255,0.3);
-} 
-
-#qr .overlay.hide {
-  opacity:0;
-  pointer-events:none;
+  background: rgba(255, 255, 255, 0.35);
 }
 
-    /* green circle */
-    #qr .loader {
-  width: 160px;
-  height: 160px;
+#qr .overlay.hide {
+  opacity: 0;
+  pointer-events: none;
+}
+
+#qr .loader {
+  width: 140px;
+  height: 140px;
   background: #2e7d1f;
   border-radius: 50%;
   display: flex;
@@ -2458,59 +2477,67 @@ h3 {
 #qr .loader::after {
   content: "";
   position: absolute;
-  width: 60px;
-  height: 60px;
+  width: 52px;
+  height: 52px;
   border: 5px solid transparent;
-  border-bottom: 5px solid rgba(255,255,255,0.9);
-  border-left: 5px solid rgba(255,255,255,0.9);
+  border-bottom: 5px solid rgba(255, 255, 255, 0.9);
+  border-left: 5px solid rgba(255, 255, 255, 0.9);
   border-radius: 50%;
   animation: spin 1s linear infinite;
 }
 
-    @keyframes spin{
-      to{transform:rotate(360deg);}
-    }
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
 
-    #qr .expires{
-      text-align:center;
-      font-size:18px;
-      font-weight:800;
-      margin-top: 34px;
-      margin-bottom: 44px;
-    }
+#qr .expires {
+  text-align: center;
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--vr-navy);
+  margin: 28px 0 32px;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  font-family: 'VIC-SemiBold', -apple-system, sans-serif;
+}
 
-    #qr .desc{
-      color:#4b5563;
-      font-size:13px;
-      line-height:1.5;
-      margin-bottom:18px;
-      margin-left: 32px;
-      margin-right: 54px;
-            margin-bottom: 39px;
-    }
+#qr .expires #timer {
+  font-weight: 800;
+}
 
-    #qr .sharing-title{
-      font-size:13px;
-      font-weight:700;
-      margin-left: 32px;
-      margin-right: 54px;
-    }
+#qr .desc {
+  color: var(--vr-text);
+  font-size: 14px;
+  line-height: 1.55;
+  margin: 0 0 28px;
+}
 
-    #qr ul{
-      padding-left:54px;
-      color:#374151;
-      font-size:13px;
-      line-height:1.6;
-      margin: 0;
-    }
-    #qr li{margin:6px 0}
+#qr .desc strong {
+  font-weight: 700;
+  color: var(--vr-navy);
+}
 
-    #qr .expires{
-  text-align:center;
-  font-size:18px;
-  font-weight:800;
-  opacity:0;
-  transition:opacity 0.4s ease;
+#qr .sharing-title {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--vr-navy);
+  margin: 0 0 10px;
+  font-family: 'VIC-SemiBold', -apple-system, sans-serif;
+}
+
+#qr ul,
+#qr .sharing-list {
+  padding-left: 22px;
+  color: var(--vr-text);
+  font-size: 14px;
+  line-height: 1.7;
+  margin: 0;
+  list-style: disc;
+}
+
+#qr li {
+  margin: 4px 0;
+  padding-left: 2px;
 }
 
 .details {
@@ -2531,36 +2558,36 @@ img {
 
 .bar-shadow {
   width: 100%;
-  max-width: 402px;
-  height: 8px;
-  background: linear-gradient(to top, #D7D7D7, #FFFFFF);
+  max-width: var(--vr-app-width);
+  height: 6px;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.08), transparent);
   margin: 0 auto;
   overflow: visible;
 }
 
 .colour-bar {
   width: 100%;
-  max-width: 402px;
-  min-height: 70px;
+  max-width: var(--vr-app-width);
+  min-height: 64px;
   height: auto;
-  background-color: #FFD33E;
+  background-color: var(--vr-yellow);
   display: flex;
   flex-direction: column;
   align-items: flex-start;
   justify-content: center;
-  padding: 14px 0 14px 20px;
+  padding: 14px 110px 14px 20px;
   box-sizing: border-box;
   margin: 0 auto;
-  position: relative;   /* needed so the logo can position off this box */
+  position: relative;
 }
 
 .bar-logo {
   position: absolute;
-  right: 21px;
+  right: 18px;
   top: 50%;
   transform: translateY(-50%);
-  width: 85px;
-  height: 19px;
+  width: 88px;
+  height: 20px;
   filter: brightness(0);
   -webkit-filter: brightness(0);
   object-fit: contain;
@@ -2575,26 +2602,50 @@ img {
 
 
 
+/* Licence hero: mint patterned panel with photo + QR consent card */
+.licence-hero,
 #holoContainer {
   position: relative;
+  width: 100%;
+  background: transparent;
 }
 
-/*
-  Photo frame: holds the uploaded ID photo and a SEPARATE holographic crest layer.
-  Uploading a new photo only replaces .licence-photo — crests stay as the overlay.
-*/
+.licence-hero-panel {
+  position: relative;
+  display: flex;
+  align-items: stretch;
+  gap: 12px;
+  width: 100%;
+  min-height: 248px;
+  padding: 16px 14px 18px;
+  box-sizing: border-box;
+  background-color: var(--vr-mint);
+  background-image:
+    repeating-linear-gradient(
+      -28deg,
+      transparent 0,
+      transparent 10px,
+      rgba(255, 255, 255, 0.18) 10px,
+      rgba(255, 255, 255, 0.18) 11px
+    ),
+    linear-gradient(160deg, #c9ead6 0%, var(--vr-mint) 45%, var(--vr-mint-deep) 100%);
+}
+
 #holoContainer .licence-photo-frame {
-  position: absolute;
-  top: 20px;
-  left: 18px;
-  width: 165px;
-  height: 220px;
+  position: relative;
+  top: auto;
+  left: auto;
+  width: 148px;
+  height: 198px;
+  flex: 0 0 148px;
   z-index: 2;
   overflow: hidden;
   pointer-events: none;
+  border-radius: 4px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
+  background: #dfe8e3;
 }
 
-/* Clean ID photo only — no crests baked into this image */
 #holoContainer .licence-photo-frame .licence-photo,
 #holoContainer .licence-photo-frame .image-overlay {
   position: absolute;
@@ -2609,9 +2660,9 @@ img {
   object-position: center top;
   z-index: 1;
   pointer-events: none;
+  border-radius: 4px;
 }
 
-/* Holographic crest overlay — independent of whatever photo is uploaded */
 #holoContainer .photo-holo-logos {
   position: absolute;
   inset: 0;
@@ -2623,25 +2674,31 @@ img {
 
 #holoContainer .holo-crest-wrap {
   position: absolute;
-  height: 78px;
-  width: 62px;
+  height: 64px;
+  width: 52px;
   pointer-events: none;
 }
 
-/* Crest positions relative to the photo frame */
 #holoContainer .holo-crest-1 {
-  top: 19px;
-  left: 0;
+  top: 14px;
+  left: 4px;
 }
 
 #holoContainer .holo-crest-2 {
-  top: 70.4px;
-  left: 100.8px;
+  top: 58px;
+  left: 86px;
 }
 
 #holoContainer .holo-crest-3 {
-  top: 117px;
-  left: 0;
+  top: 102px;
+  left: 4px;
+}
+
+#holoContainer .holo-crest-4 {
+  top: 128px;
+  left: 86px;
+  height: 56px;
+  width: 46px;
 }
 
 #holoContainer .holo-crest-img {
@@ -2654,9 +2711,57 @@ img {
   display: block;
   pointer-events: none;
   object-fit: contain;
-  /* White security watermark; parent #photoHologram opacity is tilt-driven */
   opacity: 0.95;
   filter: drop-shadow(0 0 0.4px rgba(255, 255, 255, 0.8));
+}
+
+.qr-consent-card {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  background: #ffffff;
+  border-radius: 14px;
+  padding: 16px 14px 14px;
+  box-shadow: 0 2px 10px rgba(25, 40, 55, 0.08);
+}
+
+.qr-consent-copy {
+  margin: 0 0 10px;
+  font-size: 12.5px;
+  line-height: 1.4;
+  color: #4b5563;
+}
+
+.qr-consent-question {
+  margin: 0 0 14px;
+  font-size: 13px;
+  line-height: 1.35;
+  font-weight: 700;
+  color: var(--vr-navy);
+  font-family: 'VIC-SemiBold', -apple-system, sans-serif;
+}
+
+.qr-reveal-btn {
+  width: 100%;
+  border: none;
+  border-radius: 999px;
+  background: var(--vr-navy-deep);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 700;
+  font-family: 'VIC-SemiBold', -apple-system, sans-serif;
+  padding: 12px 16px;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12);
+}
+
+.qr-reveal-btn:active {
+  background: #15222e;
 }
 
 
@@ -2669,20 +2774,22 @@ img {
 .bar-title {
   margin: 0;
   padding: 0;
-  font-weight: 600;
-  font-size: 16px;
-  line-height: 20px;
+  font-weight: 700;
+  font-size: 15px;
+  line-height: 1.2;
+  letter-spacing: 0.02em;
   color: #111;
   font-family: 'VIC-SemiBold', -apple-system, sans-serif;
   white-space: nowrap;
   overflow: visible;
+  text-transform: uppercase;
 }
 
 .bar-subtitle {
-  margin: 4px 0 0 0;
+  margin: 3px 0 0 0;
   padding: 0;
-  font-size: 15px;
-  line-height: 16px;
+  font-size: 14px;
+  line-height: 1.2;
   color: #111;
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   white-space: nowrap;
@@ -2692,15 +2799,15 @@ img {
 
 .image-section {
   position: relative;
+  width: 100%;
 }
 
 /* Fallback if .image-overlay is used outside the photo frame */
 .image-overlay {
   position: absolute;
-  top: 20px;
-  left: 18px;
-  width: 165px;
-  height: 220px;
+  inset: 0;
+  width: 100%;
+  height: 100%;
   object-fit: cover;
   pointer-events: none;
   z-index: 2;
@@ -2789,19 +2896,18 @@ img {
 
 /* Force dynamic QR container styling */
 #dynamic-qr-container {
-  width: 315px !important;
-  height: 315px !important;
+  width: 300px !important;
+  height: 300px !important;
   padding: 0 !important;
   border: none !important;
   box-shadow: none !important;
-  margin-left: 0px;
+  margin-left: 0;
 }
 
-/* Force canvas element inside it to match */
 #dynamic-qr-container canvas,
 #dynamic-qr-container img {
-  width: 315px !important;
-  height: 315px !important;
+  width: 300px !important;
+  height: 300px !important;
   border: none !important;
   box-shadow: none !important;
 }
@@ -2925,8 +3031,11 @@ img {
 .barcode-modal {
   position: fixed;
   inset: 0;
-  width: 402px;
-  height: 874px;
+  width: 100%;
+  max-width: var(--vr-app-width);
+  height: 100%;
+  max-height: 874px;
+  margin: 0 auto;
   background-color: #ffffff;
   z-index: 1000;
   display: flex;
@@ -2959,14 +3068,14 @@ img {
 .barcode-modal-header .close-btn {
   grid-column: 3;
   font-family: 'VIC-SemiBold', sans-serif;
-  justify-self: end; /* Pushes the close button to the right */
-  background: #FFFFFF;
-  border: none;
-  padding: 6px 14px;
-  border-radius: 16px;
+  justify-self: end;
+  background: #ffffff;
+  border: 1px solid #e0e3e8;
+  padding: 8px 16px;
+  border-radius: 999px;
   font-size: 14px;
   font-weight: 600;
-  color: #333;
+  color: var(--vr-navy);
   cursor: pointer;
 }
 
@@ -3063,9 +3172,15 @@ img {
 
 .shortcut {
   font-family: 'VIC-SemiBold', -apple-system, sans-serif;
-  font-size: 18px;
-  margin-left: 24px;
-  margin-bottom: 20px;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--vr-label);
+  margin-left: 20px;
+  margin-bottom: 14px;
+}
+
+.shortcut span {
+  color: inherit;
 }
 
 /* ===== Profile editor modal ===== */
