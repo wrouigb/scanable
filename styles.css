@@ -2613,11 +2613,12 @@ img {
 .licence-hero-panel {
   position: relative;
   display: flex;
-  align-items: stretch;
-  gap: 12px;
+  align-items: center;
+  gap: 24px;
   width: 100%;
-  min-height: 248px;
-  padding: 16px 14px 18px;
+  min-height: 0;
+  /* Balanced frame around photo+card — matches CorrectProportions */
+  padding: 19px 20px;
   box-sizing: border-box;
   background-color: var(--vr-mint);
   background-image:
@@ -2635,9 +2636,10 @@ img {
   position: relative;
   top: auto;
   left: auto;
-  width: 148px;
-  height: 198px;
-  flex: 0 0 148px;
+  /* CorrectProportions: photo ≈ 42% screen, aspect ≈ 1.34, height matches card */
+  width: 168px;
+  height: 225px;
+  flex: 0 0 168px;
   z-index: 2;
   overflow: hidden;
   pointer-events: none;
@@ -2676,31 +2678,31 @@ img {
 
 #holoContainer .holo-crest-wrap {
   position: absolute;
-  height: 64px;
-  width: 52px;
+  height: 73px;
+  width: 59px;
   pointer-events: none;
 }
 
 #holoContainer .holo-crest-1 {
-  top: 14px;
-  left: 4px;
+  top: 16px;
+  left: 5px;
 }
 
 #holoContainer .holo-crest-2 {
-  top: 58px;
-  left: 86px;
+  top: 66px;
+  left: 98px;
 }
 
 #holoContainer .holo-crest-3 {
-  top: 102px;
-  left: 4px;
+  top: 116px;
+  left: 5px;
 }
 
 #holoContainer .holo-crest-4 {
-  top: 128px;
-  left: 86px;
-  height: 56px;
-  width: 46px;
+  top: 145px;
+  left: 98px;
+  height: 64px;
+  width: 52px;
 }
 
 #holoContainer .holo-crest-img {
@@ -2722,6 +2724,8 @@ img {
 .qr-consent-card {
   flex: 1;
   min-width: 0;
+  max-width: none;
+  height: 225px;
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -2729,14 +2733,16 @@ img {
   text-align: center;
   background: #ffffff;
   border-radius: 14px;
-  padding: 16px 14px 14px;
+  /* Match photo height; side padding suits ~158px card width */
+  padding: 12px 12px;
+  box-sizing: border-box;
   box-shadow: 0 2px 10px rgba(25, 40, 55, 0.08);
 }
 
 .qr-consent-copy {
   margin: 0 0 10px;
   font-size: 12.5px;
-  line-height: 1.4;
+  line-height: 1.35;
   color: #4b5563;
 }
 
@@ -2758,7 +2764,7 @@ img {
   font-size: 14px;
   font-weight: 700;
   font-family: 'VIC-SemiBold', -apple-system, sans-serif;
-  padding: 12px 16px;
+  padding: 10px 14px;
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
   box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12);
