@@ -2671,39 +2671,34 @@ img {
   inset: 0;
   z-index: 2;
   pointer-events: none;
-  opacity: 0.55;
+  /* Match CorrectProportions watermark strength (3 crests) */
+  opacity: 0.5;
   /* Avoid will-change: opacity — Safari can freeze compositing updates on tilt */
   transform: translateZ(0);
   -webkit-transform: translateZ(0);
 }
 
+/* Measured from CorrectProportions @ 170×228 photo frame */
 #holoContainer .holo-crest-wrap {
   position: absolute;
-  height: 74px;
-  width: 60px;
+  width: 63px;
+  height: 78px;
   pointer-events: none;
 }
 
 #holoContainer .holo-crest-1 {
-  top: 16px;
-  left: 5px;
+  top: 21px;
+  left: 1px;
 }
 
 #holoContainer .holo-crest-2 {
-  top: 67px;
-  left: 99px;
+  top: 75px;
+  left: 105px;
 }
 
 #holoContainer .holo-crest-3 {
-  top: 118px;
-  left: 5px;
-}
-
-#holoContainer .holo-crest-4 {
-  top: 147px;
-  left: 99px;
-  height: 65px;
-  width: 53px;
+  top: 122px;
+  left: 2px;
 }
 
 #holoContainer .holo-crest-img {
@@ -2717,9 +2712,8 @@ img {
   pointer-events: none;
   object-fit: contain;
   opacity: 1;
-  /* Soft highlight so crests stay readable on light/dark photo areas in Safari */
-  filter: brightness(1.15) contrast(1.05) drop-shadow(0 0 0.6px rgba(255, 255, 255, 0.9));
-  -webkit-filter: brightness(1.15) contrast(1.05) drop-shadow(0 0 0.6px rgba(255, 255, 255, 0.9));
+  filter: none;
+  -webkit-filter: none;
 }
 
 .qr-consent-card {
