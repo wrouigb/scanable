@@ -430,6 +430,68 @@ button.active {
   animation: spin 0.8s linear infinite;
 }
 
+/* PIN screen must fit inside the fixed 402x874 phone frame */
+.pin-app {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  height: 100%;
+  max-height: 100%;
+  min-height: 0;
+  padding: 24px 24px 20px;
+  box-sizing: border-box;
+}
+
+.pin-lock {
+  width: 72px;
+  height: 72px;
+  object-fit: contain;
+  margin-bottom: 16px;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.pin-title {
+  font-size: 20px;
+  font-weight: 700;
+  color: #111;
+  margin-bottom: 36px;
+  text-align: center;
+  flex-shrink: 0;
+}
+
+.pin-dots {
+  display: flex;
+  gap: 28px;
+  margin-bottom: 28px;
+  flex-shrink: 0;
+}
+
+.pin-faceid-btn {
+  padding: 10px 16px;
+  margin-bottom: 12px;
+  width: 100%;
+  max-width: 320px;
+  border: 1px solid #d1d5db;
+  border-radius: 10px;
+  background: #f8f9fa;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.pin-keypad {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0;
+  width: 100%;
+  max-width: 320px;
+  text-align: center;
+  flex-shrink: 0;
+}
+
 .pin-dot {
   width: 22px;
   height: 22px;
@@ -447,7 +509,7 @@ button.active {
   font-size: 20px;
   font-weight: 600;
   color: #111;
-  padding: 18px 0;
+  padding: 14px 0;
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
   user-select: none;
@@ -460,6 +522,10 @@ button.active {
 .pin-key-muted {
   font-size: 15px;
   color: #6b7280;
+}
+
+#pin.page {
+  overflow: hidden;
 }
 
 

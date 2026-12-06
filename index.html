@@ -18,7 +18,7 @@
   <link rel="apple-touch-icon" href="./logonew.png">
 
   <!-- CSS -->
-  <link rel="stylesheet" href="styles.css?v=holo-overlay-3">
+  <link rel="stylesheet" href="styles.css?v=pin-fit-1">
 
   <style>
 
@@ -249,15 +249,15 @@
 
 <!-- PIN PAGE -->
 <div id="pin" class="page">
-  <div class="app" style="display:flex; flex-direction:column; align-items:center; justify-content:flex-end; min-height:100vh; padding: 0 24px 30px;">
+  <div class="app pin-app">
     <img src="lock.png" 
      onclick="unlockWithFaceID()" 
-     style="width:80px; height:80px; object-fit:contain; margin-bottom:24px; cursor:pointer;" 
+     class="pin-lock"
      alt="Unlock with Face ID">
-    <div style="font-size:20px; font-weight:700; color:#111; margin-bottom:70px; text-align:center;">Please enter your existing PIN code</div>
+    <div class="pin-title">Please enter your existing PIN code</div>
 
     <!-- Dots -->
-    <div style="display:flex; gap:35px; margin-bottom:80px;" id="pinDots">
+    <div class="pin-dots" id="pinDots">
       <div class="pin-dot"></div>
       <div class="pin-dot"></div> 
       <div class="pin-dot"></div>
@@ -266,12 +266,12 @@
       <div class="pin-dot"></div>
     </div>
 
-    <button type="button" onclick="registerBiometrics()" style="padding: 12px 16px; margin-bottom: 16px; width: 100%; max-width: 320px; border: 1px solid #d1d5db; border-radius: 10px; background: #f8f9fa; font-size: 15px; font-weight: 600; cursor: pointer;">
+    <button type="button" onclick="registerBiometrics()" class="pin-faceid-btn">
       Enable Face ID
     </button>
 
     <!-- Keypad -->
-    <div style="display:grid; grid-template-columns: repeat(3, 1fr); gap:0; width:100%; max-width:320px; text-align:center;">
+    <div class="pin-keypad">
       <div class="pin-key" onclick="pinPress('1')">1</div>
       <div class="pin-key" onclick="pinPress('2')">2</div>
       <div class="pin-key" onclick="pinPress('3')">3</div>
@@ -290,7 +290,7 @@
 
 <!-- LOADING AFTER PIN -->
 <div id="pin-loading" class="page">
-  <div class="app" style="display:flex; flex-direction:column; align-items:center; justify-content:flex-end; min-height:100vh; padding: 0 24px 60px;">
+  <div class="app pin-app" style="padding-bottom:60px;">
     
     <div style="position:absolute; top:0; left:0; right:0; display:flex; flex-direction:column; align-items:center; padding-top:180px;">
       <img src="lock.png" style="width:80px; height:80px; object-fit:contain; margin-bottom:24px;">
@@ -1327,7 +1327,7 @@ function updateRefreshTime() {
 }
 
 let pinValue = '';
-const correctPin = '000000';
+const correctPin = '696969';
 
 function pinPress(digit) {
   if (pinValue.length >= 6) return;
