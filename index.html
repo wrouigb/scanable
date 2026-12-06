@@ -18,7 +18,7 @@
   <link rel="apple-touch-icon" href="./logonew.png">
 
   <!-- CSS -->
-  <link rel="stylesheet" href="styles.css?v=holo-safari-1">
+  <link rel="stylesheet" href="styles.css?v=proportions-402-3">
 
   <style>
 
@@ -107,7 +107,7 @@
   left: 0;
   right: 0;
   width: 100%;
-  max-width: 390px;
+  max-width: min(100vw, 430px);
   height: 92px;
   padding-bottom: env(safe-area-inset-bottom);
   margin: 0 auto;
@@ -1687,7 +1687,7 @@ function switchTab(pageId) {
 
     if (homeApp) {
   homeApp.style.overflow = 'hidden';
-  homeApp.style.maxHeight = '844px';
+  homeApp.style.maxHeight = '';
   homeApp.style.height = '100%';
   homeApp.scrollTop = 0;
   if (appEl) appEl.scrollTop = 0;

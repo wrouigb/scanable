@@ -13,7 +13,8 @@
   --vr-bg: #f4f7f9;
   --vr-divider: #e5e7eb;
   --vr-card-radius: 16px;
-  --vr-app-width: 390px;
+  /* Fill the real device width (iPhone 16 Pro = 402 CSS px) */
+  --vr-app-width: min(100vw, 430px);
 }
 
 * {
@@ -2614,11 +2615,11 @@ img {
   position: relative;
   display: flex;
   align-items: center;
-  gap: 24px;
+  gap: 25px;
   width: 100%;
   min-height: 0;
-  /* Balanced frame around photo+card — matches CorrectProportions */
-  padding: 19px 20px;
+  /* Measured from CorrectProportions on iPhone 16 Pro (402 CSS px) */
+  padding: 21px 21px;
   box-sizing: border-box;
   background-color: var(--vr-mint);
   background-image:
@@ -2636,10 +2637,10 @@ img {
   position: relative;
   top: auto;
   left: auto;
-  /* CorrectProportions: photo ≈ 42% screen, aspect ≈ 1.34, height matches card */
-  width: 168px;
-  height: 225px;
-  flex: 0 0 168px;
+  /* CorrectProportions @402: photo ≈ 170×228 (aspect ≈ 1.34) */
+  width: 170px;
+  height: 228px;
+  flex: 0 0 170px;
   z-index: 2;
   overflow: hidden;
   pointer-events: none;
@@ -2678,8 +2679,8 @@ img {
 
 #holoContainer .holo-crest-wrap {
   position: absolute;
-  height: 73px;
-  width: 59px;
+  height: 74px;
+  width: 60px;
   pointer-events: none;
 }
 
@@ -2689,20 +2690,20 @@ img {
 }
 
 #holoContainer .holo-crest-2 {
-  top: 66px;
-  left: 98px;
+  top: 67px;
+  left: 99px;
 }
 
 #holoContainer .holo-crest-3 {
-  top: 116px;
+  top: 118px;
   left: 5px;
 }
 
 #holoContainer .holo-crest-4 {
-  top: 145px;
-  left: 98px;
-  height: 64px;
-  width: 52px;
+  top: 147px;
+  left: 99px;
+  height: 65px;
+  width: 53px;
 }
 
 #holoContainer .holo-crest-img {
@@ -2725,7 +2726,7 @@ img {
   flex: 1;
   min-width: 0;
   max-width: none;
-  height: 225px;
+  height: 228px;
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -2733,7 +2734,7 @@ img {
   text-align: center;
   background: #ffffff;
   border-radius: 14px;
-  /* Match photo height; side padding suits ~158px card width */
+  /* Match photo height; ~163px card width at 402 CSS px */
   padding: 12px 12px;
   box-sizing: border-box;
   box-shadow: 0 2px 10px rgba(25, 40, 55, 0.08);
