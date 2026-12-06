@@ -8,17 +8,21 @@
 
   <!-- iPhone PWA -->
   <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta name="apple-mobile-web-app-title" content="MyVicroads">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="myVicRoads">
 
   <!-- PWA -->
   <link rel="manifest" href="./manifest.json">
 
-  <!-- App Icon -->
+  <!-- App Icon / splash -->
   <link rel="apple-touch-icon" href="./logonew.png">
+  <link rel="apple-touch-startup-image" href="./myvicroadlogo.png">
+
+  <meta name="theme-color" content="#ffffff">
 
   <!-- CSS -->
-  <link rel="stylesheet" href="styles.css?v=crests-3-1">
+  <link rel="stylesheet" href="styles.css?v=qr-crest-switcher-1">
 
   <style>
 
@@ -239,6 +243,11 @@
 
 <body>
 
+<!-- Shown when backgrounded so the iOS app switcher captures a clean white logo screen -->
+<div id="app-switcher-privacy" class="app-switcher-privacy" aria-hidden="true">
+  <img src="myvicroadlogo.png" alt="myVicRoads">
+</div>
+
 <!-- SPLASH SCREEN -->
 <div id="splash" class="page">
   <div class="app" style="display:flex; flex-direction:column; align-items:center; justify-content:center; min-height:100%; height:100%;">
@@ -353,6 +362,11 @@
  <!-- IMAGE SECTION: photo + QR consent card on green patterned hero -->
 <div class="image-section qr-pi wrap licence-hero" id="holoContainer">
   <div class="licence-hero-panel">
+    <!-- Large orange coat-of-arms watermark behind photo/card (CorrectProportions / IMG_1166) -->
+    <div class="licence-orange-emblem" aria-hidden="true">
+      <img src="Coatofarmtran.png" alt="">
+    </div>
+
     <div class="licence-photo-frame" id="licencePhotoFrame">
       <img src="codyphoto.png" alt="Licence photo" class="image-overlay licence-photo" id="licence-photo" data-profile-photo>
       <div class="photo-holo-logos" id="photoHologram" aria-hidden="true">
@@ -366,6 +380,11 @@
           <img src="Coatofarmtran.png" class="holo-crest-img" alt="">
         </div>
       </div>
+    </div>
+
+    <!-- Fourth crest: right of photo, tucked behind the reveal card -->
+    <div class="holo-crest-wrap holo-crest-4" aria-hidden="true">
+      <img src="Coatofarmtran.png" class="holo-crest-img" alt="">
     </div>
 
     <div class="qr-consent-card">
@@ -1105,7 +1124,7 @@
     value="https://www.vicroads.vic.gov.au/qr-scan?n=mTE5P9apqJstzx%2F4v0PatptnSBokMlnr17VkE4nFu2racXOkiFLjtWULvaVwI0tik7K6lPFlke2cCtl1TlpVA67ufHOXZ3GqW1LL50YzhOl9pTOguMq9fv%2FYt9A5Kaxu8671uVQzRA2tc5qg1IFuVtodrd9gDO%2F9OJNVOu2NviiW7IWXcFe%2FE4WxbsI9%2B%2FfQvLOBAesQHG1JeeH9XN1XMdPUf%2BEuXQ6Z5r4T2oVTI8GrTf6fi%2Bvug1EkqKcsLg34jfzsdkKJHroHbgIMzU8HR2kvFxBuJfcNBkaWdYIDvYxFy%2B2APReJ1Yo44GlXPcNeWYV3yy86QQV97JBTh%2Fp6RQ%3D%3D%7Cpn1hbqtQPsKdhJnyqlatFTivn1BJ%2BFvPmH3549IwlWVCKIxJDvvqRNk08i61GUbSHv%2FPuClTT830Us70Tg19Bs8mnx2pGamjpNqjTHqalX9BGvoHUHv8%2F%2FiC9P%2BwadLJodythoF1fypGNi2mjxNZXzhh9CUftGD1k9spqKdsgj5gyowOozYa2fiCWP5YBfnJQf3gDRTSFA3fZs1H%2Fzm%2B%2FsIZkbnUElGdkeyz5Y7hQPqvTNsVnhZSSyx4MZ9j%2F2Mp6WnSUeeADjcyXHRrF4M73aItwyrRWlUwTeLIHNrmIRxTqLCTmgIr1pnHXm7qAJeictDyU%2BA6ui9FYOOGRoPqcw%3D%3D&k=YKZKzpNrdL7IfurlVKWLE7PodgXNaVDC6fyFB3%2B0eyA%3D&v=RvaLvCU1hLCMpUrsqaCOrClBPnhRyN3R7jlajdG72w%3D%3D&p=36UbSOk8fi4Tox%2FDeDWt3kpFSvfCdHTxRHPo9TXzRg%3D%3D&t=VNtisiY67g9ib3vXHeC2CxjpGZVhhKShljsAow8QTSI5cDM%3D"
     onkeydown="if (event.key === 'Enter') updateDynamicQR()"
   >
-  <button onclick="updateDynamicQR()">Update QR Code</button>
+  <button onclick="updateDynamicQR(undefined, { forceNewSession: true }); startTimer();">Update QR Code</button>
 </div>
 
       <div class="expires">
@@ -1136,7 +1155,10 @@
  <script>
 let lastTab = 'home';
 let dynamicQrObj = null;
+let qrExpiresAt = null;
 const QR_PAYLOAD_KEY = 'myvicroads-qr-payload';
+const QR_SESSION_KEY = 'myvicroads-qr-session';
+const QR_DURATION_MS = 2 * 60 * 1000;
 
 function setQrPayload(text) {
   if (!text) return;
@@ -1156,7 +1178,60 @@ function restoreQrPayloadToInput() {
   } catch (_) { /* private mode */ }
 }
 
-function updateDynamicQR(forcedText) {
+function getQrSession() {
+  try {
+    const raw = sessionStorage.getItem(QR_SESSION_KEY);
+    if (!raw) return null;
+    const data = JSON.parse(raw);
+    if (!data || !data.payload || !data.expiresAt) return null;
+    if (Date.now() >= data.expiresAt) {
+      clearQrSession();
+      return null;
+    }
+    return data;
+  } catch (_) {
+    return null;
+  }
+}
+
+function saveQrSession(payload, expiresAt) {
+  if (!payload || !expiresAt) return;
+  qrExpiresAt = expiresAt;
+  try {
+    sessionStorage.setItem(QR_SESSION_KEY, JSON.stringify({ payload, expiresAt }));
+  } catch (_) { /* private mode */ }
+}
+
+function clearQrSession() {
+  qrExpiresAt = null;
+  try {
+    sessionStorage.removeItem(QR_SESSION_KEY);
+  } catch (_) { /* private mode */ }
+}
+
+function remainingQrSeconds() {
+  if (!qrExpiresAt) return 0;
+  return Math.max(0, Math.ceil((qrExpiresAt - Date.now()) / 1000));
+}
+
+function beginQrSession(payload, { forceNew = false } = {}) {
+  if (!forceNew) {
+    const existing = getQrSession();
+    if (existing && existing.payload) {
+      qrExpiresAt = existing.expiresAt;
+      setQrPayload(existing.payload);
+      return { payload: existing.payload, resumed: true };
+    }
+  }
+  clearQrSession();
+  const expiresAt = Date.now() + QR_DURATION_MS;
+  saveQrSession(payload, expiresAt);
+  setQrPayload(payload);
+  return { payload, resumed: false };
+}
+
+function updateDynamicQR(forcedText, options = {}) {
+    const forceNewSession = !!options.forceNewSession;
     const qrContainer = document.getElementById("dynamic-qr-container");
     if (!qrContainer) return false;
 
@@ -1180,6 +1255,9 @@ function updateDynamicQR(forcedText) {
         return false;
     }
 
+    const session = beginQrSession(payload, { forceNew: forceNewSession });
+    payload = session.payload;
+
     const staging = document.createElement('div');
     staging.style.cssText = 'position:absolute;left:-9999px;top:0;visibility:hidden;';
     document.body.appendChild(staging);
@@ -1198,6 +1276,13 @@ function updateDynamicQR(forcedText) {
             qrContainer.appendChild(staging.firstChild);
         }
         setQrPayload(payload);
+        if (forceNewSession || !session.resumed) {
+          // ensure countdown restarts when generating a brand-new QR
+          seconds = remainingQrSeconds() || 120;
+          timerStarted = false;
+          if (interval) { clearInterval(interval); interval = null; }
+          render();
+        }
         return true;
     } catch (error) {
         console.error("QR generation error:", error);
@@ -1248,7 +1333,9 @@ function closeQR() {
   document.querySelectorAll('.page').forEach(p => p.style.display = 'none');
   document.getElementById('home').style.display = pageDisplayMode('home');
   updateRefreshTime();
-  resetQR();
+  // Keep active QR + expiry while navigating away; only sync the countdown display.
+  seconds = remainingQrSeconds();
+  render();
 
   const homeSeg = document.querySelector('#home .segmented');
   if (homeSeg) {
@@ -1285,16 +1372,32 @@ function render() {
 }
 
 function startTimer() {
-  if (timerStarted) return;
+  if (interval) clearInterval(interval);
   timerStarted = true;
-  interval = setInterval(() => {
-    if (seconds > 0) seconds--;
+  const tick = () => {
+    seconds = remainingQrSeconds();
     render();
-  }, 1000);
+    if (seconds <= 0) {
+      clearInterval(interval);
+      interval = null;
+      timerStarted = false;
+      clearQrSession();
+    }
+  };
+  tick();
+  interval = setInterval(tick, 250);
 }
 
-function resetQR() {
-  seconds = 120;
+function resetQR({ clearSession = false } = {}) {
+  if (clearSession) clearQrSession();
+  const active = getQrSession();
+  if (active) {
+    qrExpiresAt = active.expiresAt;
+    seconds = remainingQrSeconds();
+  } else {
+    qrExpiresAt = null;
+    seconds = 120;
+  }
   timerStarted = false;
   if (interval) clearInterval(interval);
   interval = null;
@@ -1535,8 +1638,13 @@ function showPage(pageId) {
   updateRefreshTime();
 
   if (pageId === "qr") {
-    resetQR();
-    const qrReady = updateDynamicQR();
+    const existingSession = getQrSession();
+    const resuming = !!existingSession;
+    resetQR({ clearSession: false });
+
+    const qrReady = updateDynamicQR(
+      existingSession ? existingSession.payload : undefined
+    );
 
     const overlayQR = document.getElementById("overlay");
     const expires = document.querySelector(".expires");
@@ -1544,30 +1652,44 @@ function showPage(pageId) {
     const qrPlaceholder = document.getElementById("qrPlaceholder");
     const qr = document.querySelector(".qr");
 
-    if (qr) qr.classList.remove("unblur");
-    if (overlayQR) { 
-      overlayQR.style.display = "flex"; 
-      overlayQR.style.opacity = "1"; 
-    }
-    if (expires) expires.style.opacity = "0";
-    if (qrContainer) qrContainer.style.opacity = "0";
-    if (qrPlaceholder) qrPlaceholder.style.opacity = "1";
+    const revealQr = () => {
+      if (overlayQR) overlayQR.style.display = "none";
+      if (expires) expires.style.opacity = "1";
+      if (qrReady) {
+        if (qrPlaceholder) qrPlaceholder.style.opacity = "0";
+        if (qrContainer) qrContainer.style.opacity = "1";
+        if (qr) qr.classList.add("unblur");
+      } else if (qrPlaceholder) {
+        qrPlaceholder.style.opacity = "1";
+      }
+      startTimer();
+    };
 
-    setTimeout(() => {
-      if (overlayQR) overlayQR.style.opacity = "0";
+    if (resuming && qrReady) {
+      // Same QR still valid — skip the loading animation and show it immediately.
+      if (qr) qr.classList.add("unblur");
+      if (overlayQR) {
+        overlayQR.style.display = "none";
+        overlayQR.style.opacity = "0";
+      }
+      if (qrPlaceholder) qrPlaceholder.style.opacity = "0";
+      if (qrContainer) qrContainer.style.opacity = "1";
+      revealQr();
+    } else {
+      if (qr) qr.classList.remove("unblur");
+      if (overlayQR) {
+        overlayQR.style.display = "flex";
+        overlayQR.style.opacity = "1";
+      }
+      if (expires) expires.style.opacity = "0";
+      if (qrContainer) qrContainer.style.opacity = "0";
+      if (qrPlaceholder) qrPlaceholder.style.opacity = "1";
+
       setTimeout(() => {
-        if (overlayQR) overlayQR.style.display = "none";
-        if (expires) expires.style.opacity = "1";
-        if (qrReady) {
-          if (qrPlaceholder) qrPlaceholder.style.opacity = "0";
-          if (qrContainer) qrContainer.style.opacity = "1";
-          if (qr) qr.classList.add("unblur");
-        } else if (qrPlaceholder) {
-          qrPlaceholder.style.opacity = "1";
-        }
-        startTimer();
-      }, 400);
-    }, 1500);
+        if (overlayQR) overlayQR.style.opacity = "0";
+        setTimeout(revealQr, 400);
+      }, 1500);
+    }
   }
 }
 
@@ -1749,7 +1871,43 @@ document.addEventListener('qrswap:replaced', (e) => {
   const text = e.detail && e.detail.text;
   if (!text) return;
   setQrPayload(text);
+  // Explicit new QR — start a fresh 2-minute window
+  beginQrSession(text, { forceNew: true });
+  seconds = remainingQrSeconds();
+  timerStarted = false;
+  if (interval) { clearInterval(interval); interval = null; }
+  render();
+  if (document.getElementById('qr') && document.getElementById('qr').style.display !== 'none') {
+    startTimer();
+  }
 });
+
+/* iOS app switcher / multitasking: show white logo screen instead of live UI */
+(function setupAppSwitcherPrivacy() {
+  const cover = document.getElementById('app-switcher-privacy');
+  if (!cover) return;
+
+  const show = () => {
+    cover.classList.add('is-visible');
+    cover.setAttribute('aria-hidden', 'false');
+  };
+  const hide = () => {
+    cover.classList.remove('is-visible');
+    cover.setAttribute('aria-hidden', 'true');
+  };
+
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'hidden') show();
+    else hide();
+  });
+  window.addEventListener('pagehide', show);
+  window.addEventListener('pageshow', hide);
+  window.addEventListener('blur', () => {
+    // iOS often snapshots on blur when switching apps
+    if (document.visibilityState === 'hidden') show();
+  });
+  window.addEventListener('focus', hide);
+})();
 
 document.addEventListener('click', (e) => {
   const navItem = e.target.closest('.bottom-nav .nav-item');

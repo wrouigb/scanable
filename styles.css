@@ -17,6 +17,28 @@
   --vr-app-width: min(100vw, 430px);
 }
 
+/* iOS app switcher / multitasking privacy cover */
+.app-switcher-privacy {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 2147483646;
+  background: #ffffff;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.app-switcher-privacy.is-visible {
+  display: flex;
+}
+
+.app-switcher-privacy img {
+  width: min(72vw, 280px);
+  height: auto;
+  display: block;
+}
+
 * {
   box-sizing: border-box;
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
@@ -1488,10 +1510,55 @@ h3 {
   background: linear-gradient(180deg, #1e2e3d 0%, #5a7a96 100%);
   padding: 18px 16px;
   position: relative;
+  overflow: hidden;
   box-shadow: 0 4px 12px rgba(0,0,0,0.15);
   flex-direction: column;
   justify-content: flex-start;
   box-sizing: border-box;
+}
+
+/* Vibrant orange emblem watermark on the blue licence cards */
+#licence-landing .ll-card-hero::after,
+#homepage .ll-card-hero::after {
+  content: "";
+  position: absolute;
+  right: -18px;
+  bottom: -28px;
+  width: 210px;
+  height: 210px;
+  background: url("Coatofarmtran.png") center / contain no-repeat;
+  opacity: 0.42;
+  pointer-events: none;
+  z-index: 0;
+  filter:
+    brightness(0)
+    saturate(100%)
+    invert(56%)
+    sepia(92%)
+    saturate(2200%)
+    hue-rotate(346deg)
+    brightness(1.2)
+    contrast(1.25);
+  -webkit-filter:
+    brightness(0)
+    saturate(100%)
+    invert(56%)
+    sepia(92%)
+    saturate(2200%)
+    hue-rotate(346deg)
+    brightness(1.2)
+    contrast(1.25);
+}
+
+#licence-landing .ll-card-hero .ll-hero-text,
+#homepage .ll-card-hero .ll-hero-text {
+  position: relative;
+  z-index: 1;
+}
+
+#licence-landing .ll-card-hero .ll-hero-expand,
+#homepage .ll-card-hero .ll-hero-expand {
+  z-index: 1;
 }
 
 /* Services list card layout rules */
@@ -1669,7 +1736,16 @@ h3 {
   min-height: 104px;
   box-shadow: 0 4px 14px rgba(16, 28, 40, 0.18);
   box-sizing: border-box;
+  overflow: hidden;
   z-index: 50;
+}
+
+#homepage .ll-card-hero::after {
+  width: 160px;
+  height: 160px;
+  right: -10px;
+  bottom: -36px;
+  opacity: 0.48;
 }
 
 #homepage .ll-card-hero:active {
@@ -2621,6 +2697,7 @@ img {
   /* Measured from CorrectProportions on iPhone 16 Pro (402 CSS px) */
   padding: 21px 21px;
   box-sizing: border-box;
+  overflow: hidden;
   background-color: var(--vr-mint);
   background-image:
     repeating-linear-gradient(
@@ -2631,6 +2708,47 @@ img {
       rgba(255, 255, 255, 0.18) 11px
     ),
     linear-gradient(160deg, #c9ead6 0%, var(--vr-mint) 45%, var(--vr-mint-deep) 100%);
+}
+
+/* Vibrant orange coat-of-arms watermark behind the photo/consent card */
+.licence-orange-emblem {
+  position: absolute;
+  /* Sit on the right of the photo, largely under the white card */
+  left: 118px;
+  top: 18px;
+  width: 220px;
+  height: 240px;
+  z-index: 1;
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0.55;
+}
+
+.licence-orange-emblem img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  /* White transparent silhouette → vibrant saturated orange */
+  filter:
+    brightness(0)
+    saturate(100%)
+    invert(56%)
+    sepia(92%)
+    saturate(2200%)
+    hue-rotate(346deg)
+    brightness(1.18)
+    contrast(1.2);
+  -webkit-filter:
+    brightness(0)
+    saturate(100%)
+    invert(56%)
+    sepia(92%)
+    saturate(2200%)
+    hue-rotate(346deg)
+    brightness(1.18)
+    contrast(1.2);
 }
 
 #holoContainer .licence-photo-frame {
@@ -2701,6 +2819,18 @@ img {
   left: 2px;
 }
 
+/* Fourth crest lives on the panel (not clipped by photo overflow) so it can
+   sit on the right of the photo and tuck behind the white consent card */
+#holoContainer .licence-hero-panel > .holo-crest-4 {
+  /* photo left = 21px padding; crest near photo right edge, spilling under card */
+  top: 118px;
+  left: 155px;
+  width: 58px;
+  height: 72px;
+  z-index: 2;
+  opacity: 0.5;
+}
+
 #holoContainer .holo-crest-img {
   position: relative;
   top: 0;
@@ -2717,6 +2847,7 @@ img {
 }
 
 .qr-consent-card {
+  position: relative;
   flex: 1;
   min-width: 0;
   max-width: none;
@@ -2732,6 +2863,7 @@ img {
   padding: 12px 12px;
   box-sizing: border-box;
   box-shadow: 0 2px 10px rgba(25, 40, 55, 0.08);
+  z-index: 3;
 }
 
 .qr-consent-copy {
