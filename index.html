@@ -18,7 +18,7 @@
   <link rel="apple-touch-icon" href="./logonew.png">
 
   <!-- CSS -->
-  <link rel="stylesheet" href="styles.css?v=pin-fit-1">
+  <link rel="stylesheet" href="styles.css?v=pin-ios-2">
 
   <style>
 
@@ -239,7 +239,7 @@
 
 <!-- SPLASH SCREEN -->
 <div id="splash" class="page">
-  <div class="app" style="display:flex; flex-direction:column; align-items:center; justify-content:center; min-height:100vh;">
+  <div class="app" style="display:flex; flex-direction:column; align-items:center; justify-content:center; min-height:100%; height:100%;">
     <img src="myvicroadlogo.png" alt="VicRoads Logo" style="height:90px; margin-bottom:500px; filter:none;">
     <div style="position:absolute; top:50%; left:50%; transform:translate(-50%, -50%);">
       <div class="transition-spinner"></div>
@@ -272,18 +272,18 @@
 
     <!-- Keypad -->
     <div class="pin-keypad">
-      <div class="pin-key" onclick="pinPress('1')">1</div>
-      <div class="pin-key" onclick="pinPress('2')">2</div>
-      <div class="pin-key" onclick="pinPress('3')">3</div>
-      <div class="pin-key" onclick="pinPress('4')">4</div>
-      <div class="pin-key" onclick="pinPress('5')">5</div>
-      <div class="pin-key" onclick="pinPress('6')">6</div>
-      <div class="pin-key" onclick="pinPress('7')">7</div>
-      <div class="pin-key" onclick="pinPress('8')">8</div>
-      <div class="pin-key" onclick="pinPress('9')">9</div>
+      <div class="pin-key" data-digit="1">1</div>
+      <div class="pin-key" data-digit="2">2</div>
+      <div class="pin-key" data-digit="3">3</div>
+      <div class="pin-key" data-digit="4">4</div>
+      <div class="pin-key" data-digit="5">5</div>
+      <div class="pin-key" data-digit="6">6</div>
+      <div class="pin-key" data-digit="7">7</div>
+      <div class="pin-key" data-digit="8">8</div>
+      <div class="pin-key" data-digit="9">9</div>
       <div class="pin-key pin-key-muted">Forgot?</div>
-      <div class="pin-key" onclick="pinPress('0')">0</div>
-      <div class="pin-key" onclick="pinDelete()">⌫</div>
+      <div class="pin-key" data-digit="0">0</div>
+      <div class="pin-key" data-action="delete">⌫</div>
     </div>
   </div>
 </div>
@@ -1253,7 +1253,7 @@ let interval = null;
 
 function closeQR() {
   document.querySelectorAll('.page').forEach(p => p.style.display = 'none');
-  document.getElementById('home').style.display = 'block';
+  document.getElementById('home').style.display = pageDisplayMode('home');
   updateRefreshTime();
   resetQR();
 
@@ -1328,42 +1328,98 @@ function updateRefreshTime() {
 
 let pinValue = '';
 const correctPin = '696969';
+let pinBusy = false;
+let lastPinInputAt = 0;
+
+function getPinDots() {
+  return document.querySelectorAll('#pin .pin-dot');
+}
+
+function renderPinDots() {
+  getPinDots().forEach((d, i) => d.classList.toggle('filled', i < pinValue.length));
+}
+
+function enterAppAfterPin() {
+  document.querySelectorAll('.page').forEach(p => p.style.display = 'none');
+  const loading = document.getElementById('pin-loading');
+  if (loading) loading.style.display = 'flex';
+
+  setTimeout(() => {
+    document.querySelectorAll('.page').forEach(p => p.style.display = 'none');
+    const splash = document.getElementById('splash');
+    if (splash) splash.style.display = 'flex';
+
+    setTimeout(() => {
+      pinBusy = false;
+      pinValue = '';
+      renderPinDots();
+      showPage('homepage');
+    }, 700);
+  }, 1000);
+}
 
 function pinPress(digit) {
+  if (pinBusy) return;
+  if (typeof digit !== 'string' || !/^\d$/.test(digit)) return;
+
+  // iOS often fires touch + click; ignore duplicate presses within 80ms
+  const now = Date.now();
+  if (now - lastPinInputAt < 80) return;
+  lastPinInputAt = now;
+
   if (pinValue.length >= 6) return;
   pinValue += digit;
-
-  const dots = document.querySelectorAll('.pin-dot');
-  dots.forEach((d, i) => d.classList.toggle('filled', i < pinValue.length));
+  renderPinDots();
 
   if (pinValue.length === 6) {
+    pinBusy = true;
+    const attempt = pinValue;
     setTimeout(() => {
-      if (pinValue === correctPin) {
-        document.querySelectorAll('.page').forEach(p => p.style.display = 'none');
-        document.getElementById('pin-loading').style.display = 'block';
-
-        setTimeout(() => {
-          document.querySelectorAll('.page').forEach(p => p.style.display = 'none');
-          document.getElementById('splash').style.display = 'block';
-
-          setTimeout(() => {
-            showPage('homepage');
-          }, 700);
-        }, 1000);
-
+      if (attempt === correctPin) {
+        enterAppAfterPin();
       } else {
         pinValue = '';
-        dots.forEach(d => d.classList.remove('filled'));
+        pinBusy = false;
+        getPinDots().forEach(d => d.classList.remove('filled'));
       }
-    }, 200);
+    }, 160);
   }
 }
 
 function pinDelete() {
-  if (pinValue.length === 0) return;
+  if (pinBusy || pinValue.length === 0) return;
+  const now = Date.now();
+  if (now - lastPinInputAt < 80) return;
+  lastPinInputAt = now;
   pinValue = pinValue.slice(0, -1);
-  const dots = document.querySelectorAll('.pin-dot');
-  dots.forEach((d, i) => d.classList.toggle('filled', i < pinValue.length));
+  renderPinDots();
+}
+
+function bindPinKeypad() {
+  const keypad = document.querySelector('#pin .pin-keypad');
+  if (!keypad || keypad.dataset.bound === '1') return;
+  keypad.dataset.bound = '1';
+
+  keypad.querySelectorAll('.pin-key').forEach(key => {
+    let touched = false;
+
+    key.addEventListener('touchend', (e) => {
+      e.preventDefault();
+      touched = true;
+      if (key.dataset.action === 'delete') pinDelete();
+      else if (key.dataset.digit != null) pinPress(key.dataset.digit);
+    }, { passive: false });
+
+    key.addEventListener('click', (e) => {
+      if (touched) {
+        touched = false;
+        e.preventDefault();
+        return;
+      }
+      if (key.dataset.action === 'delete') pinDelete();
+      else if (key.dataset.digit != null) pinPress(key.dataset.digit);
+    });
+  });
 }
 
 let currentNavIndex = 0;
@@ -1400,6 +1456,14 @@ function updateNavPill(nav, activeIndex, animate = true) {
   }
 }
 
+function pageDisplayMode(pageId) {
+  const flexPages = new Set([
+    'home', 'qr', 'pin', 'pin-loading', 'splash', 'homepage',
+    'vehicles', 'licence-landing', 'payment', 'profile'
+  ]);
+  return flexPages.has(pageId) ? 'flex' : 'block';
+}
+
 function showPage(pageId) {
   const pages = document.querySelectorAll(".page");
 
@@ -1413,7 +1477,7 @@ function showPage(pageId) {
     });
     setTimeout(() => {
       pages.forEach(p => p.style.display = 'none');
-      document.getElementById('home').style.display = 'block';
+      document.getElementById('home').style.display = pageDisplayMode('home');
       updateRefreshTime();
 
       const homeSeg = document.querySelector('#home .segmented');
@@ -1455,7 +1519,7 @@ function showPage(pageId) {
 
   if (!targetPage) return;
 
-  targetPage.style.display = "block";
+  targetPage.style.display = pageDisplayMode(pageId);
 
 
 
@@ -1533,7 +1597,7 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 window.addEventListener('resize', () => {
-  const activePage = document.querySelector('.page[style*="display: block"]');
+  const activePage = document.querySelector('.page[style*="display: block"], .page[style*="display: flex"], .page[style*="display:flex"]');
   if (activePage) {
     const navIndexMap = { 'homepage': 0, 'vehicles': 1, 'licence-landing': 2, 'payment': 3, 'profile': 4 };
     const targetIndex = navIndexMap[activePage.id];
@@ -1672,13 +1736,15 @@ function playToggleSound(unlocked) {
 }
 
 document.querySelectorAll('.page').forEach(p => p.style.display = 'none');
-document.getElementById('splash').style.display = 'block';
+document.getElementById('splash').style.display = pageDisplayMode('splash');
 
 setTimeout(() => {
   document.querySelectorAll('.page').forEach(p => p.style.display = 'none');
-  document.getElementById('pin').style.display = 'block';
+  document.getElementById('pin').style.display = pageDisplayMode('pin');
+  bindPinKeypad();
 }, 500);
 
+bindPinKeypad();
 restoreQrPayloadToInput();
 applyScrollLockState();
 
@@ -1763,18 +1829,7 @@ async function registerBiometrics() {
 // 2. Unlock the application using Face ID
 // 1. Corrected unlock function using your app's existing showPage router
 function unlockWithFaceID() {
-  // Temporary simulation for testing UI transitions
-  document.querySelectorAll('.page').forEach(p => p.style.display = 'none');
-  document.getElementById('pin-loading').style.display = 'block';
-
-  setTimeout(() => {
-    document.querySelectorAll('.page').forEach(p => p.style.display = 'none');
-    document.getElementById('splash').style.display = 'block';
-
-    setTimeout(() => {
-      showPage('homepage');
-    }, 700);
-  }, 1000);
+  enterAppAfterPin();
 }
 // 2. Fix boot initialization calls
 // Check for WebAuthn Conditional UI support on load
