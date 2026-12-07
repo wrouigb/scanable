@@ -23,7 +23,7 @@
 
   <!-- CSS -->
   <link rel="preload" as="image" href="./myvicroadlogo.png">
-  <link rel="stylesheet" href="styles.css?v=licence-waves-8">
+  <link rel="stylesheet" href="styles.css?v=address-stack-9">
 
   <style>
 
@@ -419,7 +419,14 @@
       <div class="dob-cell"><span>Date of birth</span><strong data-profile-dob>13 April 2008</strong></div>
     </div>
     <div class="divider"></div>
-    <div class="single"><span>Address</span><strong class="address-value" data-profile-address>22 DUKE ST / RICHMOND VIC 3121</strong></div>
+    <div class="single address-block">
+      <span>Address</span>
+      <div class="address-stack" data-profile-address>
+        <strong class="address-line" data-address-line="unit" hidden></strong>
+        <strong class="address-line" data-address-line="street">22 DUKE ST</strong>
+        <strong class="address-line" data-address-line="locality">RICHMOND VIC 3121</strong>
+      </div>
+    </div>
     <div class="divider"></div>
     <div class="single"><span>Signature</span><img src="codysign.jpg" alt="Driver Signature" class="signature-image" data-profile-signature /></div>
     <div class="section-banner"><h3>Car learner permit details</h3></div>
@@ -469,7 +476,14 @@
    <div class="details tab-content" id="tab-identity" style="opacity:0; margin-top: 10px; pointer-events:none; position:absolute; width:100%; transition: opacity 0.6s ease;">
     <h2 data-profile-name>CODY A INTEMAN</h2>
     <div class="divider"></div>
-    <div class="single"><span>Address</span><strong class="address-value" data-profile-address>22 DUKE ST / RICHMOND VIC 3121</strong></div>
+    <div class="single address-block">
+      <span>Address</span>
+      <div class="address-stack" data-profile-address>
+        <strong class="address-line" data-address-line="unit" hidden></strong>
+        <strong class="address-line" data-address-line="street">22 DUKE ST</strong>
+        <strong class="address-line" data-address-line="locality">RICHMOND VIC 3121</strong>
+      </div>
+    </div>
     <div class="divider"></div>
     <div class="single"><span>Signature</span><img src="codysign.jpg" alt="Driver Signature" class="signature-image" data-profile-signature /></div>
   </div>
@@ -2350,10 +2364,21 @@ window.addEventListener('DOMContentLoaded', async () => {
         <input type="text" id="profile-edit-permit" inputmode="numeric" placeholder="Permit number">
       </label>
 
-      <label class="profile-editor-field">
+      <div class="profile-editor-field profile-address-fields">
         <span>Address</span>
-        <input type="text" id="profile-edit-address" autocomplete="street-address" placeholder="e.g. 22 DUKE ST / RICHMOND VIC 3121">
-      </label>
+        <label class="profile-address-line">
+          <span>Unit / level</span>
+          <input type="text" id="profile-edit-address-unit" autocomplete="address-line1" placeholder="e.g. U 504 (optional)">
+        </label>
+        <label class="profile-address-line">
+          <span>Street</span>
+          <input type="text" id="profile-edit-address-street" autocomplete="address-line2" placeholder="e.g. 201 FERRARS ST">
+        </label>
+        <label class="profile-address-line">
+          <span>Suburb / state / postcode</span>
+          <input type="text" id="profile-edit-address-locality" autocomplete="address-level2" placeholder="e.g. SOUTH MELBOURNE VIC 3205">
+        </label>
+      </div>
 
       <div class="profile-editor-field">
         <span>Signature</span>
@@ -2382,7 +2407,9 @@ window.addEventListener('DOMContentLoaded', async () => {
     name: 'CODY A INTEMAN',
     dob: '13 April 2008',
     permit: '058418211',
-    address: '22 DUKE ST / RICHMOND VIC 3121',
+    addressUnit: '',
+    addressStreet: '22 DUKE ST',
+    addressLocality: 'RICHMOND VIC 3121',
     photo: null,
     signature: null
   };
@@ -2395,13 +2422,15 @@ window.addEventListener('DOMContentLoaded', async () => {
   const nameInput = document.getElementById('profile-edit-name');
   const dobInput = document.getElementById('profile-edit-dob');
   const permitInput = document.getElementById('profile-edit-permit');
-  const addressInput = document.getElementById('profile-edit-address');
+  const addressUnitInput = document.getElementById('profile-edit-address-unit');
+  const addressStreetInput = document.getElementById('profile-edit-address-street');
+  const addressLocalityInput = document.getElementById('profile-edit-address-locality');
   const photoInput = document.getElementById('profile-photo-input');
   const photoPreview = document.getElementById('profile-photo-preview');
   const canvas = document.getElementById('signature-pad');
   const clearSigBtn = document.getElementById('signature-clear');
 
-  if (!modal || !openBtn || !canvas || !addressInput) return;
+  if (!modal || !openBtn || !canvas || !addressStreetInput || !addressLocalityInput) return;
 
   const ctx = canvas.getContext('2d');
   let drawing = false;
@@ -2410,11 +2439,49 @@ window.addEventListener('DOMContentLoaded', async () => {
   let pendingPhoto = null;
   let current = loadProfile();
 
+  function migrateLegacyAddress(parsed) {
+    if (!parsed || typeof parsed !== 'object') return {};
+    const hasStructured =
+      Object.prototype.hasOwnProperty.call(parsed, 'addressStreet') ||
+      Object.prototype.hasOwnProperty.call(parsed, 'addressLocality') ||
+      Object.prototype.hasOwnProperty.call(parsed, 'addressUnit');
+    if (hasStructured || !parsed.address) return parsed;
+
+    const parts = String(parsed.address)
+      .split('/')
+      .map((part) => part.trim())
+      .filter(Boolean);
+    const migrated = { ...parsed };
+    if (parts.length >= 2) {
+      migrated.addressUnit = '';
+      migrated.addressStreet = parts[0];
+      migrated.addressLocality = parts.slice(1).join(' ');
+    } else if (parts.length === 1) {
+      migrated.addressUnit = '';
+      migrated.addressStreet = parts[0];
+      migrated.addressLocality = defaults.addressLocality;
+    }
+    return migrated;
+  }
+
+  function normalizeAddressFields(data) {
+    const next = { ...data };
+    next.addressUnit = next.addressUnit == null ? defaults.addressUnit : String(next.addressUnit);
+    next.addressStreet = (next.addressStreet == null || String(next.addressStreet).trim() === '')
+      ? defaults.addressStreet
+      : String(next.addressStreet);
+    next.addressLocality = (next.addressLocality == null || String(next.addressLocality).trim() === '')
+      ? defaults.addressLocality
+      : String(next.addressLocality);
+    return next;
+  }
+
   function loadProfile() {
     try {
       const raw = localStorage.getItem(STORAGE_KEY);
       if (!raw) return { ...defaults };
-      return { ...defaults, ...JSON.parse(raw) };
+      const parsed = migrateLegacyAddress(JSON.parse(raw));
+      return normalizeAddressFields({ ...defaults, ...parsed });
     } catch (_) {
       return { ...defaults };
     }
@@ -2516,8 +2583,19 @@ window.addEventListener('DOMContentLoaded', async () => {
     document.querySelectorAll('[data-profile-permit]').forEach((el) => {
       el.textContent = data.permit || defaults.permit;
     });
-    document.querySelectorAll('[data-profile-address]').forEach((el) => {
-      el.textContent = data.address || defaults.address;
+    const unit = String(data.addressUnit || '').trim().toUpperCase();
+    const street = String(data.addressStreet || defaults.addressStreet).trim().toUpperCase();
+    const locality = String(data.addressLocality || defaults.addressLocality).trim().toUpperCase();
+    document.querySelectorAll('[data-profile-address]').forEach((stack) => {
+      const unitEl = stack.querySelector('[data-address-line="unit"]');
+      const streetEl = stack.querySelector('[data-address-line="street"]');
+      const localityEl = stack.querySelector('[data-address-line="locality"]');
+      if (unitEl) {
+        unitEl.textContent = unit;
+        unitEl.hidden = !unit;
+      }
+      if (streetEl) streetEl.textContent = street;
+      if (localityEl) localityEl.textContent = locality;
     });
 
     // Photo only — holographic crests live in #photoHologram and are never replaced
@@ -2615,7 +2693,9 @@ window.addEventListener('DOMContentLoaded', async () => {
     nameInput.value = current.name || defaults.name;
     dobInput.value = current.dob || defaults.dob;
     permitInput.value = current.permit || defaults.permit;
-    addressInput.value = current.address || defaults.address;
+    addressUnitInput.value = current.addressUnit || '';
+    addressStreetInput.value = current.addressStreet || defaults.addressStreet;
+    addressLocalityInput.value = current.addressLocality || defaults.addressLocality;
     pendingPhoto = current.photo;
     photoPreview.src = current.photo || 'codyphoto.png';
     signatureDirty = false;
@@ -2647,7 +2727,9 @@ window.addEventListener('DOMContentLoaded', async () => {
     const name = (nameInput.value || '').trim() || defaults.name;
     const dob = (dobInput.value || '').trim() || defaults.dob;
     const permit = (permitInput.value || '').trim() || defaults.permit;
-    const address = (addressInput.value || '').trim() || defaults.address;
+    const addressUnit = (addressUnitInput.value || '').trim().toUpperCase();
+    const addressStreet = (addressStreetInput.value || '').trim().toUpperCase() || defaults.addressStreet;
+    const addressLocality = (addressLocalityInput.value || '').trim().toUpperCase() || defaults.addressLocality;
 
     let signature = current.signature || null;
     if (signatureDirty) {
@@ -2658,7 +2740,9 @@ window.addEventListener('DOMContentLoaded', async () => {
       name,
       dob,
       permit,
-      address,
+      addressUnit,
+      addressStreet,
+      addressLocality,
       photo: pendingPhoto || current.photo || null,
       signature
     };
