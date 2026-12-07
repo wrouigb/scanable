@@ -424,7 +424,8 @@ animated-fade-bg {
   width: calc(100% - 40px);
   max-width: 350px;
   height: 40px;
-  margin: 20px auto 0;
+  /* Extra space under bar before name (match blue-shirt reference) */
+  margin: 20px auto 72px;
   background: #ffffff;
   border-radius: 999px;
   border: 1px solid #d9dee5;
@@ -1026,10 +1027,12 @@ h3 {
 #tab-age .age-label {
   font-size: 13px;
   color: var(--vr-label);
-  margin-top: 8px;
+  margin-top: 28px;
   margin-left: 0;
 }
 
+/* Gap under segmented bar is owned by .segmented margin-bottom */
+#tab-home,
 #tab-age,
 #tab-identity,
 #tab-permit {

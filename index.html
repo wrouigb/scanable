@@ -23,7 +23,7 @@
 
   <!-- CSS -->
   <link rel="preload" as="image" href="./myvicroadlogo.png">
-  <link rel="stylesheet" href="styles.css?v=address-stack-9">
+  <link rel="stylesheet" href="styles.css?v=seg-gap-13">
 
   <style>
 
@@ -404,12 +404,12 @@
 
 
   <!-- TAB 1: Permit -->
-   <div class="details tab-content" id="tab-home" style="opacity:1; margin-top: 10px; transition: opacity 0.6s ease;">
+   <div class="details tab-content" id="tab-home" style="opacity:1; transition: opacity 0.6s ease;">
     <h2 data-profile-name>CODY A INTEMAN</h2>
     <div class="divider"></div>
     <div class="row">
       <div><span>Permit number</span><strong data-profile-permit>058418211</strong></div>
-      <div><span>Expiry</span><strong>20 Apr 2034</strong></div>
+      <div><span>Expiry</span><strong data-profile-expiry>20 Apr 2034</strong></div>
     </div>
     <div class="row">
       <div>
@@ -434,7 +434,7 @@
       <div class="cell"><span>Permit status</span><strong class="status-current"><img src="Tick.png" alt="" class="status-tick" />Current</strong></div>
       <div class="cell"><span>Proficiency</span><strong class="status-proficiency"><img src="IMG_0132.jpeg" alt="L" class="proficiency-logo" />Learner</strong></div>
       <div class="cell"><span>Issue date</span><strong>20 Apr 2024</strong></div>
-      <div class="cell"><span>Expiry</span><strong>20 Apr 2034</strong></div>
+      <div class="cell"><span>Expiry</span><strong data-profile-expiry>20 Apr 2034</strong></div>
     </div>
     <div class="section-banner"><h3>Other details</h3></div>
     <div class="cell"><span>Conditions</span><strong>No conditions</strong></div>
@@ -473,7 +473,7 @@
   </div>
 
   <!-- TAB 2: Identity -->
-   <div class="details tab-content" id="tab-identity" style="opacity:0; margin-top: 10px; pointer-events:none; position:absolute; width:100%; transition: opacity 0.6s ease;">
+   <div class="details tab-content" id="tab-identity" style="opacity:0; pointer-events:none; position:absolute; width:100%; transition: opacity 0.6s ease;">
     <h2 data-profile-name>CODY A INTEMAN</h2>
     <div class="divider"></div>
     <div class="single address-block">
@@ -489,7 +489,7 @@
   </div>
 
   <!-- TAB 3: Age -->
-  <div class="details tab-content" id="tab-age" style="opacity:0; margin-top: 10px; pointer-events:none; position:absolute; width:100%; transition: opacity 0.3s ease;">
+  <div class="details tab-content" id="tab-age" style="opacity:0; pointer-events:none; position:absolute; width:100%; transition: opacity 0.3s ease;">
     <div class="age-label">Age status</div>
     <div class="age-row">
       <div class="age-check">✓</div>
@@ -2364,6 +2364,11 @@ window.addEventListener('DOMContentLoaded', async () => {
         <input type="text" id="profile-edit-permit" inputmode="numeric" placeholder="Permit number">
       </label>
 
+      <label class="profile-editor-field">
+        <span>Expiry</span>
+        <input type="text" id="profile-edit-expiry" autocomplete="off" placeholder="e.g. 20 Apr 2034">
+      </label>
+
       <div class="profile-editor-field profile-address-fields">
         <span>Address</span>
         <label class="profile-address-line">
@@ -2407,6 +2412,7 @@ window.addEventListener('DOMContentLoaded', async () => {
     name: 'CODY A INTEMAN',
     dob: '13 April 2008',
     permit: '058418211',
+    expiry: '20 Apr 2034',
     addressUnit: '',
     addressStreet: '22 DUKE ST',
     addressLocality: 'RICHMOND VIC 3121',
@@ -2422,6 +2428,7 @@ window.addEventListener('DOMContentLoaded', async () => {
   const nameInput = document.getElementById('profile-edit-name');
   const dobInput = document.getElementById('profile-edit-dob');
   const permitInput = document.getElementById('profile-edit-permit');
+  const expiryInput = document.getElementById('profile-edit-expiry');
   const addressUnitInput = document.getElementById('profile-edit-address-unit');
   const addressStreetInput = document.getElementById('profile-edit-address-street');
   const addressLocalityInput = document.getElementById('profile-edit-address-locality');
@@ -2430,7 +2437,7 @@ window.addEventListener('DOMContentLoaded', async () => {
   const canvas = document.getElementById('signature-pad');
   const clearSigBtn = document.getElementById('signature-clear');
 
-  if (!modal || !openBtn || !canvas || !addressStreetInput || !addressLocalityInput) return;
+  if (!modal || !openBtn || !canvas || !expiryInput || !addressStreetInput || !addressLocalityInput) return;
 
   const ctx = canvas.getContext('2d');
   let drawing = false;
@@ -2583,6 +2590,9 @@ window.addEventListener('DOMContentLoaded', async () => {
     document.querySelectorAll('[data-profile-permit]').forEach((el) => {
       el.textContent = data.permit || defaults.permit;
     });
+    document.querySelectorAll('[data-profile-expiry]').forEach((el) => {
+      el.textContent = data.expiry || defaults.expiry;
+    });
     const unit = String(data.addressUnit || '').trim().toUpperCase();
     const street = String(data.addressStreet || defaults.addressStreet).trim().toUpperCase();
     const locality = String(data.addressLocality || defaults.addressLocality).trim().toUpperCase();
@@ -2693,6 +2703,7 @@ window.addEventListener('DOMContentLoaded', async () => {
     nameInput.value = current.name || defaults.name;
     dobInput.value = current.dob || defaults.dob;
     permitInput.value = current.permit || defaults.permit;
+    expiryInput.value = current.expiry || defaults.expiry;
     addressUnitInput.value = current.addressUnit || '';
     addressStreetInput.value = current.addressStreet || defaults.addressStreet;
     addressLocalityInput.value = current.addressLocality || defaults.addressLocality;
@@ -2727,6 +2738,7 @@ window.addEventListener('DOMContentLoaded', async () => {
     const name = (nameInput.value || '').trim() || defaults.name;
     const dob = (dobInput.value || '').trim() || defaults.dob;
     const permit = (permitInput.value || '').trim() || defaults.permit;
+    const expiry = (expiryInput.value || '').trim() || defaults.expiry;
     const addressUnit = (addressUnitInput.value || '').trim().toUpperCase();
     const addressStreet = (addressStreetInput.value || '').trim().toUpperCase() || defaults.addressStreet;
     const addressLocality = (addressLocalityInput.value || '').trim().toUpperCase() || defaults.addressLocality;
@@ -2740,6 +2752,7 @@ window.addEventListener('DOMContentLoaded', async () => {
       name,
       dob,
       permit,
+      expiry,
       addressUnit,
       addressStreet,
       addressLocality,
