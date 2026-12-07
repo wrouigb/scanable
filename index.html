@@ -1876,10 +1876,23 @@ document.addEventListener('qrswap:replaced', (e) => {
   }
 });
 
-/* iOS app switcher / multitasking: white logo screen before snapshot (Appswitcher) */
+/*
+ * Web privacy cover — best-effort fallback for Android / desktop browsers.
+ * On iPhone App Switcher this is NOT reliable: WebKit does not repaint after
+ * backgrounding, so the snapshot usually still shows live UI. For real iOS
+ * multitasking privacy use the Capacitor native PrivacyCover (resign-active).
+ */
 (function setupAppSwitcherPrivacy() {
   const cover = document.getElementById('app-switcher-privacy');
   if (!cover) return;
+
+  // Capacitor iOS handles App Switcher natively — skip the web overlay there
+  // so we never flash a double cover when returning to foreground.
+  const isCapacitoriOS =
+    window.Capacitor &&
+    typeof window.Capacitor.getPlatform === 'function' &&
+    window.Capacitor.getPlatform() === 'ios';
+  if (isCapacitoriOS) return;
 
   const logo = cover.querySelector('img');
   if (logo) {

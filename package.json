@@ -1,0 +1,22 @@
+{
+  "name": "myvicroads",
+  "version": "1.0.0",
+  "private": true,
+  "description": "myVicRoads static web app wrapped in Capacitor for native iOS App Switcher privacy",
+  "scripts": {
+    "copy:web": "node scripts/copy-web.mjs",
+    "cap:sync": "npm run copy:web && npx cap sync ios",
+    "cap:open": "npx cap open ios",
+    "ios": "npm run cap:sync && npx cap open ios"
+  },
+  "dependencies": {
+    "@capacitor/core": "^6.2.0",
+    "@capacitor/ios": "^6.2.0"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^6.2.0"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

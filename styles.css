@@ -18,7 +18,7 @@
   --vr-app-width: min(100vw, 430px);
 }
 
-/* iOS app switcher / multitasking privacy cover (Privacycscreen + Appswitcher) */
+/* Web privacy cover (Android/desktop best-effort). Capacitor iOS uses native PrivacyCover instead. */
 .app-switcher-privacy {
   /* Keep in layout (visibility toggle) so WebKit can paint before snapshot */
   display: flex;
