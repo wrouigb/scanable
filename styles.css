@@ -83,11 +83,18 @@ html, body {
 
 #home.page,
 #qr.page,
-#pin.page,
-#pin-loading.page,
 #splash.page,
 #homepage.page {
   touch-action: pan-y;
+  overflow: hidden;
+  overscroll-behavior: none;
+  height: 100%;
+}
+
+/* PIN must not pan — pan-y + WKWebView content inset caused off-by-one-down hits */
+#pin.page,
+#pin-loading.page {
+  touch-action: none;
   overflow: hidden;
   overscroll-behavior: none;
   height: 100%;
@@ -504,7 +511,9 @@ button.active {
   height: 100%;
   max-height: 100%;
   min-height: 0;
-  padding: 24px 24px 20px;
+  /* Safe areas in CSS only — Capacitor ios.contentInset is "never" so WKWebView
+     hit-testing and painting stay aligned (automatic inset caused ~1-row Y drift). */
+  padding: calc(16px + env(safe-area-inset-top, 0px)) 24px calc(20px + env(safe-area-inset-bottom, 0px));
   box-sizing: border-box;
 }
 
@@ -549,12 +558,21 @@ button.active {
 
 .pin-keypad {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 0;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-rows: repeat(4, minmax(56px, auto));
+  /* Small gap so adjacent cells never share a hit edge */
+  gap: 6px 8px;
   width: 100%;
   max-width: 320px;
   text-align: center;
   flex-shrink: 0;
+  isolation: isolate;
+  /* Extra breathing room above home indicator inside the keypad itself */
+  padding-bottom: 4px;
+  box-sizing: border-box;
+  touch-action: none;
+  position: relative;
+  z-index: 2;
 }
 
 .pin-dot {
@@ -571,13 +589,30 @@ button.active {
 }
 
 .pin-key {
-  font-size: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  min-height: 56px;
+  box-sizing: border-box;
+  font-size: 22px;
   font-weight: 600;
+  line-height: 1;
   color: #111;
-  padding: 14px 0;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  background: transparent;
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
+  -webkit-user-select: none;
   user-select: none;
+  touch-action: none;
+  position: relative;
+  z-index: 0;
+  /* Full cell is the hit target, not just the glyph */
+  pointer-events: auto;
 }
 
 .pin-key:active {
@@ -2670,6 +2705,18 @@ img {
 }
 
 .licence-hero-panel {
+  /* Shared wavy ↘ stripe tile — identical geometry on panel + emblem */
+  --licence-stripe-period: 6.4px;
+  --licence-stripe-half: 3.2px;
+  --licence-stripe-tile-size: 63.357px;
+  --licence-stripe-tile-mint: url("licence-stripe-wave.svg?v=8");
+  --licence-stripe-tile-beige: url("licence-stripe-wave-beige.svg?v=8");
+  --licence-emblem-left: 178px;
+  --licence-emblem-top: 60px;
+  /* Matched to IMG_0481 mint watermark contrast */
+  --licence-stripe-mint-light: #bbe0be;
+  --licence-stripe-mint-dark: #b4ddbb;
+
   position: relative;
   display: flex;
   align-items: center;
@@ -2680,35 +2727,27 @@ img {
   padding: 21px 21px;
   box-sizing: border-box;
   overflow: hidden;
-  /* CorrectBackground: pale mint + fine wavy diagonal lines (no watermark / pink splash) */
-  background-color: var(--vr-mint);
-  background-image: url("licence-hero-bg.png");
+  /* Mint wavy TL→BR tile (same size/phase as emblem beige tile) */
+  background-color: var(--licence-stripe-mint-light);
+  background-image: var(--licence-stripe-tile-mint);
   background-repeat: repeat;
-  background-size: 190px 190px;
+  background-size: var(--licence-stripe-tile-size) var(--licence-stripe-tile-size);
   background-position: 0 0;
 }
 
 /* EmblemDesign silhouette between photo and QR card (CorrectProportions).
-   Dual beige tones track the same diagonal stripe angle as the turquoise panel:
-   light stripes → rgb(212,205,188); dark stripes → rgb(219,212,196). */
+   Beige twin of the mint wave tile; ::before pinned to panel origin for phase lock. */
 .licence-orange-emblem {
   position: absolute;
-  /* 50% of prior 100×300 scale; keep centered in photo/QR gap */
-  left: 178px;
-  top: 60px;
+  left: var(--licence-emblem-left);
+  top: var(--licence-emblem-top);
   width: 50px;
   height: 150px;
   z-index: 1;
   pointer-events: none;
   opacity: 1;
-  background-color: rgb(212, 205, 188);
-  background-image: repeating-linear-gradient(
-    148deg,
-    rgb(212, 205, 188) 0 3.2px,
-    rgb(219, 212, 196) 3.2px 6.4px
-  );
-  /* Keep stripe phase continuous with panel origin */
-  background-position: -178px -60px;
+  overflow: hidden;
+  background: transparent;
   -webkit-mask-image: url("emblem-design.png");
   mask-image: url("emblem-design.png");
   -webkit-mask-mode: alpha;
@@ -2719,6 +2758,21 @@ img {
   mask-repeat: no-repeat;
   -webkit-mask-position: center;
   mask-position: center;
+}
+
+.licence-orange-emblem::before {
+  content: "";
+  position: absolute;
+  /* Align tile origin with .licence-hero-panel padding box (0,0) */
+  left: calc(-1 * var(--licence-emblem-left));
+  top: calc(-1 * var(--licence-emblem-top));
+  width: 430px;
+  height: 320px;
+  background-color: rgb(219, 208, 188);
+  background-image: var(--licence-stripe-tile-beige);
+  background-repeat: repeat;
+  background-size: var(--licence-stripe-tile-size) var(--licence-stripe-tile-size);
+  background-position: 0 0;
 }
 
 #holoContainer .licence-photo-frame {

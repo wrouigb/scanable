@@ -23,7 +23,7 @@
 
   <!-- CSS -->
   <link rel="preload" as="image" href="./myvicroadlogo.png">
-  <link rel="stylesheet" href="styles.css?v=privacy-guard-1">
+  <link rel="stylesheet" href="styles.css?v=licence-waves-8">
 
   <style>
 
@@ -419,7 +419,7 @@
       <div class="dob-cell"><span>Date of birth</span><strong data-profile-dob>13 April 2008</strong></div>
     </div>
     <div class="divider"></div>
-    <div class="single"><span>Address</span><strong class="address-value">22 DUKE ST / RICHMOND VIC 3121</strong></div>
+    <div class="single"><span>Address</span><strong class="address-value" data-profile-address>22 DUKE ST / RICHMOND VIC 3121</strong></div>
     <div class="divider"></div>
     <div class="single"><span>Signature</span><img src="codysign.jpg" alt="Driver Signature" class="signature-image" data-profile-signature /></div>
     <div class="section-banner"><h3>Car learner permit details</h3></div>
@@ -469,7 +469,7 @@
    <div class="details tab-content" id="tab-identity" style="opacity:0; margin-top: 10px; pointer-events:none; position:absolute; width:100%; transition: opacity 0.6s ease;">
     <h2 data-profile-name>CODY A INTEMAN</h2>
     <div class="divider"></div>
-    <div class="single"><span>Address</span><strong class="address-value">22 DUKE ST / RICHMOND VIC 3121</strong></div>
+    <div class="single"><span>Address</span><strong class="address-value" data-profile-address>22 DUKE ST / RICHMOND VIC 3121</strong></div>
     <div class="divider"></div>
     <div class="single"><span>Signature</span><img src="codysign.jpg" alt="Driver Signature" class="signature-image" data-profile-signature /></div>
   </div>
@@ -1490,26 +1490,69 @@ function bindPinKeypad() {
   if (!keypad || keypad.dataset.bound === '1') return;
   keypad.dataset.bound = '1';
 
-  keypad.querySelectorAll('.pin-key').forEach(key => {
-    let touched = false;
+  // iOS often fires a synthetic click after touchend. That click can land one row
+  // below (9 → ⌫). Ignore ALL clicks shortly after any touch/cancel.
+  let lastPinTouchAt = 0;
+  let activeTouchId = null;
+  let touchStartKey = null;
 
-    key.addEventListener('touchend', (e) => {
+  const keyFromEventTarget = (target) => {
+    if (!target || !target.closest) return null;
+    const key = target.closest('.pin-key');
+    return key && keypad.contains(key) ? key : null;
+  };
+
+  const activateKey = (key) => {
+    if (!key || !keypad.contains(key)) return;
+    if (key.dataset.action === 'delete') pinDelete();
+    else if (key.dataset.digit != null) pinPress(key.dataset.digit);
+  };
+
+  // Capture on the keypad so we bind to the start cell and block scroll/pan.
+  keypad.addEventListener('touchstart', (e) => {
+    if (activeTouchId != null) return;
+    const t = e.changedTouches[0];
+    if (!t) return;
+    const key = keyFromEventTarget(e.target);
+    if (!key) return;
+    activeTouchId = t.identifier;
+    touchStartKey = key;
+    // Prevent WKWebView from starting a pan that shifts hit-testing mid-gesture.
+    e.preventDefault();
+    e.stopPropagation();
+  }, { capture: true, passive: false });
+
+  keypad.addEventListener('touchend', (e) => {
+    const t = Array.from(e.changedTouches).find(touch => touch.identifier === activeTouchId);
+    if (!t) return;
+    e.preventDefault();
+    e.stopPropagation();
+    lastPinTouchAt = Date.now();
+
+    // Always activate the touchstart key — never resolve from lift Y (one row lower).
+    const pressed = touchStartKey;
+    activeTouchId = null;
+    touchStartKey = null;
+    activateKey(pressed);
+  }, { capture: true, passive: false });
+
+  keypad.addEventListener('touchcancel', (e) => {
+    const cancelled = Array.from(e.changedTouches).some(touch => touch.identifier === activeTouchId);
+    if (!cancelled && activeTouchId != null) return;
+    // Still suppress the ghost click that often follows a cancelled touch.
+    lastPinTouchAt = Date.now();
+    activeTouchId = null;
+    touchStartKey = null;
+  }, { capture: true, passive: true });
+
+  keypad.addEventListener('click', (e) => {
+    if (Date.now() - lastPinTouchAt < 700) {
       e.preventDefault();
-      touched = true;
-      if (key.dataset.action === 'delete') pinDelete();
-      else if (key.dataset.digit != null) pinPress(key.dataset.digit);
-    }, { passive: false });
-
-    key.addEventListener('click', (e) => {
-      if (touched) {
-        touched = false;
-        e.preventDefault();
-        return;
-      }
-      if (key.dataset.action === 'delete') pinDelete();
-      else if (key.dataset.digit != null) pinPress(key.dataset.digit);
-    });
-  });
+      e.stopPropagation();
+      return;
+    }
+    activateKey(keyFromEventTarget(e.target));
+  }, { capture: true });
 }
 
 let currentNavIndex = 0;
@@ -2307,6 +2350,11 @@ window.addEventListener('DOMContentLoaded', async () => {
         <input type="text" id="profile-edit-permit" inputmode="numeric" placeholder="Permit number">
       </label>
 
+      <label class="profile-editor-field">
+        <span>Address</span>
+        <input type="text" id="profile-edit-address" autocomplete="street-address" placeholder="e.g. 22 DUKE ST / RICHMOND VIC 3121">
+      </label>
+
       <div class="profile-editor-field">
         <span>Signature</span>
         <div class="signature-pad-wrap">
@@ -2334,6 +2382,7 @@ window.addEventListener('DOMContentLoaded', async () => {
     name: 'CODY A INTEMAN',
     dob: '13 April 2008',
     permit: '058418211',
+    address: '22 DUKE ST / RICHMOND VIC 3121',
     photo: null,
     signature: null
   };
@@ -2346,12 +2395,13 @@ window.addEventListener('DOMContentLoaded', async () => {
   const nameInput = document.getElementById('profile-edit-name');
   const dobInput = document.getElementById('profile-edit-dob');
   const permitInput = document.getElementById('profile-edit-permit');
+  const addressInput = document.getElementById('profile-edit-address');
   const photoInput = document.getElementById('profile-photo-input');
   const photoPreview = document.getElementById('profile-photo-preview');
   const canvas = document.getElementById('signature-pad');
   const clearSigBtn = document.getElementById('signature-clear');
 
-  if (!modal || !openBtn || !canvas) return;
+  if (!modal || !openBtn || !canvas || !addressInput) return;
 
   const ctx = canvas.getContext('2d');
   let drawing = false;
@@ -2466,6 +2516,9 @@ window.addEventListener('DOMContentLoaded', async () => {
     document.querySelectorAll('[data-profile-permit]').forEach((el) => {
       el.textContent = data.permit || defaults.permit;
     });
+    document.querySelectorAll('[data-profile-address]').forEach((el) => {
+      el.textContent = data.address || defaults.address;
+    });
 
     // Photo only — holographic crests live in #photoHologram and are never replaced
     const photoSrc = data.photo || 'codyphoto.png';
@@ -2562,6 +2615,7 @@ window.addEventListener('DOMContentLoaded', async () => {
     nameInput.value = current.name || defaults.name;
     dobInput.value = current.dob || defaults.dob;
     permitInput.value = current.permit || defaults.permit;
+    addressInput.value = current.address || defaults.address;
     pendingPhoto = current.photo;
     photoPreview.src = current.photo || 'codyphoto.png';
     signatureDirty = false;
@@ -2593,6 +2647,7 @@ window.addEventListener('DOMContentLoaded', async () => {
     const name = (nameInput.value || '').trim() || defaults.name;
     const dob = (dobInput.value || '').trim() || defaults.dob;
     const permit = (permitInput.value || '').trim() || defaults.permit;
+    const address = (addressInput.value || '').trim() || defaults.address;
 
     let signature = current.signature || null;
     if (signatureDirty) {
@@ -2603,6 +2658,7 @@ window.addEventListener('DOMContentLoaded', async () => {
       name,
       dob,
       permit,
+      address,
       photo: pendingPhoto || current.photo || null,
       signature
     };
