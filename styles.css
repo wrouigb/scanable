@@ -7,8 +7,9 @@
   --vr-yellow: #ffcd00;
   --vr-green: #006a4e;
   --vr-green-soft: #e2f0d9;
-  --vr-mint: #b8e0c8;
-  --vr-mint-deep: #9fd4b4;
+  /* Pale mint/turquoise from CorrectBackground (licence hero) */
+  --vr-mint: #c5dfc2;
+  --vr-mint-deep: #b6d6b8;
   --vr-success: #22a45d;
   --vr-bg: #f4f7f9;
   --vr-divider: #e5e7eb;
@@ -2658,57 +2659,45 @@ img {
   padding: 21px 21px;
   box-sizing: border-box;
   overflow: hidden;
+  /* CorrectBackground: pale mint + fine wavy diagonal lines (no watermark / pink splash) */
   background-color: var(--vr-mint);
-  background-image:
-    repeating-linear-gradient(
-      -28deg,
-      transparent 0,
-      transparent 10px,
-      rgba(255, 255, 255, 0.18) 10px,
-      rgba(255, 255, 255, 0.18) 11px
-    ),
-    linear-gradient(160deg, #c9ead6 0%, var(--vr-mint) 45%, var(--vr-mint-deep) 100%);
+  background-image: url("licence-hero-bg.png");
+  background-repeat: repeat;
+  background-size: 190px 190px;
+  background-position: 0 0;
 }
 
-/* Vibrant orange coat-of-arms watermark behind the photo/consent card */
+/* EmblemDesign silhouette between photo and QR card (CorrectProportions).
+   Dual beige tones track the same diagonal stripe angle as the turquoise panel:
+   light stripes → rgb(212,205,188); dark stripes → rgb(219,212,196). */
 .licence-orange-emblem {
   position: absolute;
-  /* Sit on the right of the photo, largely under the white card */
-  left: 118px;
-  top: 18px;
-  width: 220px;
-  height: 240px;
+  /* 50% of prior 100×300 scale; keep centered in photo/QR gap */
+  left: 178px;
+  top: 60px;
+  width: 50px;
+  height: 150px;
   z-index: 1;
   pointer-events: none;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  opacity: 0.55;
-}
-
-.licence-orange-emblem img {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  /* White transparent silhouette → vibrant saturated orange */
-  filter:
-    brightness(0)
-    saturate(100%)
-    invert(56%)
-    sepia(92%)
-    saturate(2200%)
-    hue-rotate(346deg)
-    brightness(1.18)
-    contrast(1.2);
-  -webkit-filter:
-    brightness(0)
-    saturate(100%)
-    invert(56%)
-    sepia(92%)
-    saturate(2200%)
-    hue-rotate(346deg)
-    brightness(1.18)
-    contrast(1.2);
+  opacity: 1;
+  background-color: rgb(212, 205, 188);
+  background-image: repeating-linear-gradient(
+    148deg,
+    rgb(212, 205, 188) 0 3.2px,
+    rgb(219, 212, 196) 3.2px 6.4px
+  );
+  /* Keep stripe phase continuous with panel origin */
+  background-position: -178px -60px;
+  -webkit-mask-image: url("emblem-design.png");
+  mask-image: url("emblem-design.png");
+  -webkit-mask-mode: alpha;
+  mask-mode: alpha;
+  -webkit-mask-size: contain;
+  mask-size: contain;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-position: center;
 }
 
 #holoContainer .licence-photo-frame {
