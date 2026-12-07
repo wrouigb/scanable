@@ -2702,20 +2702,20 @@ img {
 /* 4th crest lives outside the photo, on the right behind the QR consent / Reveal button */
 #holoContainer .holo-crest-right {
   position: absolute;
-  top: 48px;
-  left: 165px; /* overlaps right edge of photo into the gap before the QR card */
-  height: 100px;
-  width: 82px;
-  z-index: 2.5; /* above photo frame, below QR card */
+  top: 62px;
+  left: 178px; /* mostly behind QR card, just peeking on the right of the photo like the reference */
+  height: 70px;
+  width: 58px;
+  z-index: 2;
   pointer-events: none;
-  opacity: 0.75;
+  opacity: 0.55;
   transform: translateZ(0);
   -webkit-transform: translateZ(0);
 }
 
 #holoContainer .holo-crest-right .holo-crest-img {
-  filter: sepia(1) saturate(2.8) hue-rotate(5deg) brightness(1.1) contrast(1.15);
-  -webkit-filter: sepia(1) saturate(2.8) hue-rotate(5deg) brightness(1.1) contrast(1.15);
+  filter: sepia(0.9) saturate(1.8) hue-rotate(15deg) brightness(1.05) contrast(1.05);
+  -webkit-filter: sepia(0.9) saturate(1.8) hue-rotate(15deg) brightness(1.05) contrast(1.05);
 }
 
 #holoContainer .holo-crest-img {
