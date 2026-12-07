@@ -23,7 +23,7 @@
 
   <!-- CSS -->
   <link rel="preload" as="image" href="./myvicroadlogo.png">
-  <link rel="stylesheet" href="styles.css?v=privacy-guard-1">
+  <link rel="stylesheet" href="styles.css?v=seg-gap-13">
 
   <style>
 
@@ -404,12 +404,12 @@
 
 
   <!-- TAB 1: Permit -->
-   <div class="details tab-content" id="tab-home" style="opacity:1; margin-top: 10px; transition: opacity 0.6s ease;">
+   <div class="details tab-content" id="tab-home" style="opacity:1; transition: opacity 0.6s ease;">
     <h2 data-profile-name>CODY A INTEMAN</h2>
     <div class="divider"></div>
     <div class="row">
       <div><span>Permit number</span><strong data-profile-permit>058418211</strong></div>
-      <div><span>Expiry</span><strong>20 Apr 2034</strong></div>
+      <div><span>Expiry</span><strong data-profile-expiry>20 Apr 2034</strong></div>
     </div>
     <div class="row">
       <div>
@@ -419,7 +419,14 @@
       <div class="dob-cell"><span>Date of birth</span><strong data-profile-dob>13 April 2008</strong></div>
     </div>
     <div class="divider"></div>
-    <div class="single"><span>Address</span><strong class="address-value">22 DUKE ST / RICHMOND VIC 3121</strong></div>
+    <div class="single address-block">
+      <span>Address</span>
+      <div class="address-stack" data-profile-address>
+        <strong class="address-line" data-address-line="unit" hidden></strong>
+        <strong class="address-line" data-address-line="street">22 DUKE ST</strong>
+        <strong class="address-line" data-address-line="locality">RICHMOND VIC 3121</strong>
+      </div>
+    </div>
     <div class="divider"></div>
     <div class="single"><span>Signature</span><img src="codysign.jpg" alt="Driver Signature" class="signature-image" data-profile-signature /></div>
     <div class="section-banner"><h3>Car learner permit details</h3></div>
@@ -427,7 +434,7 @@
       <div class="cell"><span>Permit status</span><strong class="status-current"><img src="Tick.png" alt="" class="status-tick" />Current</strong></div>
       <div class="cell"><span>Proficiency</span><strong class="status-proficiency"><img src="IMG_0132.jpeg" alt="L" class="proficiency-logo" />Learner</strong></div>
       <div class="cell"><span>Issue date</span><strong>20 Apr 2024</strong></div>
-      <div class="cell"><span>Expiry</span><strong>20 Apr 2034</strong></div>
+      <div class="cell"><span>Expiry</span><strong data-profile-expiry>20 Apr 2034</strong></div>
     </div>
     <div class="section-banner"><h3>Other details</h3></div>
     <div class="cell"><span>Conditions</span><strong>No conditions</strong></div>
@@ -466,16 +473,23 @@
   </div>
 
   <!-- TAB 2: Identity -->
-   <div class="details tab-content" id="tab-identity" style="opacity:0; margin-top: 10px; pointer-events:none; position:absolute; width:100%; transition: opacity 0.6s ease;">
+   <div class="details tab-content" id="tab-identity" style="opacity:0; pointer-events:none; position:absolute; width:100%; transition: opacity 0.6s ease;">
     <h2 data-profile-name>CODY A INTEMAN</h2>
     <div class="divider"></div>
-    <div class="single"><span>Address</span><strong class="address-value">22 DUKE ST / RICHMOND VIC 3121</strong></div>
+    <div class="single address-block">
+      <span>Address</span>
+      <div class="address-stack" data-profile-address>
+        <strong class="address-line" data-address-line="unit" hidden></strong>
+        <strong class="address-line" data-address-line="street">22 DUKE ST</strong>
+        <strong class="address-line" data-address-line="locality">RICHMOND VIC 3121</strong>
+      </div>
+    </div>
     <div class="divider"></div>
     <div class="single"><span>Signature</span><img src="codysign.jpg" alt="Driver Signature" class="signature-image" data-profile-signature /></div>
   </div>
 
   <!-- TAB 3: Age -->
-  <div class="details tab-content" id="tab-age" style="opacity:0; margin-top: 10px; pointer-events:none; position:absolute; width:100%; transition: opacity 0.3s ease;">
+  <div class="details tab-content" id="tab-age" style="opacity:0; pointer-events:none; position:absolute; width:100%; transition: opacity 0.3s ease;">
     <div class="age-label">Age status</div>
     <div class="age-row">
       <div class="age-check">✓</div>
@@ -1490,26 +1504,69 @@ function bindPinKeypad() {
   if (!keypad || keypad.dataset.bound === '1') return;
   keypad.dataset.bound = '1';
 
-  keypad.querySelectorAll('.pin-key').forEach(key => {
-    let touched = false;
+  // iOS often fires a synthetic click after touchend. That click can land one row
+  // below (9 → ⌫). Ignore ALL clicks shortly after any touch/cancel.
+  let lastPinTouchAt = 0;
+  let activeTouchId = null;
+  let touchStartKey = null;
 
-    key.addEventListener('touchend', (e) => {
+  const keyFromEventTarget = (target) => {
+    if (!target || !target.closest) return null;
+    const key = target.closest('.pin-key');
+    return key && keypad.contains(key) ? key : null;
+  };
+
+  const activateKey = (key) => {
+    if (!key || !keypad.contains(key)) return;
+    if (key.dataset.action === 'delete') pinDelete();
+    else if (key.dataset.digit != null) pinPress(key.dataset.digit);
+  };
+
+  // Capture on the keypad so we bind to the start cell and block scroll/pan.
+  keypad.addEventListener('touchstart', (e) => {
+    if (activeTouchId != null) return;
+    const t = e.changedTouches[0];
+    if (!t) return;
+    const key = keyFromEventTarget(e.target);
+    if (!key) return;
+    activeTouchId = t.identifier;
+    touchStartKey = key;
+    // Prevent WKWebView from starting a pan that shifts hit-testing mid-gesture.
+    e.preventDefault();
+    e.stopPropagation();
+  }, { capture: true, passive: false });
+
+  keypad.addEventListener('touchend', (e) => {
+    const t = Array.from(e.changedTouches).find(touch => touch.identifier === activeTouchId);
+    if (!t) return;
+    e.preventDefault();
+    e.stopPropagation();
+    lastPinTouchAt = Date.now();
+
+    // Always activate the touchstart key — never resolve from lift Y (one row lower).
+    const pressed = touchStartKey;
+    activeTouchId = null;
+    touchStartKey = null;
+    activateKey(pressed);
+  }, { capture: true, passive: false });
+
+  keypad.addEventListener('touchcancel', (e) => {
+    const cancelled = Array.from(e.changedTouches).some(touch => touch.identifier === activeTouchId);
+    if (!cancelled && activeTouchId != null) return;
+    // Still suppress the ghost click that often follows a cancelled touch.
+    lastPinTouchAt = Date.now();
+    activeTouchId = null;
+    touchStartKey = null;
+  }, { capture: true, passive: true });
+
+  keypad.addEventListener('click', (e) => {
+    if (Date.now() - lastPinTouchAt < 700) {
       e.preventDefault();
-      touched = true;
-      if (key.dataset.action === 'delete') pinDelete();
-      else if (key.dataset.digit != null) pinPress(key.dataset.digit);
-    }, { passive: false });
-
-    key.addEventListener('click', (e) => {
-      if (touched) {
-        touched = false;
-        e.preventDefault();
-        return;
-      }
-      if (key.dataset.action === 'delete') pinDelete();
-      else if (key.dataset.digit != null) pinPress(key.dataset.digit);
-    });
-  });
+      e.stopPropagation();
+      return;
+    }
+    activateKey(keyFromEventTarget(e.target));
+  }, { capture: true });
 }
 
 let currentNavIndex = 0;
@@ -1876,10 +1933,23 @@ document.addEventListener('qrswap:replaced', (e) => {
   }
 });
 
-/* iOS app switcher / multitasking: white logo screen before snapshot (Appswitcher) */
+/*
+ * Web privacy cover — best-effort fallback for Android / desktop browsers.
+ * On iPhone App Switcher this is NOT reliable: WebKit does not repaint after
+ * backgrounding, so the snapshot usually still shows live UI. For real iOS
+ * multitasking privacy use the Capacitor native PrivacyCover (resign-active).
+ */
 (function setupAppSwitcherPrivacy() {
   const cover = document.getElementById('app-switcher-privacy');
   if (!cover) return;
+
+  // Capacitor iOS handles App Switcher natively — skip the web overlay there
+  // so we never flash a double cover when returning to foreground.
+  const isCapacitoriOS =
+    window.Capacitor &&
+    typeof window.Capacitor.getPlatform === 'function' &&
+    window.Capacitor.getPlatform() === 'ios';
+  if (isCapacitoriOS) return;
 
   const logo = cover.querySelector('img');
   if (logo) {
@@ -2294,6 +2364,27 @@ window.addEventListener('DOMContentLoaded', async () => {
         <input type="text" id="profile-edit-permit" inputmode="numeric" placeholder="Permit number">
       </label>
 
+      <label class="profile-editor-field">
+        <span>Expiry</span>
+        <input type="text" id="profile-edit-expiry" autocomplete="off" placeholder="e.g. 20 Apr 2034">
+      </label>
+
+      <div class="profile-editor-field profile-address-fields">
+        <span>Address</span>
+        <label class="profile-address-line">
+          <span>Unit / level</span>
+          <input type="text" id="profile-edit-address-unit" autocomplete="address-line1" placeholder="e.g. U 504 (optional)">
+        </label>
+        <label class="profile-address-line">
+          <span>Street</span>
+          <input type="text" id="profile-edit-address-street" autocomplete="address-line2" placeholder="e.g. 201 FERRARS ST">
+        </label>
+        <label class="profile-address-line">
+          <span>Suburb / state / postcode</span>
+          <input type="text" id="profile-edit-address-locality" autocomplete="address-level2" placeholder="e.g. SOUTH MELBOURNE VIC 3205">
+        </label>
+      </div>
+
       <div class="profile-editor-field">
         <span>Signature</span>
         <div class="signature-pad-wrap">
@@ -2321,6 +2412,10 @@ window.addEventListener('DOMContentLoaded', async () => {
     name: 'CODY A INTEMAN',
     dob: '13 April 2008',
     permit: '058418211',
+    expiry: '20 Apr 2034',
+    addressUnit: '',
+    addressStreet: '22 DUKE ST',
+    addressLocality: 'RICHMOND VIC 3121',
     photo: null,
     signature: null
   };
@@ -2333,12 +2428,16 @@ window.addEventListener('DOMContentLoaded', async () => {
   const nameInput = document.getElementById('profile-edit-name');
   const dobInput = document.getElementById('profile-edit-dob');
   const permitInput = document.getElementById('profile-edit-permit');
+  const expiryInput = document.getElementById('profile-edit-expiry');
+  const addressUnitInput = document.getElementById('profile-edit-address-unit');
+  const addressStreetInput = document.getElementById('profile-edit-address-street');
+  const addressLocalityInput = document.getElementById('profile-edit-address-locality');
   const photoInput = document.getElementById('profile-photo-input');
   const photoPreview = document.getElementById('profile-photo-preview');
   const canvas = document.getElementById('signature-pad');
   const clearSigBtn = document.getElementById('signature-clear');
 
-  if (!modal || !openBtn || !canvas) return;
+  if (!modal || !openBtn || !canvas || !expiryInput || !addressStreetInput || !addressLocalityInput) return;
 
   const ctx = canvas.getContext('2d');
   let drawing = false;
@@ -2347,11 +2446,49 @@ window.addEventListener('DOMContentLoaded', async () => {
   let pendingPhoto = null;
   let current = loadProfile();
 
+  function migrateLegacyAddress(parsed) {
+    if (!parsed || typeof parsed !== 'object') return {};
+    const hasStructured =
+      Object.prototype.hasOwnProperty.call(parsed, 'addressStreet') ||
+      Object.prototype.hasOwnProperty.call(parsed, 'addressLocality') ||
+      Object.prototype.hasOwnProperty.call(parsed, 'addressUnit');
+    if (hasStructured || !parsed.address) return parsed;
+
+    const parts = String(parsed.address)
+      .split('/')
+      .map((part) => part.trim())
+      .filter(Boolean);
+    const migrated = { ...parsed };
+    if (parts.length >= 2) {
+      migrated.addressUnit = '';
+      migrated.addressStreet = parts[0];
+      migrated.addressLocality = parts.slice(1).join(' ');
+    } else if (parts.length === 1) {
+      migrated.addressUnit = '';
+      migrated.addressStreet = parts[0];
+      migrated.addressLocality = defaults.addressLocality;
+    }
+    return migrated;
+  }
+
+  function normalizeAddressFields(data) {
+    const next = { ...data };
+    next.addressUnit = next.addressUnit == null ? defaults.addressUnit : String(next.addressUnit);
+    next.addressStreet = (next.addressStreet == null || String(next.addressStreet).trim() === '')
+      ? defaults.addressStreet
+      : String(next.addressStreet);
+    next.addressLocality = (next.addressLocality == null || String(next.addressLocality).trim() === '')
+      ? defaults.addressLocality
+      : String(next.addressLocality);
+    return next;
+  }
+
   function loadProfile() {
     try {
       const raw = localStorage.getItem(STORAGE_KEY);
       if (!raw) return { ...defaults };
-      return { ...defaults, ...JSON.parse(raw) };
+      const parsed = migrateLegacyAddress(JSON.parse(raw));
+      return normalizeAddressFields({ ...defaults, ...parsed });
     } catch (_) {
       return { ...defaults };
     }
@@ -2453,6 +2590,23 @@ window.addEventListener('DOMContentLoaded', async () => {
     document.querySelectorAll('[data-profile-permit]').forEach((el) => {
       el.textContent = data.permit || defaults.permit;
     });
+    document.querySelectorAll('[data-profile-expiry]').forEach((el) => {
+      el.textContent = data.expiry || defaults.expiry;
+    });
+    const unit = String(data.addressUnit || '').trim().toUpperCase();
+    const street = String(data.addressStreet || defaults.addressStreet).trim().toUpperCase();
+    const locality = String(data.addressLocality || defaults.addressLocality).trim().toUpperCase();
+    document.querySelectorAll('[data-profile-address]').forEach((stack) => {
+      const unitEl = stack.querySelector('[data-address-line="unit"]');
+      const streetEl = stack.querySelector('[data-address-line="street"]');
+      const localityEl = stack.querySelector('[data-address-line="locality"]');
+      if (unitEl) {
+        unitEl.textContent = unit;
+        unitEl.hidden = !unit;
+      }
+      if (streetEl) streetEl.textContent = street;
+      if (localityEl) localityEl.textContent = locality;
+    });
 
     // Photo only — holographic crests live in #photoHologram and are never replaced
     const photoSrc = data.photo || 'codyphoto.png';
@@ -2549,6 +2703,10 @@ window.addEventListener('DOMContentLoaded', async () => {
     nameInput.value = current.name || defaults.name;
     dobInput.value = current.dob || defaults.dob;
     permitInput.value = current.permit || defaults.permit;
+    expiryInput.value = current.expiry || defaults.expiry;
+    addressUnitInput.value = current.addressUnit || '';
+    addressStreetInput.value = current.addressStreet || defaults.addressStreet;
+    addressLocalityInput.value = current.addressLocality || defaults.addressLocality;
     pendingPhoto = current.photo;
     photoPreview.src = current.photo || 'codyphoto.png';
     signatureDirty = false;
@@ -2580,6 +2738,10 @@ window.addEventListener('DOMContentLoaded', async () => {
     const name = (nameInput.value || '').trim() || defaults.name;
     const dob = (dobInput.value || '').trim() || defaults.dob;
     const permit = (permitInput.value || '').trim() || defaults.permit;
+    const expiry = (expiryInput.value || '').trim() || defaults.expiry;
+    const addressUnit = (addressUnitInput.value || '').trim().toUpperCase();
+    const addressStreet = (addressStreetInput.value || '').trim().toUpperCase() || defaults.addressStreet;
+    const addressLocality = (addressLocalityInput.value || '').trim().toUpperCase() || defaults.addressLocality;
 
     let signature = current.signature || null;
     if (signatureDirty) {
@@ -2590,6 +2752,10 @@ window.addEventListener('DOMContentLoaded', async () => {
       name,
       dob,
       permit,
+      expiry,
+      addressUnit,
+      addressStreet,
+      addressLocality,
       photo: pendingPhoto || current.photo || null,
       signature
     };

@@ -1,0 +1,13 @@
+{
+  "appId": "com.myvicroads.app",
+  "appName": "myVicRoads",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https"
+  },
+  "ios": {
+    "contentInset": "never",
+    "backgroundColor": "#ffffff",
+    "preferredContentMode": "mobile"
+  }
+}
