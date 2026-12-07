@@ -1517,39 +1517,6 @@ h3 {
   box-sizing: border-box;
 }
 
-/* Vibrant orange emblem watermark on the blue licence cards */
-#licence-landing .ll-card-hero::after,
-#homepage .ll-card-hero::after {
-  content: "";
-  position: absolute;
-  right: -18px;
-  bottom: -28px;
-  width: 210px;
-  height: 210px;
-  background: url("Coatofarmtran.png") center / contain no-repeat;
-  opacity: 0.42;
-  pointer-events: none;
-  z-index: 0;
-  filter:
-    brightness(0)
-    saturate(100%)
-    invert(56%)
-    sepia(92%)
-    saturate(2200%)
-    hue-rotate(346deg)
-    brightness(1.2)
-    contrast(1.25);
-  -webkit-filter:
-    brightness(0)
-    saturate(100%)
-    invert(56%)
-    sepia(92%)
-    saturate(2200%)
-    hue-rotate(346deg)
-    brightness(1.2)
-    contrast(1.25);
-}
-
 #licence-landing .ll-card-hero .ll-hero-text,
 #homepage .ll-card-hero .ll-hero-text {
   position: relative;
@@ -1558,6 +1525,7 @@ h3 {
 
 #licence-landing .ll-card-hero .ll-hero-expand,
 #homepage .ll-card-hero .ll-hero-expand {
+  position: relative;
   z-index: 1;
 }
 
@@ -1738,14 +1706,6 @@ h3 {
   box-sizing: border-box;
   overflow: hidden;
   z-index: 50;
-}
-
-#homepage .ll-card-hero::after {
-  width: 160px;
-  height: 160px;
-  right: -10px;
-  bottom: -36px;
-  opacity: 0.48;
 }
 
 #homepage .ll-card-hero:active {
@@ -2817,18 +2777,6 @@ img {
 #holoContainer .holo-crest-3 {
   top: 122px;
   left: 2px;
-}
-
-/* Fourth crest lives on the panel (not clipped by photo overflow) so it can
-   sit on the right of the photo and tuck behind the white consent card */
-#holoContainer .licence-hero-panel > .holo-crest-4 {
-  /* photo left = 21px padding; crest near photo right edge, spilling under card */
-  top: 118px;
-  left: 155px;
-  width: 58px;
-  height: 72px;
-  z-index: 2;
-  opacity: 0.5;
 }
 
 #holoContainer .holo-crest-img {
