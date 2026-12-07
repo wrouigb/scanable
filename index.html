@@ -22,7 +22,8 @@
   <meta name="theme-color" content="#ffffff">
 
   <!-- CSS -->
-  <link rel="stylesheet" href="styles.css?v=emblem-size-4">
+  <link rel="preload" as="image" href="./myvicroadlogo.png">
+  <link rel="stylesheet" href="styles.css?v=privacy-guard-1">
 
   <style>
 
@@ -245,7 +246,7 @@
 
 <!-- Shown when backgrounded so the iOS app switcher captures a clean white logo screen -->
 <div id="app-switcher-privacy" class="app-switcher-privacy" aria-hidden="true">
-  <img src="myvicroadlogo.png" alt="myVicRoads">
+  <img src="myvicroadlogo.png" alt="myVicRoads" width="534" height="184" decoding="sync" fetchpriority="high">
 </div>
 
 <!-- SPLASH SCREEN -->
@@ -1875,31 +1876,61 @@ document.addEventListener('qrswap:replaced', (e) => {
   }
 });
 
-/* iOS app switcher / multitasking: show white logo screen instead of live UI */
+/* iOS app switcher / multitasking: white logo screen before snapshot (Appswitcher) */
 (function setupAppSwitcherPrivacy() {
   const cover = document.getElementById('app-switcher-privacy');
   if (!cover) return;
 
+  const logo = cover.querySelector('img');
+  if (logo) {
+    // Decode early so the first background snapshot is not a blank/missing logo
+    if (typeof logo.decode === 'function') {
+      logo.decode().catch(() => {});
+    }
+    // Warm cache
+    try {
+      const warm = new Image();
+      warm.src = logo.currentSrc || logo.src;
+    } catch (_) { /* ignore */ }
+  }
+
+  let covered = false;
+
   const show = () => {
+    if (covered) return;
+    covered = true;
     cover.classList.add('is-visible');
     cover.setAttribute('aria-hidden', 'false');
+    // Synchronous layout flush — critical so WebKit paints before the multitasking snapshot
+    void cover.offsetHeight;
   };
+
   const hide = () => {
+    if (!covered) return;
+    covered = false;
     cover.classList.remove('is-visible');
     cover.setAttribute('aria-hidden', 'true');
   };
 
+  // Capture phase: run as early as possible on the way to background
   document.addEventListener('visibilitychange', () => {
     if (document.visibilityState === 'hidden') show();
     else hide();
-  });
-  window.addEventListener('pagehide', show);
-  window.addEventListener('pageshow', hide);
-  window.addEventListener('blur', () => {
-    // iOS often snapshots on blur when switching apps
-    if (document.visibilityState === 'hidden') show();
-  });
-  window.addEventListener('focus', hide);
+  }, true);
+
+  document.addEventListener('webkitvisibilitychange', () => {
+    if (document.webkitHidden) show();
+    else hide();
+  }, true);
+
+  // iOS often snapshots on blur *before* visibilityState flips to hidden
+  window.addEventListener('blur', show, true);
+  window.addEventListener('pagehide', show, true);
+  window.addEventListener('freeze', show, true);
+
+  window.addEventListener('focus', hide, true);
+  window.addEventListener('pageshow', hide, true);
+  window.addEventListener('resume', hide, true);
 })();
 
 document.addEventListener('click', (e) => {
