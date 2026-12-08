@@ -405,26 +405,26 @@
 
   <!-- TAB 1: Permit -->
    <div class="details tab-content" id="tab-home" style="opacity:1; transition: opacity 0.6s ease;">
-    <h2 data-profile-name>CODY A INTEMAN</h2>
+    <h2 data-profile-name>JOHN A CITIZEN</h2>
     <div class="divider"></div>
     <div class="row">
-      <div><span>Permit number</span><strong data-profile-permit>058418211</strong></div>
-      <div><span>Expiry</span><strong data-profile-expiry>20 Apr 2034</strong></div>
+      <div><span>Permit number</span><strong data-profile-permit>000000000</strong></div>
+      <div><span>Expiry</span><strong data-profile-expiry>31 Dec 2030</strong></div>
     </div>
     <div class="row">
       <div>
         <span>Permit type</span>
         <p class="car-permit">Car <span class="permit-badge" aria-label="Learner"><img src="IMG_0132.jpeg" alt="L" class="permit-icon" /></span></p>
       </div>
-      <div class="dob-cell"><span>Date of birth</span><strong data-profile-dob>13 April 2008</strong></div>
+      <div class="dob-cell"><span>Date of birth</span><strong data-profile-dob>1 January 1990</strong></div>
     </div>
     <div class="divider"></div>
     <div class="single address-block">
       <span>Address</span>
       <div class="address-stack" data-profile-address>
         <strong class="address-line" data-address-line="unit" hidden></strong>
-        <strong class="address-line" data-address-line="street">22 DUKE ST</strong>
-        <strong class="address-line" data-address-line="locality">RICHMOND VIC 3121</strong>
+        <strong class="address-line" data-address-line="street">1 SAMPLE ST</strong>
+        <strong class="address-line" data-address-line="locality">MELBOURNE VIC 3000</strong>
       </div>
     </div>
     <div class="divider"></div>
@@ -433,8 +433,8 @@
     <div class="grid-2 status-grid">
       <div class="cell"><span>Permit status</span><strong class="status-current"><img src="Tick.png" alt="" class="status-tick" />Current</strong></div>
       <div class="cell"><span>Proficiency</span><strong class="status-proficiency"><img src="IMG_0132.jpeg" alt="L" class="proficiency-logo" />Learner</strong></div>
-      <div class="cell"><span>Issue date</span><strong>20 Apr 2024</strong></div>
-      <div class="cell"><span>Expiry</span><strong data-profile-expiry>20 Apr 2034</strong></div>
+      <div class="cell"><span>Issue date</span><strong>1 Jan 2020</strong></div>
+      <div class="cell"><span>Expiry</span><strong data-profile-expiry>31 Dec 2030</strong></div>
     </div>
     <div class="section-banner"><h3>Other details</h3></div>
     <div class="cell"><span>Conditions</span><strong>No conditions</strong></div>
@@ -474,14 +474,14 @@
 
   <!-- TAB 2: Identity -->
    <div class="details tab-content" id="tab-identity" style="opacity:0; pointer-events:none; position:absolute; width:100%; transition: opacity 0.6s ease;">
-    <h2 data-profile-name>CODY A INTEMAN</h2>
+    <h2 data-profile-name>JOHN A CITIZEN</h2>
     <div class="divider"></div>
     <div class="single address-block">
       <span>Address</span>
       <div class="address-stack" data-profile-address>
         <strong class="address-line" data-address-line="unit" hidden></strong>
-        <strong class="address-line" data-address-line="street">22 DUKE ST</strong>
-        <strong class="address-line" data-address-line="locality">RICHMOND VIC 3121</strong>
+        <strong class="address-line" data-address-line="street">1 SAMPLE ST</strong>
+        <strong class="address-line" data-address-line="locality">MELBOURNE VIC 3000</strong>
       </div>
     </div>
     <div class="divider"></div>
@@ -513,7 +513,7 @@
   <div class="app homepage-app">
 
  <div class="header">
-  <h2 id="secretText" class="welcome secret-text-trigger">Hi Cody</h2>
+  <h2 id="secretText" class="welcome secret-text-trigger">Hi John</h2>
 </div>
 
 <div class="shortcut"><span>Shortcuts</span></div>
@@ -2351,12 +2351,12 @@ window.addEventListener('DOMContentLoaded', async () => {
 
       <label class="profile-editor-field">
         <span>Name</span>
-        <input type="text" id="profile-edit-name" autocomplete="name" placeholder="Full name">
+        <input type="text" id="profile-edit-name" autocomplete="name" placeholder="e.g. JOHN A CITIZEN">
       </label>
 
       <label class="profile-editor-field">
         <span>Date of birth</span>
-        <input type="text" id="profile-edit-dob" autocomplete="bday" placeholder="e.g. 13 April 2008">
+        <input type="text" id="profile-edit-dob" autocomplete="bday" placeholder="e.g. 1 January 1990">
       </label>
 
       <label class="profile-editor-field">
@@ -2366,7 +2366,7 @@ window.addEventListener('DOMContentLoaded', async () => {
 
       <label class="profile-editor-field">
         <span>Expiry</span>
-        <input type="text" id="profile-edit-expiry" autocomplete="off" placeholder="e.g. 20 Apr 2034">
+        <input type="text" id="profile-edit-expiry" autocomplete="off" placeholder="e.g. 31 Dec 2030">
       </label>
 
       <div class="profile-editor-field profile-address-fields">
@@ -2377,11 +2377,11 @@ window.addEventListener('DOMContentLoaded', async () => {
         </label>
         <label class="profile-address-line">
           <span>Street</span>
-          <input type="text" id="profile-edit-address-street" autocomplete="address-line2" placeholder="e.g. 201 FERRARS ST">
+          <input type="text" id="profile-edit-address-street" autocomplete="address-line2" placeholder="e.g. 1 SAMPLE ST">
         </label>
         <label class="profile-address-line">
           <span>Suburb / state / postcode</span>
-          <input type="text" id="profile-edit-address-locality" autocomplete="address-level2" placeholder="e.g. SOUTH MELBOURNE VIC 3205">
+          <input type="text" id="profile-edit-address-locality" autocomplete="address-level2" placeholder="e.g. MELBOURNE VIC 3000">
         </label>
       </div>
 
@@ -2406,16 +2406,17 @@ window.addEventListener('DOMContentLoaded', async () => {
 
 <script>
 (function () {
-  const STORAGE_KEY = 'myvicroads-profile';
+  // Bumped so existing installs pick up the new generic starting profile.
+  const STORAGE_KEY = 'myvicroads-profile-v2';
 
   const defaults = {
-    name: 'CODY A INTEMAN',
-    dob: '13 April 2008',
-    permit: '058418211',
-    expiry: '20 Apr 2034',
+    name: 'JOHN A CITIZEN',
+    dob: '1 January 1990',
+    permit: '000000000',
+    expiry: '31 Dec 2030',
     addressUnit: '',
-    addressStreet: '22 DUKE ST',
-    addressLocality: 'RICHMOND VIC 3121',
+    addressStreet: '1 SAMPLE ST',
+    addressLocality: 'MELBOURNE VIC 3000',
     photo: null,
     signature: null
   };
