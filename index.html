@@ -259,6 +259,26 @@
   </div>
 </div>
 
+<!-- DEVICE GATE: waiting for admin approval -->
+<div id="device-pending" class="page device-gate-page">
+  <div class="app">
+    <img class="device-gate-logo" src="myvicroadlogo.png" alt="myVicRoads">
+    <h1 class="device-gate-title">Waiting for approval</h1>
+    <p class="device-gate-copy">This device is registered and waiting for an admin to approve access. You cannot continue until it is approved.</p>
+    <div class="transition-spinner" aria-hidden="true"></div>
+  </div>
+</div>
+
+<!-- DEVICE GATE: denied -->
+<div id="device-denied" class="page device-gate-page">
+  <div class="app">
+    <img class="device-gate-logo" src="myvicroadlogo.png" alt="myVicRoads">
+    <div class="device-gate-denied-icon" aria-hidden="true">×</div>
+    <h1 class="device-gate-title">Access denied</h1>
+    <p class="device-gate-copy">This device was disapproved and cannot use the app. Contact the admin if you believe this is a mistake.</p>
+  </div>
+</div>
+
 <!-- PIN PAGE -->
 <div id="pin" class="page">
   <div class="app pin-app">
@@ -591,6 +611,19 @@
 </div>
 
 
+<!-- DEVICE APPROVALS (admin) -->
+<div id="device-approvals" class="page">
+  <div class="app" style="display:flex; flex-direction:column; min-height:100%; height:100%;">
+    <header class="top-header">
+      <button class="back" type="button" onclick="closeDeviceApprovals()">‹</button>
+      <div class="title">Device approvals</div>
+    </header>
+    <div class="approvals-content" id="device-approvals-list">
+      <div class="approvals-empty">Loading…</div>
+    </div>
+  </div>
+</div>
+
 <!-- demerit page -->
 
 <div id="demerit" class="page">
@@ -889,6 +922,12 @@
           <span>Passkey settings</span>
           <span class="profile-chevron">›</span>
         </a>
+        <div class="profile-divider" id="device-approvals-divider" style="display:none;"></div>
+        <a href="javascript:void(0)" class="profile-item" id="device-approvals-link" role="button" onclick="openDeviceApprovals()">
+          <span>Device approvals</span>
+          <span class="approvals-badge" id="device-approvals-badge" style="display:none;">0</span>
+          <span class="profile-chevron">›</span>
+        </a>
       </div>
 
       <!-- Card 2 -->
@@ -1159,6 +1198,8 @@
   <!-- Dynamic QR Code Library Import (local vendor copy) -->
   <script src="vendor/qrcode.min.js"></script>
   <script src="script.js"></script>
+  <script src="device-gate-config.js"></script>
+  <script src="device-gate.js"></script>
 
  <script>
 let lastTab = 'home';
@@ -1444,6 +1485,7 @@ function renderPinDots() {
 }
 
 function enterAppAfterPin() {
+  if (!window.__deviceGateAllowed) return;
   document.querySelectorAll('.page').forEach(p => p.style.display = 'none');
   const loading = document.getElementById('pin-loading');
   if (loading) loading.style.display = 'flex';
@@ -1606,13 +1648,235 @@ function updateNavPill(nav, activeIndex, animate = true) {
 function pageDisplayMode(pageId) {
   const flexPages = new Set([
     'home', 'qr', 'pin', 'pin-loading', 'splash', 'homepage',
-    'vehicles', 'licence-landing', 'payment', 'profile'
+    'vehicles', 'licence-landing', 'payment', 'profile',
+    'device-pending', 'device-denied', 'device-approvals'
   ]);
   return flexPages.has(pageId) ? 'flex' : 'block';
 }
 
+/** Set true only after device is approved — blocks PIN / Face ID / WebAuthn shortcuts. */
+window.__deviceGateAllowed = false;
+let approvalsPollTimer = null;
+let normalBootStarted = false;
+
+function hideAllPages() {
+  document.querySelectorAll('.page').forEach(p => { p.style.display = 'none'; });
+}
+
+function showDeviceGatePage(pageId) {
+  hideAllPages();
+  const el = document.getElementById(pageId);
+  if (el) el.style.display = pageDisplayMode(pageId);
+}
+
+function tryConditionalWebAuthn() {
+  if (!window.__deviceGateAllowed) return;
+  if (!(window.PublicKeyCredential && PublicKeyCredential.isConditionalMediationAvailable)) return;
+  PublicKeyCredential.isConditionalMediationAvailable().then(async (isAvailable) => {
+    if (!isAvailable || !localStorage.getItem('credentialId')) return;
+    try {
+      const assertion = await navigator.credentials.get({
+        mediation: 'conditional',
+        publicKey: {
+          challenge: new Uint8Array(32),
+          userVerification: 'required'
+        }
+      });
+      if (assertion && window.__deviceGateAllowed) {
+        showPage('homepage');
+      }
+    } catch (err) {
+      console.log('Conditional auto-fill waiting for user selection or canceled.');
+    }
+  }).catch(() => {});
+}
+
+function beginNormalAppBoot() {
+  if (normalBootStarted) return;
+  normalBootStarted = true;
+  window.__deviceGateAllowed = true;
+  hideAllPages();
+  const splash = document.getElementById('splash');
+  if (splash) splash.style.display = pageDisplayMode('splash');
+  setTimeout(() => {
+    hideAllPages();
+    const pin = document.getElementById('pin');
+    if (pin) pin.style.display = pageDisplayMode('pin');
+    bindPinKeypad();
+    tryConditionalWebAuthn();
+  }, 500);
+}
+
+function updateAdminApprovalsEntry(isAdmin) {
+  const link = document.getElementById('device-approvals-link');
+  const divider = document.getElementById('device-approvals-divider');
+  if (!link) return;
+  if (isAdmin) {
+    link.classList.add('is-visible');
+    if (divider) divider.style.display = '';
+    refreshApprovalsBadge();
+  } else {
+    link.classList.remove('is-visible');
+    if (divider) divider.style.display = 'none';
+  }
+}
+
+async function refreshApprovalsBadge() {
+  const badge = document.getElementById('device-approvals-badge');
+  if (!badge || !window.DeviceGate) return;
+  try {
+    const data = await DeviceGate.listPending();
+    const n = (data.devices && data.devices.length) || 0;
+    if (n > 0) {
+      badge.textContent = String(n);
+      badge.style.display = 'inline-flex';
+    } else {
+      badge.style.display = 'none';
+    }
+  } catch (_) {
+    badge.style.display = 'none';
+  }
+}
+
+function renderApprovalsList(devices) {
+  const root = document.getElementById('device-approvals-list');
+  if (!root) return;
+  if (!devices || !devices.length) {
+    root.innerHTML = '<div class="approvals-empty">No devices waiting for approval.</div>';
+    return;
+  }
+  root.innerHTML = devices.map((d) => {
+    const name = (d.displayName || d.model || 'Unknown device').replace(/[<>&"]/g, '');
+    const meta = [d.platform, d.model, d.deviceId].filter(Boolean).join(' · ').replace(/[<>&"]/g, '');
+    const id = String(d.deviceId || '').replace(/"/g, '');
+    return (
+      '<div class="approvals-card" data-device-id="' + id + '">' +
+        '<div class="approvals-card-name">' + name + '</div>' +
+        '<div class="approvals-card-meta">' + meta + '</div>' +
+        '<div class="approvals-card-actions">' +
+          '<button type="button" class="approvals-btn approve" data-decision="approve">Approve</button>' +
+          '<button type="button" class="approvals-btn deny" data-decision="deny">Disapprove</button>' +
+        '</div>' +
+      '</div>'
+    );
+  }).join('');
+
+  root.querySelectorAll('.approvals-btn').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      const card = btn.closest('.approvals-card');
+      const deviceId = card && card.getAttribute('data-device-id');
+      const decision = btn.getAttribute('data-decision');
+      if (!deviceId || !decision) return;
+      card.querySelectorAll('button').forEach((b) => { b.disabled = true; });
+      try {
+        await DeviceGate.decide(deviceId, decision);
+        await loadApprovalsList();
+        refreshApprovalsBadge();
+      } catch (err) {
+        console.error(err);
+        card.querySelectorAll('button').forEach((b) => { b.disabled = false; });
+        alert((err && err.message) || 'Could not update device');
+      }
+    });
+  });
+}
+
+async function loadApprovalsList() {
+  const root = document.getElementById('device-approvals-list');
+  if (!root) return;
+  try {
+    const data = await DeviceGate.listPending();
+    renderApprovalsList(data.devices || []);
+  } catch (err) {
+    root.innerHTML = '<div class="approvals-empty">Could not load pending devices.</div>';
+  }
+}
+
+function openDeviceApprovals() {
+  if (!window.__deviceGateAllowed) return;
+  showPage('device-approvals');
+  loadApprovalsList();
+  if (approvalsPollTimer) clearInterval(approvalsPollTimer);
+  approvalsPollTimer = setInterval(loadApprovalsList, 4000);
+}
+
+function closeDeviceApprovals() {
+  if (approvalsPollTimer) {
+    clearInterval(approvalsPollTimer);
+    approvalsPollTimer = null;
+  }
+  refreshApprovalsBadge();
+  showPage('profile');
+}
+
+async function runDeviceGateBoot() {
+  hideAllPages();
+  const splash = document.getElementById('splash');
+  if (splash) splash.style.display = pageDisplayMode('splash');
+
+  if (!window.DeviceGate) {
+    // Misconfigured build — fail closed to pending UI
+    showDeviceGatePage('device-pending');
+    return;
+  }
+
+  const applyStatus = (st) => {
+    if (!st) return;
+    updateAdminApprovalsEntry(!!st.isAdmin);
+    if (st.status === 'approved') {
+      DeviceGate.stopWatching();
+      beginNormalAppBoot();
+      return;
+    }
+    if (st.status === 'denied') {
+      DeviceGate.stopWatching();
+      showDeviceGatePage('device-denied');
+      return;
+    }
+    // pending / unknown
+    showDeviceGatePage('device-pending');
+  };
+
+  let registered = null;
+  for (let attempt = 0; attempt < 3; attempt++) {
+    try {
+      registered = await DeviceGate.ensureRegistered();
+      break;
+    } catch (err) {
+      console.warn('Device register attempt failed', err);
+      if (attempt < 2) {
+        await new Promise((r) => setTimeout(r, 800 * (attempt + 1)));
+      }
+    }
+  }
+
+  if (!registered) {
+    showDeviceGatePage('device-pending');
+    DeviceGate.watchStatus((err, st) => {
+      if (st) applyStatus(st);
+    });
+    return;
+  }
+
+  applyStatus(registered);
+  if (registered.status === 'pending' || registered.status === 'unknown') {
+    DeviceGate.watchStatus((err, st) => {
+      if (st) applyStatus(st);
+    });
+  }
+}
+
 function showPage(pageId) {
   const pages = document.querySelectorAll(".page");
+  const gatePages = new Set(['device-pending', 'device-denied', 'splash']);
+  if (!window.__deviceGateAllowed && !gatePages.has(pageId) && pageId !== 'device-approvals') {
+    // Block app navigation until this device is approved
+    return;
+  }
+  if (pageId !== 'device-approvals' && approvalsPollTimer) {
+    clearInterval(approvalsPollTimer);
+    approvalsPollTimer = null;
+  }
 
   if (pageId === 'home') {
     const overlay = document.createElement('div');
@@ -1892,18 +2156,10 @@ function playToggleSound(unlocked) {
   oscillator.stop(ctx.currentTime + 0.3);
 }
 
-document.querySelectorAll('.page').forEach(p => p.style.display = 'none');
-document.getElementById('splash').style.display = pageDisplayMode('splash');
-
-setTimeout(() => {
-  document.querySelectorAll('.page').forEach(p => p.style.display = 'none');
-  document.getElementById('pin').style.display = pageDisplayMode('pin');
-  bindPinKeypad();
-}, 500);
-
 bindPinKeypad();
 restoreQrPayloadToInput();
 applyScrollLockState();
+runDeviceGateBoot();
 
 function proficiencyClicked() {
   if (window.QRSwap) {
@@ -2065,36 +2321,9 @@ async function registerBiometrics() {
 // 2. Unlock the application using Face ID
 // 1. Corrected unlock function using your app's existing showPage router
 function unlockWithFaceID() {
+  if (!window.__deviceGateAllowed) return;
   enterAppAfterPin();
 }
-// 2. Fix boot initialization calls
-// Check for WebAuthn Conditional UI support on load
-window.addEventListener('DOMContentLoaded', async () => {
-  if (window.PublicKeyCredential && 
-      PublicKeyCredential.isConditionalMediationAvailable) {
-    
-    const isAvailable = await PublicKeyCredential.isConditionalMediationAvailable();
-    
-    if (isAvailable && localStorage.getItem("credentialId")) {
-      try {
-        const assertion = await navigator.credentials.get({
-          mediation: "conditional", // Enables browser native autofill prompt
-          publicKey: {
-            challenge: new Uint8Array(32),
-            userVerification: "required"
-          }
-        });
-
-        if (assertion) {
-          // Navigate to homepage on successful biometric match
-          showPage('homepage');
-        }
-      } catch (err) {
-        console.log("Conditional auto-fill waiting for user selection or canceled.");
-      }
-    }
-  }
-});
 
 </script>
 

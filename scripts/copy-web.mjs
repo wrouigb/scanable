@@ -19,6 +19,7 @@ const SKIP_DIRS = new Set([
   'scripts',
   '.git',
   '.cursor',
+  'backend', // PHP API deploys to InfinityFree separately
   'vendor', // copied selectively below if present
 ]);
 

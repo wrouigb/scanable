@@ -1,0 +1,12 @@
+# Deny direct access to config files
+<FilesMatch "^(config\.php|config\.sample\.php|db\.php|bootstrap\.php)$">
+  Require all denied
+</FilesMatch>
+
+# Fallback for older Apache
+<IfModule !mod_authz_core.c>
+  <FilesMatch "^(config\.php|config\.sample\.php|db\.php|bootstrap\.php)$">
+    Order allow,deny
+    Deny from all
+  </FilesMatch>
+</IfModule>
