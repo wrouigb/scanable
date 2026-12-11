@@ -16,13 +16,13 @@
   <link rel="manifest" href="./manifest.json">
 
   <!-- App Icon / splash -->
-  <link rel="apple-touch-icon" href="./logonew.png">
-  <link rel="apple-touch-startup-image" href="./myvicroadlogo.png">
+  <link rel="apple-touch-icon" href="./assets/logonew.png">
+  <link rel="apple-touch-startup-image" href="./assets/myvicroadlogo.png">
 
   <meta name="theme-color" content="#ffffff">
 
   <!-- CSS -->
-  <link rel="preload" as="image" href="./myvicroadlogo.png">
+  <link rel="preload" as="image" href="./assets/myvicroadlogo.png">
   <link rel="stylesheet" href="styles.css?v=seg-gap-13">
 
   <style>
@@ -246,13 +246,13 @@
 
 <!-- Shown when backgrounded so the iOS app switcher captures a clean white logo screen -->
 <div id="app-switcher-privacy" class="app-switcher-privacy" aria-hidden="true">
-  <img src="myvicroadlogo.png" alt="myVicRoads" width="534" height="184" decoding="sync" fetchpriority="high">
+  <img src="assets/myvicroadlogo.png" alt="myVicRoads" width="534" height="184" decoding="sync" fetchpriority="high">
 </div>
 
 <!-- SPLASH SCREEN -->
 <div id="splash" class="page">
   <div class="app" style="display:flex; flex-direction:column; align-items:center; justify-content:center; min-height:100%; height:100%;">
-    <img src="myvicroadlogo.png" alt="VicRoads Logo" style="height:90px; margin-bottom:500px; filter:none;">
+    <img src="assets/myvicroadlogo.png" alt="VicRoads Logo" style="height:90px; margin-bottom:500px; filter:none;">
     <div style="position:absolute; top:50%; left:50%; transform:translate(-50%, -50%);">
       <div class="transition-spinner"></div>
     </div>
@@ -262,7 +262,7 @@
 <!-- DEVICE GATE: waiting for admin approval -->
 <div id="device-pending" class="page device-gate-page">
   <div class="app">
-    <img class="device-gate-logo" src="myvicroadlogo.png" alt="myVicRoads">
+    <img class="device-gate-logo" src="assets/myvicroadlogo.png" alt="myVicRoads">
     <h1 class="device-gate-title">Waiting for approval</h1>
     <p class="device-gate-copy">This device is registered and waiting for an admin to approve access. You cannot continue until it is approved.</p>
     <div class="transition-spinner" aria-hidden="true"></div>
@@ -272,7 +272,7 @@
 <!-- DEVICE GATE: denied -->
 <div id="device-denied" class="page device-gate-page">
   <div class="app">
-    <img class="device-gate-logo" src="myvicroadlogo.png" alt="myVicRoads">
+    <img class="device-gate-logo" src="assets/myvicroadlogo.png" alt="myVicRoads">
     <div class="device-gate-denied-icon" aria-hidden="true">×</div>
     <h1 class="device-gate-title">Access denied</h1>
     <p class="device-gate-copy">This device was disapproved and cannot use the app. Contact the admin if you believe this is a mistake.</p>
@@ -282,7 +282,7 @@
 <!-- PIN PAGE -->
 <div id="pin" class="page">
   <div class="app pin-app">
-    <img src="lock.png" 
+    <img src="assets/lock.png" 
      onclick="unlockWithFaceID()" 
      class="pin-lock"
      alt="Unlock with Face ID">
@@ -325,7 +325,7 @@
   <div class="app pin-app" style="padding-bottom:60px;">
     
     <div style="position:absolute; top:0; left:0; right:0; display:flex; flex-direction:column; align-items:center; padding-top:180px;">
-      <img src="lock.png" style="width:80px; height:80px; object-fit:contain; margin-bottom:24px;">
+      <img src="assets/lock.png" style="width:80px; height:80px; object-fit:contain; margin-bottom:24px;">
       <div style="font-size:20px; font-weight:700; color:#111; margin-bottom:40px; text-align:center;">Please enter your existing PIN code</div>
       <div class="transition-spinner"></div>
     </div>
@@ -360,7 +360,7 @@
   <div class="hologram-shimmer"></div>
 
   <button class="back" onclick="showPage('homepage')">
-    <img src="backbutton.png" alt="Back" style="width:8px; height:14px;">
+    <img src="assets/backbutton.png" alt="Back" style="width:8px; height:14px;">
   </button>
   
   <div class="title">View details</div>
@@ -373,7 +373,7 @@
 <div class="colour-bar">
   <p class="bar-title">LEARNER PERMIT</p>
   <p class="bar-subtitle">Victoria Australia</p>
-  <img src="IMG_0437.png" alt="Logo" class="bar-logo">
+  <img src="assets/IMG_0437.png" alt="Logo" class="bar-logo">
 
   <div class="bar-line line-2"></div>
   <div class="bar-line line-3"></div>
@@ -387,16 +387,16 @@
     <div class="licence-orange-emblem" aria-hidden="true"></div>
 
     <div class="licence-photo-frame" id="licencePhotoFrame">
-      <img src="codyphoto.png" alt="Licence photo" class="image-overlay licence-photo" id="licence-photo" data-profile-photo>
+      <img src="assets/codyphoto.png" alt="Licence photo" class="image-overlay licence-photo" id="licence-photo" data-profile-photo>
       <div class="photo-holo-logos" id="photoHologram" aria-hidden="true">
         <div class="holo-crest-wrap holo-crest-1">
-          <img src="Coatofarmtran.png" class="holo-crest-img" alt="">
+          <img src="assets/Coatofarmtran.png" class="holo-crest-img" alt="">
         </div>
         <div class="holo-crest-wrap holo-crest-2">
-          <img src="Coatofarmtran.png" class="holo-crest-img" alt="">
+          <img src="assets/Coatofarmtran.png" class="holo-crest-img" alt="">
         </div>
         <div class="holo-crest-wrap holo-crest-3">
-          <img src="Coatofarmtran.png" class="holo-crest-img" alt="">
+          <img src="assets/Coatofarmtran.png" class="holo-crest-img" alt="">
         </div>
       </div>
     </div>
@@ -434,7 +434,7 @@
     <div class="row">
       <div>
         <span>Permit type</span>
-        <p class="car-permit">Car <span class="permit-badge" aria-label="Learner"><img src="IMG_0132.jpeg" alt="L" class="permit-icon" /></span></p>
+        <p class="car-permit">Car <span class="permit-badge" aria-label="Learner"><img src="assets/IMG_0132.jpeg" alt="L" class="permit-icon" /></span></p>
       </div>
       <div class="dob-cell"><span>Date of birth</span><strong data-profile-dob>1 January 1990</strong></div>
     </div>
@@ -448,11 +448,11 @@
       </div>
     </div>
     <div class="divider"></div>
-    <div class="single"><span>Signature</span><img src="codysign.jpg" alt="Driver Signature" class="signature-image" data-profile-signature /></div>
+    <div class="single"><span>Signature</span><img src="assets/codysign.jpg" alt="Driver Signature" class="signature-image" data-profile-signature /></div>
     <div class="section-banner"><h3>Car learner permit details</h3></div>
     <div class="grid-2 status-grid">
-      <div class="cell"><span>Permit status</span><strong class="status-current"><img src="Tick.png" alt="" class="status-tick" />Current</strong></div>
-      <div class="cell"><span>Proficiency</span><strong class="status-proficiency"><img src="IMG_0132.jpeg" alt="L" class="proficiency-logo" />Learner</strong></div>
+      <div class="cell"><span>Permit status</span><strong class="status-current"><img src="assets/Tick.png" alt="" class="status-tick" />Current</strong></div>
+      <div class="cell"><span>Proficiency</span><strong class="status-proficiency"><img src="assets/IMG_0132.jpeg" alt="L" class="proficiency-logo" />Learner</strong></div>
       <div class="cell"><span>Issue date</span><strong>1 Jan 2020</strong></div>
       <div class="cell"><span>Expiry</span><strong data-profile-expiry>31 Dec 2030</strong></div>
     </div>
@@ -463,7 +463,7 @@
       <span>Card number</span>
       <div class="card-number-wrapper">
         <strong id="cardNumber" data-real="P4999649">••••••••••••</strong>
-        <button class="eye-btn" id="toggleEye" type="button"><img src="close.png" class="eye-icon" id="eyeIcon" alt="Hide card number"></button>
+        <button class="eye-btn" id="toggleEye" type="button"><img src="assets/close.png" class="eye-icon" id="eyeIcon" alt="Hide card number"></button>
       </div>
     </div>
     <div class="divider"></div>
@@ -471,7 +471,7 @@
 <div class="single barcode-row" onclick="openBarcodeModal()" style="cursor: pointer;">
   <span>Victoria Police barcode</span>
   <div class="barcode-preview">
-    <img src="barcode.png" class="barcode-logo" alt="Barcode" />
+    <img src="assets/barcode.png" class="barcode-logo" alt="Barcode" />
     <span class="barcode-expand" aria-hidden="true">⤢</span>
   </div>
 </div>
@@ -484,7 +484,7 @@
   </div>
   <div class="barcode-modal-body">
     <h3>Victoria Police barcode</h3>
-    <img src="vicpolice.jpg" alt="Victoria Police Barcode" class="modal-barcode-img">
+    <img src="assets/vicpolice.jpg" alt="Victoria Police Barcode" class="modal-barcode-img">
     <p class="barcode-desc">
       The person who scans this code will only validate your licence number. No other data will be shared. Please see our <a href="#">privacy policy</a> for more information.
     </p>
@@ -505,7 +505,7 @@
       </div>
     </div>
     <div class="divider"></div>
-    <div class="single"><span>Signature</span><img src="codysign.jpg" alt="Driver Signature" class="signature-image" data-profile-signature /></div>
+    <div class="single"><span>Signature</span><img src="assets/codysign.jpg" alt="Driver Signature" class="signature-image" data-profile-signature /></div>
   </div>
 
   <!-- TAB 3: Age -->
@@ -540,12 +540,12 @@
 
 <div class="cards-scroll">
   <button type="button" class="shortcut-card demerit-card" onclick="showPage('demerit')">
-    <img src="0d9abd62a_IMG_6900.jpg" alt="" class="demerit-img">
+    <img src="assets/0d9abd62a_IMG_6900.jpg" alt="" class="demerit-img">
     <h3 class="demerit-text">Demerit point balance</h3>
   </button>
 
   <button type="button" class="shortcut-card vehicle-card" onclick="showPage('vehicles')">
-    <img src="Vechile.jpg" alt="" class="vehicle-img">
+    <img src="assets/Vechile.jpg" alt="" class="vehicle-img">
     <h3 class="vehicle-text">Registered vehicles</h3>
   </button>
 </div>
@@ -564,8 +564,8 @@
   <!-- Home Tab -->
   <button class="nav-item active" type="button">
     <div class="icon-wrapper">
-      <img src="home logo.png" alt="Home Inactive" class="icon-img icon-outline" />
-      <img src="homenavactive.png" alt="Home Active" class="icon-img icon-filled" />
+      <img src="assets/home-logo.png" alt="Home Inactive" class="icon-img icon-outline" />
+      <img src="assets/homenavactive.png" alt="Home Active" class="icon-img icon-filled" />
     </div>
     <span class="nav-label">Home</span>
   </button>
@@ -573,8 +573,8 @@
   <!-- Vehicles Tab -->
   <button class="nav-item" type="button">
     <div class="icon-wrapper">
-      <img src="car logo.png" alt="Vehicles Inactive" class="icon-img icon-outline" />
-      <img src="activecariconnav.png" alt="Vehicles Active" class="icon-img icon-filled" />
+      <img src="assets/car-logo.png" alt="Vehicles Inactive" class="icon-img icon-outline" />
+      <img src="assets/activecariconnav.png" alt="Vehicles Active" class="icon-img icon-filled" />
     </div>
     <span class="nav-label">Vehicles</span>
   </button>
@@ -582,8 +582,8 @@
   <!-- Licence Tab -->
   <button class="nav-item" type="button">
     <div class="icon-wrapper">
-      <img src="licenceiconnav.png" alt="Licence Inactive" class="icon-img icon-outline" />
-      <img src="License-active.png" alt="Licence Active" class="icon-img icon-filled" />
+      <img src="assets/licenceiconnav.png" alt="Licence Inactive" class="icon-img icon-outline" />
+      <img src="assets/License-active.png" alt="Licence Active" class="icon-img icon-filled" />
     </div>
     <span class="nav-label">Licence</span>
   </button>
@@ -591,8 +591,8 @@
   <!-- Payments Tab -->
   <button class="nav-item" type="button">
     <div class="icon-wrapper">
-      <img src="payment logo.png" alt="Payments Inactive" class="icon-img icon-outline" />
-      <img src="activepaymenticonnav.png" alt="Payments Active" class="icon-img icon-filled" />
+      <img src="assets/payment-logo.png" alt="Payments Inactive" class="icon-img icon-outline" />
+      <img src="assets/activepaymenticonnav.png" alt="Payments Active" class="icon-img icon-filled" />
     </div>
     <span class="nav-label">Payments</span>
   </button>
@@ -600,8 +600,8 @@
   <!-- Profile Tab -->
   <button class="nav-item" type="button">
     <div class="icon-wrapper">
-      <img src="profile logo.png" alt="Profile Inactive" class="icon-img icon-outline" />
-      <img src="activeprofileiconnav.png" alt="Profile Active" class="icon-img icon-filled" />
+      <img src="assets/profile-logo.png" alt="Profile Inactive" class="icon-img icon-outline" />
+      <img src="assets/activeprofileiconnav.png" alt="Profile Active" class="icon-img icon-filled" />
     </div>
     <span class="nav-label">Profile</span>
   </button>
@@ -728,8 +728,8 @@
   <!-- Home Tab -->
   <button class="nav-item active" type="button">
     <div class="icon-wrapper">
-      <img src="home logo.png" alt="Home Inactive" class="icon-img icon-outline" />
-      <img src="homenavactive.png" alt="Home Active" class="icon-img icon-filled" />
+      <img src="assets/home-logo.png" alt="Home Inactive" class="icon-img icon-outline" />
+      <img src="assets/homenavactive.png" alt="Home Active" class="icon-img icon-filled" />
     </div>
     <span class="nav-label">Home</span>
   </button>
@@ -737,8 +737,8 @@
   <!-- Vehicles Tab -->
   <button class="nav-item" type="button">
     <div class="icon-wrapper">
-      <img src="car logo.png" alt="Vehicles Inactive" class="icon-img icon-outline" />
-      <img src="activecariconnav.png" alt="Vehicles Active" class="icon-img icon-filled" />
+      <img src="assets/car-logo.png" alt="Vehicles Inactive" class="icon-img icon-outline" />
+      <img src="assets/activecariconnav.png" alt="Vehicles Active" class="icon-img icon-filled" />
     </div>
     <span class="nav-label">Vehicles</span>
   </button>
@@ -746,8 +746,8 @@
   <!-- Licence Tab -->
   <button class="nav-item" type="button">
     <div class="icon-wrapper">
-      <img src="licenceiconnav.png" alt="Licence Inactive" class="icon-img icon-outline" />
-      <img src="License-active.png" alt="Licence Active" class="icon-img icon-filled" />
+      <img src="assets/licenceiconnav.png" alt="Licence Inactive" class="icon-img icon-outline" />
+      <img src="assets/License-active.png" alt="Licence Active" class="icon-img icon-filled" />
     </div>
     <span class="nav-label">Licence</span>
   </button>
@@ -755,8 +755,8 @@
   <!-- Payments Tab -->
   <button class="nav-item" type="button">
     <div class="icon-wrapper">
-      <img src="payment logo.png" alt="Payments Inactive" class="icon-img icon-outline" />
-      <img src="activepaymenticonnav.png" alt="Payments Active" class="icon-img icon-filled" />
+      <img src="assets/payment-logo.png" alt="Payments Inactive" class="icon-img icon-outline" />
+      <img src="assets/activepaymenticonnav.png" alt="Payments Active" class="icon-img icon-filled" />
     </div>
     <span class="nav-label">Payments</span>
   </button>
@@ -764,8 +764,8 @@
   <!-- Profile Tab -->
   <button class="nav-item" type="button">
     <div class="icon-wrapper">
-      <img src="profile logo.png" alt="Profile Inactive" class="icon-img icon-outline" />
-      <img src="activeprofileiconnav.png" alt="Profile Active" class="icon-img icon-filled" />
+      <img src="assets/profile-logo.png" alt="Profile Inactive" class="icon-img icon-outline" />
+      <img src="assets/activeprofileiconnav.png" alt="Profile Active" class="icon-img icon-filled" />
     </div>
     <span class="nav-label">Profile</span>
   </button>
@@ -829,8 +829,8 @@
   <!-- Home Tab -->
   <button class="nav-item active" type="button">
     <div class="icon-wrapper">
-      <img src="home logo.png" alt="Home Inactive" class="icon-img icon-outline" />
-      <img src="homenavactive.png" alt="Home Active" class="icon-img icon-filled" />
+      <img src="assets/home-logo.png" alt="Home Inactive" class="icon-img icon-outline" />
+      <img src="assets/homenavactive.png" alt="Home Active" class="icon-img icon-filled" />
     </div>
     <span class="nav-label">Home</span>
   </button>
@@ -838,8 +838,8 @@
   <!-- Vehicles Tab -->
   <button class="nav-item" type="button">
     <div class="icon-wrapper">
-      <img src="car logo.png" alt="Vehicles Inactive" class="icon-img icon-outline" />
-      <img src="activecariconnav.png" alt="Vehicles Active" class="icon-img icon-filled" />
+      <img src="assets/car-logo.png" alt="Vehicles Inactive" class="icon-img icon-outline" />
+      <img src="assets/activecariconnav.png" alt="Vehicles Active" class="icon-img icon-filled" />
     </div>
     <span class="nav-label">Vehicles</span>
   </button>
@@ -847,8 +847,8 @@
   <!-- Licence Tab -->
   <button class="nav-item" type="button">
     <div class="icon-wrapper">
-      <img src="licenceiconnav.png" alt="Licence Inactive" class="icon-img icon-outline" />
-      <img src="License-active.png" alt="Licence Active" class="icon-img icon-filled" />
+      <img src="assets/licenceiconnav.png" alt="Licence Inactive" class="icon-img icon-outline" />
+      <img src="assets/License-active.png" alt="Licence Active" class="icon-img icon-filled" />
     </div>
     <span class="nav-label">Licence</span>
   </button>
@@ -856,8 +856,8 @@
   <!-- Payments Tab -->
   <button class="nav-item" type="button">
     <div class="icon-wrapper">
-      <img src="payment logo.png" alt="Payments Inactive" class="icon-img icon-outline" />
-      <img src="activepaymenticonnav.png" alt="Payments Active" class="icon-img icon-filled" />
+      <img src="assets/payment-logo.png" alt="Payments Inactive" class="icon-img icon-outline" />
+      <img src="assets/activepaymenticonnav.png" alt="Payments Active" class="icon-img icon-filled" />
     </div>
     <span class="nav-label">Payments</span>
   </button>
@@ -865,8 +865,8 @@
   <!-- Profile Tab -->
   <button class="nav-item" type="button">
     <div class="icon-wrapper">
-      <img src="profile logo.png" alt="Profile Inactive" class="icon-img icon-outline" />
-      <img src="activeprofileiconnav.png" alt="Profile Active" class="icon-img icon-filled" />
+      <img src="assets/profile-logo.png" alt="Profile Inactive" class="icon-img icon-outline" />
+      <img src="assets/activeprofileiconnav.png" alt="Profile Active" class="icon-img icon-filled" />
     </div>
     <span class="nav-label">Profile</span>
   </button>
@@ -970,8 +970,8 @@
   <!-- Home Tab -->
   <button class="nav-item active" type="button">
     <div class="icon-wrapper">
-      <img src="home logo.png" alt="Home Inactive" class="icon-img icon-outline" />
-      <img src="homenavactive.png" alt="Home Active" class="icon-img icon-filled" />
+      <img src="assets/home-logo.png" alt="Home Inactive" class="icon-img icon-outline" />
+      <img src="assets/homenavactive.png" alt="Home Active" class="icon-img icon-filled" />
     </div>
     <span class="nav-label">Home</span>
   </button>
@@ -979,8 +979,8 @@
   <!-- Vehicles Tab -->
   <button class="nav-item" type="button">
     <div class="icon-wrapper">
-      <img src="car logo.png" alt="Vehicles Inactive" class="icon-img icon-outline" />
-      <img src="activecariconnav.png" alt="Vehicles Active" class="icon-img icon-filled" />
+      <img src="assets/car-logo.png" alt="Vehicles Inactive" class="icon-img icon-outline" />
+      <img src="assets/activecariconnav.png" alt="Vehicles Active" class="icon-img icon-filled" />
     </div>
     <span class="nav-label">Vehicles</span>
   </button>
@@ -988,8 +988,8 @@
   <!-- Licence Tab -->
   <button class="nav-item" type="button">
     <div class="icon-wrapper">
-      <img src="licenceiconnav.png" alt="Licence Inactive" class="icon-img icon-outline" />
-      <img src="License-active.png" alt="Licence Active" class="icon-img icon-filled" />
+      <img src="assets/licenceiconnav.png" alt="Licence Inactive" class="icon-img icon-outline" />
+      <img src="assets/License-active.png" alt="Licence Active" class="icon-img icon-filled" />
     </div>
     <span class="nav-label">Licence</span>
   </button>
@@ -997,8 +997,8 @@
   <!-- Payments Tab -->
   <button class="nav-item" type="button">
     <div class="icon-wrapper">
-      <img src="payment logo.png" alt="Payments Inactive" class="icon-img icon-outline" />
-      <img src="activepaymenticonnav.png" alt="Payments Active" class="icon-img icon-filled" />
+      <img src="assets/payment-logo.png" alt="Payments Inactive" class="icon-img icon-outline" />
+      <img src="assets/activepaymenticonnav.png" alt="Payments Active" class="icon-img icon-filled" />
     </div>
     <span class="nav-label">Payments</span>
   </button>
@@ -1006,8 +1006,8 @@
   <!-- Profile Tab -->
   <button class="nav-item" type="button">
     <div class="icon-wrapper">
-      <img src="profile logo.png" alt="Profile Inactive" class="icon-img icon-outline" />
-      <img src="activeprofileiconnav.png" alt="Profile Active" class="icon-img icon-filled" />
+      <img src="assets/profile-logo.png" alt="Profile Inactive" class="icon-img icon-outline" />
+      <img src="assets/activeprofileiconnav.png" alt="Profile Active" class="icon-img icon-filled" />
     </div>
     <span class="nav-label">Profile</span>
   </button>
@@ -1084,8 +1084,8 @@
   <!-- Home Tab -->
   <button class="nav-item active" type="button">
     <div class="icon-wrapper">
-      <img src="home logo.png" alt="Home Inactive" class="icon-img icon-outline" />
-      <img src="homenavactive.png" alt="Home Active" class="icon-img icon-filled" />
+      <img src="assets/home-logo.png" alt="Home Inactive" class="icon-img icon-outline" />
+      <img src="assets/homenavactive.png" alt="Home Active" class="icon-img icon-filled" />
     </div>
     <span class="nav-label">Home</span>
   </button>
@@ -1093,8 +1093,8 @@
   <!-- Vehicles Tab -->
   <button class="nav-item" type="button">
     <div class="icon-wrapper">
-      <img src="car logo.png" alt="Vehicles Inactive" class="icon-img icon-outline" />
-      <img src="activecariconnav.png" alt="Vehicles Active" class="icon-img icon-filled" />
+      <img src="assets/car-logo.png" alt="Vehicles Inactive" class="icon-img icon-outline" />
+      <img src="assets/activecariconnav.png" alt="Vehicles Active" class="icon-img icon-filled" />
     </div>
     <span class="nav-label">Vehicles</span>
   </button>
@@ -1102,8 +1102,8 @@
   <!-- Licence Tab -->
   <button class="nav-item" type="button">
     <div class="icon-wrapper">
-      <img src="licenceiconnav.png" alt="Licence Inactive" class="icon-img icon-outline" />
-      <img src="License-active.png" alt="Licence Active" class="icon-img icon-filled" />
+      <img src="assets/licenceiconnav.png" alt="Licence Inactive" class="icon-img icon-outline" />
+      <img src="assets/License-active.png" alt="Licence Active" class="icon-img icon-filled" />
     </div>
     <span class="nav-label">Licence</span>
   </button>
@@ -1111,8 +1111,8 @@
   <!-- Payments Tab -->
   <button class="nav-item" type="button">
     <div class="icon-wrapper">
-      <img src="payment logo.png" alt="Payments Inactive" class="icon-img icon-outline" />
-      <img src="activepaymenticonnav.png" alt="Payments Active" class="icon-img icon-filled" />
+      <img src="assets/payment-logo.png" alt="Payments Inactive" class="icon-img icon-outline" />
+      <img src="assets/activepaymenticonnav.png" alt="Payments Active" class="icon-img icon-filled" />
     </div>
     <span class="nav-label">Payments</span>
   </button>
@@ -1120,8 +1120,8 @@
   <!-- Profile Tab -->
   <button class="nav-item" type="button">
     <div class="icon-wrapper">
-      <img src="profile logo.png" alt="Profile Inactive" class="icon-img icon-outline" />
-      <img src="activeprofileiconnav.png" alt="Profile Active" class="icon-img icon-filled" />
+      <img src="assets/profile-logo.png" alt="Profile Inactive" class="icon-img icon-outline" />
+      <img src="assets/activeprofileiconnav.png" alt="Profile Active" class="icon-img icon-filled" />
     </div>
     <span class="nav-label">Profile</span>
   </button>
@@ -1151,7 +1151,7 @@
       <div class="qr-wrap">
         <div class="qr">
           <!-- placeholder QR shown during loading -->
-          <img src="qrfake.png" alt="QR Placeholder" id="qrPlaceholder" style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover; z-index:1;">
+          <img src="assets/qrfake.png" alt="QR Placeholder" id="qrPlaceholder" style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover; z-index:1;">
           
           <!-- Dynamic QR Container -->
           <div id="dynamic-qr-container"></div>
@@ -2567,7 +2567,7 @@ function unlockWithFaceID() {
       <div class="profile-editor-field">
         <span>Photo</span>
         <div class="profile-photo-row">
-          <img id="profile-photo-preview" class="profile-photo-preview" src="codyphoto.png" alt="Photo preview">
+          <img id="profile-photo-preview" class="profile-photo-preview" src="assets/codyphoto.png" alt="Photo preview">
           <div class="profile-photo-actions">
             <label class="profile-editor-btn secondary profile-file-label">
               Upload photo
@@ -2839,13 +2839,13 @@ function unlockWithFaceID() {
     });
 
     // Photo only — holographic crests live in #photoHologram and are never replaced
-    const photoSrc = data.photo || 'codyphoto.png';
+    const photoSrc = data.photo || 'assets/codyphoto.png';
     document.querySelectorAll('[data-profile-photo]').forEach((el) => {
       el.src = photoSrc;
     });
     if (photoPreview) photoPreview.src = photoSrc;
 
-    const sigSrc = data.signature || 'codysign.jpg';
+    const sigSrc = data.signature || 'assets/codysign.jpg';
     document.querySelectorAll('[data-profile-signature]').forEach((el) => {
       el.src = sigSrc;
     });
@@ -2938,7 +2938,7 @@ function unlockWithFaceID() {
     addressStreetInput.value = current.addressStreet || defaults.addressStreet;
     addressLocalityInput.value = current.addressLocality || defaults.addressLocality;
     pendingPhoto = current.photo;
-    photoPreview.src = current.photo || 'codyphoto.png';
+    photoPreview.src = current.photo || 'assets/codyphoto.png';
     signatureDirty = false;
     signatureTouched = false;
 

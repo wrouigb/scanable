@@ -1,0 +1,9 @@
+Cloudflare Pages upload folder
+==============================
+
+1. In Cloudflare: Workers & Pages → Create → Pages → Drag and drop
+2. Upload EVERYTHING inside this cloudflare-pages folder
+   (index.html must be at the root of the upload, not nested)
+3. Deploy → open your *.pages.dev URL
+
+This build skips device approval (splash → PIN) so it works without InfinityFree API.

@@ -12,11 +12,11 @@ document.addEventListener("DOMContentLoaded", () => {
 
       if (visible) {
         cardNumber.textContent = cardNumber.dataset.real || cardNumber.textContent;
-        eyeIcon.src = "Hiden.png"; // open eye
+        eyeIcon.src = "assets/Hiden.png"; // open eye
         eyeIcon.alt = "Hide card number";
       } else {
         cardNumber.textContent = "••••••••••••";
-        eyeIcon.src = "close.png"; // closed eye
+        eyeIcon.src = "assets/close.png"; // closed eye
         eyeIcon.alt = "Show card number";
       }
     });

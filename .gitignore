@@ -31,3 +31,6 @@ Thumbs.db
 
 # InfinityFree API secrets (copy from config.sample.php on the host)
 backend/config.php
+
+# Local packaging artifacts
+assets.zip

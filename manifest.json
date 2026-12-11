@@ -10,13 +10,13 @@
 
   "icons": [
     {
-      "src": "logonew.png",
+      "src": "assets/logonew.png",
       "sizes": "180x180",
       "type": "image/png",
       "purpose": "any maskable"
     },
     {
-      "src": "myvicroadlogo.png",
+      "src": "assets/myvicroadlogo.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"

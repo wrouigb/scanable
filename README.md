@@ -107,6 +107,17 @@ window.DEVICE_GATE_CONFIG = {
 
 No trailing slash. This file is bundled into the Capacitor app; it is not a secret.
 
+### Upload the static website (optional, for Safari / PWA)
+
+Into **`htdocs/`** upload:
+
+- `index.html`, `styles.css`, `manifest.json`, `script.js`, `qr-swap.js`
+- `device-gate.js`, `device-gate-config.js`
+- **`assets/`** (entire folder — all images, icons, fonts)
+- `vendor/` (QR libraries)
+
+Do **not** upload `node_modules/`, `ios/`, `backend/`, or `www/`.
+
 ---
 
 ## 3. Capacitor / iOS app setup
@@ -174,7 +185,7 @@ If you lose the admin device or need to re-bootstrap:
 | `PrivacyCover.swift` | Creates a high-level white `UIWindow` with `MyVicRoadsLogo` (~70% width, upper-center) |
 | `AppDelegate.applicationWillResignActive` | Calls `PrivacyCover.show()` before snapshot |
 | `AppDelegate.applicationDidBecomeActive` | Calls `PrivacyCover.hide()` |
-| `Assets.xcassets/MyVicRoadsLogo` | Logo copied from `myvicroadlogo.png` |
+| `Assets.xcassets/MyVicRoadsLogo` | Logo copied from `assets/myvicroadlogo.png` |
 
 **Do not** expect the HTML `#app-switcher-privacy` overlay alone to protect iPhone App Switcher cards.
 
@@ -183,7 +194,8 @@ If you lose the admin device or need to re-bootstrap:
 ## Project layout
 
 ```
-├── index.html, styles.css, assets…   # static web app (source of truth)
+├── index.html, styles.css            # static web app (source of truth)
+├── assets/                           # all images, icons, fonts (upload this folder)
 ├── device-gate.js                    # client register / poll / admin API
 ├── device-gate-config.js             # API_BASE for InfinityFree
 ├── backend/                          # PHP API — upload to InfinityFree /api

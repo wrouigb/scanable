@@ -20,6 +20,7 @@ const SKIP_DIRS = new Set([
   '.git',
   '.cursor',
   'backend', // PHP API deploys to InfinityFree separately
+  'cloudflare-pages', // Cloudflare Pages upload bundle
   'vendor', // copied selectively below if present
 ]);
 

@@ -2753,8 +2753,8 @@ img {
   --licence-stripe-period: 6.4px;
   --licence-stripe-half: 3.2px;
   --licence-stripe-tile-size: 63.357px;
-  --licence-stripe-tile-mint: url("licence-stripe-wave.svg?v=8");
-  --licence-stripe-tile-beige: url("licence-stripe-wave-beige.svg?v=8");
+  --licence-stripe-tile-mint: url("assets/licence-stripe-wave.svg?v=8");
+  --licence-stripe-tile-beige: url("assets/licence-stripe-wave-beige.svg?v=8");
   --licence-emblem-left: 178px;
   --licence-emblem-top: 60px;
   /* Matched to IMG_0481 mint watermark contrast */
@@ -2792,8 +2792,8 @@ img {
   opacity: 1;
   overflow: hidden;
   background: transparent;
-  -webkit-mask-image: url("emblem-design.png");
-  mask-image: url("emblem-design.png");
+  -webkit-mask-image: url("assets/emblem-design.png");
+  mask-image: url("assets/emblem-design.png");
   -webkit-mask-mode: alpha;
   mask-mode: alpha;
   -webkit-mask-size: contain;
@@ -3122,7 +3122,7 @@ img {
 
 @font-face {
   font-family: 'VIC-SemiBold';
-  src: url('VIC-SemiBold.ttf') format('truetype');
+  src: url('assets/VIC-SemiBold.ttf') format('truetype');
   font-weight: 600;
   font-style: normal;
 }
@@ -3319,7 +3319,7 @@ img {
   mix-blend-mode: color-dodge;
 
   /* Layer 1: Metallic rainbow gradient */
-  /* Layer 2: overlay-image.png repeated exactly 3 times horizontally */
+  /* Layer 2: assets/overlay-image.png repeated exactly 3 times horizontally */
   background-image: 
     linear-gradient(
       135deg,
@@ -3328,7 +3328,7 @@ img {
       rgba(255, 230, 0, 0.35) 66%,
       rgba(0, 150, 255, 0.35) 100%
     ),
-    url('overlay-image.png');
+    url('assets/overlay-image.png');
 
   /* Size set to 33.33% width so exactly 3 images fit evenly across */
   background-size: 200% 200%, 33.33% auto;
